@@ -1,10 +1,12 @@
 using System.Text;
 using System.Text.Json;
 using Astm.Abstractions.Tracing;
+using Astm.Diagnostics;
 using Astm.Operations;
 using Astm.Plugin.MettlerToledo.MtSics;
 using Astm.Runtime.Tracing;
 using Astm.Testing;
+using Astm.Tests.PortGate;
 
 namespace Astm.Tests.Industrial;
 
@@ -120,6 +122,85 @@ public sealed class MtSicsBalanceTests
         await instrument.ReadExactlyAsync(new byte[3], deadline.Token);
         caller.Cancel();
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() => result);
+    }
+
+    [Fact]
+    public async Task Operation_latency_measures_three_valid_interpreted_replies_and_traces_each_exchange()
+    {
+        var (host, instrument) = DuplexStream.CreatePair();
+        using var hostStream = host;
+        using var instrumentStream = instrument;
+        using var deadline = new CancellationTokenSource(Deadline);
+        await AssertMeasuredOperationAsync(host, instrument, deadline.Token);
+    }
+
+    [PortGateFact]
+    public async Task Operation_latency_reaches_a_simulated_instrument_through_the_native_tunnel()
+    {
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(20));
+        await PortGateBench.RunAsync(PortGateProcess.Executable()!, new Astm.Abstractions.Transport.SerialSettings(),
+            async (host, peer, token) =>
+            {
+                await AssertMeasuredOperationAsync(host, peer, token);
+                return true;
+            }, deadline.Token);
+    }
+
+    private static async Task AssertMeasuredOperationAsync(Stream host, Stream instrument, CancellationToken token)
+    {
+        var trace = new MemoryTraceSink();
+        var measure = MtSicsBalance.MeasureLatencyAsync(host, trace, Deadline, cancellationToken: token);
+        for (var sample = 0; sample < 3; sample++)
+        {
+            var command = new byte[3];
+            await instrument.ReadExactlyAsync(command, token);
+            Assert.Equal("S\r\n"u8.ToArray(), command);
+            await instrument.WriteAsync("S S    -14.250 g\r\n"u8.ToArray(), token);
+        }
+
+        var report = await measure;
+        Assert.Equal(3, report.Requested);
+        Assert.Equal(3, report.Samples.Count);
+        Assert.All(report.Samples, sample => Assert.Equal(OperationLatencyOutcome.Completed, sample.Outcome));
+        Assert.NotNull(report.P95);
+        Assert.Equal(6, trace.Snapshot().Count);
+    }
+
+    [Theory]
+    [InlineData("", OperationLatencyOutcome.TimedOut)]
+    [InlineData("S S ??? g\r\n", OperationLatencyOutcome.ProtocolError)]
+    [InlineData("S I\r\n", OperationLatencyOutcome.OperationFailed)]
+    public async Task Operation_latency_stops_after_an_unconfirmed_exchange(string reply, OperationLatencyOutcome outcome)
+    {
+        var (host, instrument) = DuplexStream.CreatePair();
+        using var hostStream = host;
+        using var instrumentStream = instrument;
+        var trace = new MemoryTraceSink();
+        using var deadline = new CancellationTokenSource(Deadline);
+        var measure = MtSicsBalance.MeasureLatencyAsync(host, trace, TimeSpan.FromMilliseconds(500), cancellationToken: deadline.Token);
+        await instrument.ReadExactlyAsync(new byte[3], deadline.Token);
+        if (reply.Length != 0)
+            await instrument.WriteAsync(Encoding.ASCII.GetBytes(reply), deadline.Token);
+
+        var report = await measure;
+        Assert.Equal(3, report.Requested);
+        Assert.Equal(outcome, Assert.Single(report.Samples).Outcome);
+        Assert.Null(report.P95);
+        Assert.Single(trace.Snapshot(), entry => entry.Direction == TraceDirection.Transmitted);
+    }
+
+    [Fact]
+    public async Task Operation_latency_rejects_unmarked_queries_and_acknowledgements()
+    {
+        var definition = MtSicsBalance.Prepare(Request()).Definition;
+        Task<OperationReceipt> Ack(Guid id, CancellationToken token) => Task.FromResult(new OperationReceipt(id, definition.Id,
+            OperationState.Completed, definition.CompletionScope, OperationEvidence.MessageAcknowledged, true, 1, "ack"));
+
+        await Assert.ThrowsAsync<NotSupportedException>(() => OperationLatency.MeasureAsync(
+            definition with { Capabilities = OperationCapabilities.Execute }, Ack));
+        var report = await OperationLatency.MeasureAsync(definition, Ack);
+        Assert.Equal(OperationLatencyOutcome.ResponseUnconfirmed, Assert.Single(report.Samples).Outcome);
+        Assert.Null(report.Median);
     }
 
     private static OperationEnvelope Request() => new(Guid.NewGuid(), MtSicsBalance.ReadStableWeight, 1,

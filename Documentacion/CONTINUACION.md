@@ -1,5 +1,7 @@
 # Continuación del trabajo
 
+2026-12-05. ASTM agrega la medición de operaciones interpretadas con el perfil MT-SICS como primer recorrido. Para extenderla, habilitar MeasureLatency en la consulta del perfil y aportar una respuesta interpretada del dispositivo. La evaluación de umbrales y la prueba física dependen de cada instalación. [Latencia y transporte](TRANSPORTE.md#latencia-del-túnel-y-de-la-operación) · [#33](https://github.com/kalyx-ar/ASTM/issues/33)
+
 2026-12-05. `0.8.0-preview.3` suma actividad de agua por serie, refractometría sanitaria por UDP y calidad de agua por Modbus RTU. La [matriz de Bromatología](industrial/README.md#mediciones-para-bromatología) relaciona estas lecturas con los perfiles de pesaje, secado, viscosidad, ambiente y envases ya disponibles. Quedan los pilotos físicos y la revisión de salidas de granos, acidez titulable, pH de banco y color. [Agroalimentos y Bromatología #26](https://github.com/kalyx-ar/ASTM/issues/26) · [Calidad de agua y efluentes #27](https://github.com/kalyx-ar/ASTM/issues/27)
 
 2026-12-05. La ampliación de `0.8.0-preview.2` incorpora UTG, RTR H, DPM, SST y PC de DeFelsko, Mark-10 TT01 y Rotronic HF5A. La [matriz industrial](industrial/README.md) indica las comprobaciones físicas por equipo. Para sumar actividad en granos, tratamiento de agua y color en textiles y papel, el [análisis de candidatos](industrial/README.md#candidatos-para-ampliar-la-cobertura) registra las muestras y configuraciones todavía necesarias. [Inventario ampliado #25](https://github.com/kalyx-ar/ASTM/issues/25)

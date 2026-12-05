@@ -46,3 +46,15 @@ El anfitrión elige **dónde** está el puerto y **cómo** se configura por sepa
 ## PortGate para equipos Ethernet
 
 Además del puerto serie y del cliente TCP hacia un equipo servidor, PortGate escucha a un equipo que actúa como cliente TCP (dispositivo `tcp-listen`). En los tres casos se aplican el semáforo, el kill switch, la impugnación y la administración remota, y la red de los instrumentos puede quedar aislada detrás del agente.
+
+## Latencia del túnel y de la operación
+
+PortGate ofrece una sonda Link en el canal de control. Mide la ida y vuelta entre el controlador y el agente, incluso cuando otro controlador tiene el puerto. Sus muestras registran RTT y tiempos agotados. [PortGate #1](https://github.com/kalyx-ar/PortGate/issues/1)
+
+ASTM mide consultas habilitadas por el perfil mediante `OperationLatency.MeasureAsync`. Cada muestra ejecuta una consulta a través del transporte habitual y cronometra hasta que el perfil interpreta un resultado del dispositivo. Sólo los recibos de la consulta medida que confirman un resultado exitoso entran en la mediana y el p95. El informe conserva los tiempos agotados, los fallos del dispositivo y los errores de transporte o de protocolo.
+
+`Quick` hace 3 consultas consecutivas y `Extended` hace hasta 40 con pausas de 250 ms. Cada consulta conserva su propio plazo de respuesta. La serie se detiene tras un intercambio fallido para que una respuesta tardía no se atribuya a la consulta siguiente. El anfitrión debe restablecer la sincronización del transporte si quedó interrumpido.
+
+El perfil MT-SICS para METTLER TOLEDO XPR y XPR Essential habilita la lectura de peso estable para esta medición. El anfitrión prepara la traza y abre un `Stream` exclusivo y sincronizado, sea COM local o un puerto detrás de PortGate. Luego llama a `MtSicsBalance.MeasureLatencyAsync` con el plazo de lectura apropiado para la instalación. [Perfil MT-SICS](industrial/perfil-mt-sics.md)
+
+Para decidir si conviene iniciar una operación, el anfitrión puede usar el RTT y los tiempos agotados de Link como verificación previa. La prueba de operación mide además los tiempos de tramitación del protocolo y del equipo. El límite de admisión corresponde a la operación y al perfil de la instalación.

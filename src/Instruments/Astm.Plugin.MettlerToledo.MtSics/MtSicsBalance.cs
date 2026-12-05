@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using System.Text.Json;
 using Astm.Abstractions.Tracing;
 using Astm.Operations;
 
@@ -22,7 +23,7 @@ public static class MtSicsBalance
 
     public static OperationCatalog Catalog { get; } = new(
         [new(ReadStableWeight, 1, OperationKind.Query, InputContract, OutputContract,
-            OperationCapabilities.Prepare | OperationCapabilities.Execute, OperationCompletionScope.MessageExchange,
+            OperationCapabilities.Prepare | OperationCapabilities.Execute | OperationCapabilities.MeasureLatency, OperationCompletionScope.MessageExchange,
             ProfileId, ProfileRevision, [$"METTLER TOLEDO XPR / XPR Essential, MT-SICS Interface Commands, §2 and S: {Manual}"])],
         [new(InputContract, new(OperationDataKind.Object)),
             new(OutputContract, new(OperationDataKind.Object)
@@ -75,6 +76,22 @@ public static class MtSicsBalance
         {
             throw new TimeoutException("mt-sics.reply.timeout");
         }
+    }
+
+    /// <summary>Measures repeated stable-weight queries through the caller's exclusive, synchronized transport.</summary>
+    /// <remarks>Uses the read deadline supplied by the caller. Reestablish synchronization after an interrupted exchange.</remarks>
+    public static async Task<OperationLatencyReport> MeasureLatencyAsync(Stream transport, ITraceSink trace, TimeSpan operationTimeout,
+        OperationLatencyMode mode = OperationLatencyMode.Quick, CancellationToken cancellationToken = default)
+    {
+        var definition = Catalog.Describe(ProfileId).Single(operation => operation.Id == ReadStableWeight);
+        using var input = JsonDocument.Parse("{}");
+        return await OperationLatency.MeasureAsync(definition, async (operationId, token) =>
+        {
+            var request = new OperationEnvelope(operationId, ReadStableWeight, definition.Major, ProfileId,
+                ProfileRevision, InputContract, input.RootElement);
+            var result = await ReadAsync(request, transport, trace, operationTimeout, token).ConfigureAwait(false);
+            return result.Receipt;
+        }, mode, cancellationToken).ConfigureAwait(false);
     }
 
     private static async Task<StableWeightResult> ReadReplyAsync(PreparedOperationMessage operation,

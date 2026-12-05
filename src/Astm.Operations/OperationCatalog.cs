@@ -27,7 +27,7 @@ public sealed class OperationCatalog : IOperationCatalog
             if (string.IsNullOrWhiteSpace(d.Id) || d.Major < 1 || string.IsNullOrWhiteSpace(d.ProfileId) ||
                 string.IsNullOrWhiteSpace(d.ProfileRevision) || !Enum.IsDefined(d.Kind) || !Enum.IsDefined(d.CompletionScope) ||
                 !Enum.IsDefined(d.Initiator) || d.Capabilities == OperationCapabilities.None ||
-                (d.Capabilities & ~(OperationCapabilities.Prepare | OperationCapabilities.Decode | OperationCapabilities.Execute | OperationCapabilities.Observe | OperationCapabilities.Cancel)) != 0 ||
+                (d.Capabilities & ~(OperationCapabilities.Prepare | OperationCapabilities.Decode | OperationCapabilities.Execute | OperationCapabilities.Observe | OperationCapabilities.Cancel | OperationCapabilities.MeasureLatency)) != 0 ||
                 d.Evidence is null || d.Evidence.Count == 0 || d.Evidence.Any(string.IsNullOrWhiteSpace) || d.WireBindings is null ||
                 d.Input is { } input && !_contracts.ContainsKey(input) || d.Output is { } output && !_contracts.ContainsKey(output) ||
                 d.Capabilities.HasFlag(OperationCapabilities.Prepare) && d.Input is null ||

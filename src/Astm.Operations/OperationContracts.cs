@@ -5,7 +5,7 @@ namespace Astm.Operations;
 
 public enum OperationKind { Command, Query, Event, Import }
 [Flags]
-public enum OperationCapabilities { None = 0, Prepare = 1, Decode = 2, Execute = 4, Observe = 8, Cancel = 16 }
+public enum OperationCapabilities { None = 0, Prepare = 1, Decode = 2, Execute = 4, Observe = 8, Cancel = 16, MeasureLatency = 32 }
 public enum OperationCompletionScope { MessageExchange, ApplicationAcceptance, DeviceExecution, ContentImport }
 public enum OperationInitiator { Host, Instrument, Either, Content }
 public enum OperationFieldOrigin { Input, HostContext, Configuration, Generated, Fixed, Derived }
