@@ -6,6 +6,7 @@ using Astm.Diagnostics;
 using Astm.Plugin.Testing.Synthetic;
 using Astm.Testing;
 using Astm.Tests.PortGate;
+using Astm.Transport.PortGate;
 using PortGate.Client;
 
 namespace Astm.Tests.Integration;
@@ -111,7 +112,7 @@ public sealed class SyntheticCircuitTests
             await using var agent = await PortGateProcess.LaunchAsync();
             await agent.ConfigureAsync(PortGateProcess.Configuration(0) with
             {
-                Ports = [new PortGatePort("synthetic-port", "synthetic-01", PortGateDevice.TestSerial(((IPEndPoint)peerListener.LocalEndpoint).Port, serial),
+                Ports = [new PortGatePort("synthetic-port", "synthetic-01", PortGateDevice.TestSerial(((IPEndPoint)peerListener.LocalEndpoint).Port, serial.ToPortGate()),
                     [new PortGateController("edc-test", 10)])],
             });
             using var peer = await peerListener.AcceptTcpClientAsync().WaitAsync(Timeout);

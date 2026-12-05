@@ -8,6 +8,7 @@ using Astm.Service;
 using Astm.Service.Host;
 using Astm.Testing;
 using Astm.Tests.PortGate;
+using Astm.Transport.PortGate;
 using PortGate.Client;
 using static Astm.Tests.Service.ServiceTests;
 
@@ -282,9 +283,9 @@ public sealed class ServiceAdministrationTests
         await using var agent = await PortGateProcess.LaunchAsync();
         await agent.ConfigureAsync(PortGateProcess.Configuration(0) with
         {
-            Ports = [new PortGatePort("com3", "analyzer-a", PortGateDevice.TestSerial(peerPort, AsiSerial),
+            Ports = [new PortGatePort("com3", "analyzer-a", PortGateDevice.TestSerial(peerPort, AsiSerial.ToPortGate()),
                     [new PortGateController("astm-service/architect-1", 10), new PortGateController("astm-service/discovery", 0, Rights: PortGateRights.Observe)]),
-                new PortGatePort("com4", "analyzer-b", PortGateDevice.TestSerial(peerPort, new SerialSettings(19200)), [new PortGateController("other", 10)])],
+                new PortGatePort("com4", "analyzer-b", PortGateDevice.TestSerial(peerPort, new PortGateSerialSettings(19200)), [new PortGateController("other", 10)])],
         });
         await using var rig = new AdminRig(probe: new PortGateProbe(), gateways: [new("pc-1", "127.0.0.1", agent.Port) { Observe = true }]);
         var gateway = Assert.Single((await rig.Client.Call<GatewayListing>("gateways.list", new GatewayListRequest())).Gateways);
@@ -313,9 +314,9 @@ public sealed class ServiceAdministrationTests
 
     private static PortGateAgentDescription Agent(SerialSettings com3) => new("synthetic-agent", Guid.NewGuid(), "test", true,
     [
-        new("com3", "analyzer-a", "enforced", "none", 16384, true, new("serial", "COM3", null, null, com3))
+        new("com3", "analyzer-a", "enforced", "none", 16384, true, new("serial", "COM3", null, null, com3.ToPortGate()))
         { State = new PortGatePortState(true, null, 0, 0, false, false, false) },
-        new("com4", "analyzer-b", "enforced", "none", 16384, true, new("serial", "COM4", null, null, new SerialSettings(19200)))
+        new("com4", "analyzer-b", "enforced", "none", 16384, true, new("serial", "COM4", null, null, new PortGateSerialSettings(19200)))
         { StateCode = "PORTGATE-OBSERVE-NOT-ALLOWED" },
     ]);
 

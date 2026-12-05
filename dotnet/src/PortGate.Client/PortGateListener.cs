@@ -2,7 +2,6 @@ using System.Net;
 using System.Net.Security;
 using System.Net.Sockets;
 using System.Security.Cryptography;
-using Astm.Transport;
 
 namespace PortGate.Client;
 
@@ -11,7 +10,7 @@ namespace PortGate.Client;
 /// The server speaks first and gives each accepted connection its role by opening it with
 /// <see cref="PortGateAdminClient.OpenAsync"/> or <see cref="PortGateChannel.OpenAsync"/>.
 /// </summary>
-public sealed class PortGateListener(IPEndPoint local, TlsOptions? tls = null) : IDisposable
+public sealed class PortGateListener(IPEndPoint local, SslServerAuthenticationOptions? tls = null) : IDisposable
 {
     private readonly TcpListener _listener = new(local);
 
@@ -19,7 +18,13 @@ public sealed class PortGateListener(IPEndPoint local, TlsOptions? tls = null) :
 
     public void Start() => _listener.Start();
 
-    public Task<Stream> AcceptAsync(CancellationToken cancellationToken = default) => LocalTransportProvider.AcceptAsync(_listener, tls, cancellationToken);
+    public async Task<Stream> AcceptAsync(CancellationToken cancellationToken = default)
+    {
+        var socket = await _listener.AcceptSocketAsync(cancellationToken).ConfigureAwait(false);
+        return await PortGateEndpoint.OpenStreamAsync(socket,
+            tls is null ? null : (stream, token) => stream.AuthenticateAsServerAsync(tls, token),
+            cancellationToken).ConfigureAwait(false);
+    }
 
     public void Dispose() => _listener.Dispose();
 

@@ -3,6 +3,7 @@ using System.Net.Security;
 using System.Security.Cryptography.X509Certificates;
 using Astm.Abstractions.Transport;
 using Astm.Transport;
+using Astm.Transport.PortGate;
 using PortGate.Client;
 using Astm.Abstractions.Tracing;
 using System.Text.Json;
@@ -72,11 +73,11 @@ public sealed class ServiceTransportFactory : IServiceTransportFactory
                 transferred = true; return new(stream, owner: certificates);
             }
             if (target.Kind != "portgate" || string.IsNullOrWhiteSpace(target.PortId)) throw new ServiceException("transport.invalid");
-            var channel = await PortGateChannel.ConnectAsync(new(target.Host!, target.Port) { Tls = tls },
+            var channel = await PortGateTransportProvider.ConnectAsync(new(target.Host!, target.Port) { Tls = tls },
                 new("astm-service/" + config.Id, target.PortId), deadline.Token).ConfigureAwait(false);
             try
             {
-                if (serial is not null && channel.Port.Serial != serial) throw new ServiceException("transport.portgate.settings-mismatch");
+                if (serial is not null && channel.Port.Serial?.ToAstm() != serial) throw new ServiceException("transport.portgate.settings-mismatch");
                 var drains = new PortGateDrains(channel, trace);
                 try
                 {

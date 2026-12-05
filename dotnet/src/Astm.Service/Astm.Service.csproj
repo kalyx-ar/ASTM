@@ -3,6 +3,6 @@
   <ItemGroup>
     <ProjectReference Include="../Astm.Runtime/Astm.Runtime.csproj" />
     <ProjectReference Include="../Astm.Transport/Astm.Transport.csproj" />
-    <ProjectReference Include="../PortGate.Client/PortGate.Client.csproj" />
+    <ProjectReference Include="../Astm.Transport.PortGate/Astm.Transport.PortGate.csproj" />
   </ItemGroup>
 </Project>

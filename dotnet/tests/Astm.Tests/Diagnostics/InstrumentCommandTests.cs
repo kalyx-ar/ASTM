@@ -55,7 +55,7 @@ public sealed class InstrumentCommandTests
         var local = new DiagnosticConnection(DiagnosticTransport.LocalSerial, "", 0) { SerialPort = "COM210", Serial = settings };
         Assert.Equal(settings, Assert.IsType<Astm.Transport.SerialTarget>(local.Target()).Settings);
         var remote = local with { Kind = DiagnosticTransport.PortGate, Host = "127.0.0.1", Port = 28240, AgentPort = "p1", Controller = "test", ConfigureSerial = true };
-        Assert.Equal(settings, Assert.IsType<global::PortGate.Client.PortGateTarget>(remote.Target()).Settings);
-        Assert.Null(Assert.IsType<global::PortGate.Client.PortGateTarget>((remote with { ConfigureSerial = false }).Target()).Settings);
+        Assert.Equal(settings, Assert.IsType<global::Astm.Transport.PortGate.PortGateTarget>(remote.Target()).Settings);
+        Assert.Null(Assert.IsType<global::Astm.Transport.PortGate.PortGateTarget>((remote with { ConfigureSerial = false }).Target()).Settings);
     }
 }

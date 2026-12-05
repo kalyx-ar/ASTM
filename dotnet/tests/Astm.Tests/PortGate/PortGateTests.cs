@@ -10,6 +10,7 @@ using Astm.Runtime.Tracing;
 using Astm.Testing;
 using Astm.Tests.Architect;
 using Astm.Transport;
+using Astm.Transport.PortGate;
 using PortGate.Client;
 
 namespace Astm.Tests.PortGate;
@@ -133,8 +134,8 @@ public class PortGateTests
         await using var agent = await PortGateProcess.StartAsync(((IPEndPoint)instrumentListener.LocalEndpoint).Port);
         using var instrumentSocket = await instrumentListener.AcceptTcpClientAsync().WaitAsync(Timeout);
 
-        await using var first = await PortGateChannel.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
-        await using var second = await PortGateChannel.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-backup", "architect-port"), CancellationToken.None);
+        await using var first = await PortGateChannel.ConnectAsync(new PortGateEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
+        await using var second = await PortGateChannel.ConnectAsync(new PortGateEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-backup", "architect-port"), CancellationToken.None);
         Assert.Equal("architect-01", first.Port.InstrumentId);
         var lease = await first.AcquireAsync();
         var stream = first.Stream!;
@@ -160,9 +161,9 @@ public class PortGateTests
         using var instrumentSocket = await instrumentListener.AcceptTcpClientAsync().WaitAsync(Timeout);
 
         PortGateHandoverRequest? asked = null;
-        await using var owner = await PortGateChannel.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port),
+        await using var owner = await PortGateChannel.ConnectAsync(new PortGateEndpoint("127.0.0.1", agent.Port),
             new PortGateOptions("edc-test", "architect-port") { HandoverDecision = request => { asked = request; return true; } }, CancellationToken.None);
-        await using var requester = await PortGateChannel.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-backup", "architect-port"), CancellationToken.None);
+        await using var requester = await PortGateChannel.ConnectAsync(new PortGateEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-backup", "architect-port"), CancellationToken.None);
         var lease = await owner.AcquireAsync();
 
         // Only a queued controller may ask.
@@ -195,13 +196,13 @@ public class PortGateTests
 
         // With administration they are routed to the agent and applied hot: only that port reopens, the Link endpoint
         // and every other connection stay up.
-        await using var bystander = await PortGateChannel.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
+        await using var bystander = await PortGateChannel.ConnectAsync(new PortGateEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
         var provider = new PortGateTransportProvider((_, token) => agent.AdminAsync());
         await using (var stream = await provider.OpenAsync(target, CancellationToken.None))
             Assert.True(stream.CanWrite);
         Assert.Equal("PORTGATE-HANDOVER-NO-OWNER", (await bystander.RequestHandoverAsync(null, CancellationToken.None).WaitAsync(Timeout)).Code);
-        await using var check = await PortGateChannel.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
-        Assert.Equal(required, check.Port.Serial);
+        await using var check = await PortGateChannel.ConnectAsync(new PortGateEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
+        Assert.Equal(required, check.Port.Serial?.ToAstm());
         Assert.Equal("serial", check.Port.DeviceKind);
         await using var admin = await agent.AdminAsync();
         Assert.Contains(await admin.ReadEventsAsync(), e => e.Kind == "config-applied" && e.Detail!.Contains("without restarting Link", StringComparison.Ordinal));
@@ -258,7 +259,7 @@ public class PortGateTests
         using var instrument = await instrumentListener.AcceptTcpClientAsync().WaitAsync(Timeout);
 
         // A quality server observes without holding the port.
-        await using var observer = await PortGateChannel.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-quality", "architect-port"), CancellationToken.None);
+        await using var observer = await PortGateChannel.ConnectAsync(new PortGateEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-quality", "architect-port"), CancellationToken.None);
         Assert.Equal(new PortGateObserving(true, Traffic: true), await observer.ObserveAsync(true, CancellationToken.None).WaitAsync(Timeout));
         using var watching = new CancellationTokenSource(Timeout);
         var observations = observer.ObservationsAsync(watching.Token).GetAsyncEnumerator(watching.Token);
@@ -266,7 +267,7 @@ public class PortGateTests
         Assert.True(await observations.MoveNextAsync());
         Assert.Equal((0, (byte)0x05), (observations.Current.Direction, observations.Current.Data.Span[0]));
 
-        await using var owner = await PortGateChannel.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
+        await using var owner = await PortGateChannel.ConnectAsync(new PortGateEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
         await owner.AcquireAsync();
         await Task.Delay(200);
         await owner.Stream!.WriteAsync(new byte[] { 0x06 });
@@ -300,7 +301,7 @@ public class PortGateTests
         await agent.ConfigureAsync(configuration);
         using var instrument = await instrumentListener.AcceptTcpClientAsync().WaitAsync(Timeout);
 
-        await using var observer = await PortGateChannel.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-quality", "architect-port"), CancellationToken.None);
+        await using var observer = await PortGateChannel.ConnectAsync(new PortGateEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-quality", "architect-port"), CancellationToken.None);
         Assert.Equal(new PortGateObserving(true, Traffic: false), await observer.ObserveAsync(true, CancellationToken.None).WaitAsync(Timeout));
         using var watching = new CancellationTokenSource(Timeout);
         var states = observer.PortStatesAsync(watching.Token).GetAsyncEnumerator(watching.Token);
@@ -308,7 +309,7 @@ public class PortGateTests
         Assert.Null(states.Current.Owner);
         Assert.False(states.Current.Shared);
 
-        await using var owner = await PortGateChannel.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
+        await using var owner = await PortGateChannel.ConnectAsync(new PortGateEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
         await owner.AcquireAsync();
         do Assert.True(await states.MoveNextAsync());
         while (states.Current.Owner is null);

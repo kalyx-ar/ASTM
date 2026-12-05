@@ -1,5 +1,3 @@
-using Astm.Abstractions.Transport;
-
 namespace PortGate.Client;
 
 /// <summary>Rights of a controller on a port besides using it (spec/admin-v1.md).</summary>
@@ -9,25 +7,25 @@ public enum PortGateRights : ulong { None = 0, KillSwitch = 1, Contest = 2, Obse
 public sealed record PortGateController(string Id, int Priority = 0, string? CertificateSha256 = null, PortGateRights Rights = PortGateRights.None);
 
 /// <summary>
-/// Device of a port: a local serial port of the agent with the same <see cref="SerialSettings"/> a local COM would use,
+/// Device of a port: a local serial port of the agent with the same <see cref="PortGateSerialSettings"/> a local COM would use,
 /// an Ethernet instrument (or terminal server) the agent connects to, or one that connects to the agent.
 /// </summary>
 public sealed record PortGateDevice
 {
     public string? Path { get; init; }
-    public SerialSettings Settings { get; init; } = new();
+    public PortGateSerialSettings Settings { get; init; } = new();
     public string? Host { get; init; }
     public int TcpPort { get; init; }
     /// <summary>The instrument connects to the agent (it is a TCP client) on <see cref="Host"/>:<see cref="TcpPort"/>.</summary>
     public bool Listen { get; init; }
 
-    public static PortGateDevice Serial(string path, SerialSettings? settings = null) => new() { Path = path, Settings = settings ?? new() };
+    public static PortGateDevice Serial(string path, PortGateSerialSettings? settings = null) => new() { Path = path, Settings = settings ?? new() };
 
     /// <summary>A driver-free serial line in the bench; the peer is a loopback TCP listener and the agent applies line timing/data width.</summary>
-    public static PortGateDevice TestSerial(int peerPort, SerialSettings? settings = null)
+    public static PortGateDevice TestSerial(int peerPort, PortGateSerialSettings? settings = null)
     {
         if (peerPort is < 1 or > 65535) throw new ArgumentOutOfRangeException(nameof(peerPort));
-        if (settings?.FlowControl is not (null or SerialFlowControl.None)) throw new ArgumentException("Test serial supports flow control None.", nameof(settings));
+        if (settings?.FlowControl is not (null or PortGateFlowControl.None)) throw new ArgumentException("Test serial supports flow control None.", nameof(settings));
         return Serial("test://127.0.0.1:" + peerPort, settings);
     }
 

@@ -17,6 +17,7 @@ using System.Net.Sockets;
 using Astm.Protocol.Mllp;
 using Astm.Protocol.Hl7v2;
 using Astm.Tests.PortGate;
+using Astm.Transport.PortGate;
 using PortGate.Client;
 using Astm.Plugin.Testing.Synthetic;
 using Astm.Plugins;
@@ -45,7 +46,7 @@ public sealed class ServiceTests
         var plugin = new ArchitectPlugin(); var profile = plugin.Profiles[0];
         var serial = profile.Transport!.Serial!.Default;
         await agent.ConfigureAsync(PortGateProcess.Configuration(0) with
-        { Ports = [new PortGatePort("synthetic-port", "synthetic", PortGateDevice.TestSerial(((IPEndPoint)listener.LocalEndpoint).Port, serial),
+        { Ports = [new PortGatePort("synthetic-port", "synthetic", PortGateDevice.TestSerial(((IPEndPoint)listener.LocalEndpoint).Port, serial.ToPortGate()),
             [new PortGateController("astm-service/synthetic", 10)])] });
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(10));
         using var instrument = await listener.AcceptTcpClientAsync(timeout.Token);

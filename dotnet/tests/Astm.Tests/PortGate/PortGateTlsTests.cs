@@ -4,6 +4,7 @@ using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using Astm.Transport;
+using Astm.Transport.PortGate;
 using PortGate.Client;
 
 namespace Astm.Tests.PortGate;
@@ -30,7 +31,7 @@ public class PortGateTlsTests
         await using var agent = await StartTlsAsync(((IPEndPoint)instrumentListener.LocalEndpoint).Port, pki);
         using var instrument = await instrumentListener.AcceptTcpClientAsync().WaitAsync(Timeout);
 
-        await using var channel = await PortGateChannel.ConnectAsync(pki.Endpoint(agent.Port, pki.Controller), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
+        await using var channel = await PortGateTransportProvider.ConnectAsync(pki.Endpoint(agent.Port, pki.Controller), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
         await channel.AcquireAsync();
         var stream = channel.Stream!;
         await Task.Delay(200);
@@ -55,7 +56,7 @@ public class PortGateTlsTests
         await using var agent = await StartTlsAsync(((IPEndPoint)instrumentListener.LocalEndpoint).Port, pki);
 
         await Assert.ThrowsAnyAsync<Exception>(() =>
-            PortGateChannel.ConnectAsync(pki.Endpoint(agent.Port, clientCertificate: null), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None));
+            PortGateTransportProvider.ConnectAsync(pki.Endpoint(agent.Port, clientCertificate: null), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None));
     }
 
     [PortGateFact]
@@ -67,7 +68,7 @@ public class PortGateTlsTests
         await using var agent = await StartTlsAsync(((IPEndPoint)instrumentListener.LocalEndpoint).Port, pki);
 
         await Assert.ThrowsAnyAsync<Exception>(() =>
-            PortGateChannel.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port") { HandshakeTimeout = TimeSpan.FromSeconds(5) }, CancellationToken.None));
+            PortGateTransportProvider.ConnectAsync(new TcpEndpoint("127.0.0.1", agent.Port), new PortGateOptions("edc-test", "architect-port") { HandshakeTimeout = TimeSpan.FromSeconds(5) }, CancellationToken.None));
     }
 
     [PortGateFact]
@@ -82,7 +83,7 @@ public class PortGateTlsTests
         // The host trusts another CA: the handshake must fail on the host side.
         var endpoint = pki.Endpoint(agent.Port, pki.Controller) with { Tls = pki.Endpoint(agent.Port, pki.Controller).Tls! with { CertificateValidation = other.Validator } };
         await Assert.ThrowsAnyAsync<Exception>(() =>
-            PortGateChannel.ConnectAsync(endpoint, new PortGateOptions("edc-test", "architect-port"), CancellationToken.None));
+            PortGateTransportProvider.ConnectAsync(endpoint, new PortGateOptions("edc-test", "architect-port"), CancellationToken.None));
     }
 
     [PortGateFact]
@@ -94,12 +95,12 @@ public class PortGateTlsTests
         await using var agent = await StartTlsAsync(((IPEndPoint)instrumentListener.LocalEndpoint).Port, pki, backupCertificateSha256: Convert.ToHexStringLower(SHA256.HashData(pki.Backup.RawData)));
 
         // A valid certificate (same CA) whose CN is not the controller it claims to be.
-        await using var intruder = await PortGateChannel.ConnectAsync(pki.Endpoint(agent.Port, pki.Intruder), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
+        await using var intruder = await PortGateTransportProvider.ConnectAsync(pki.Endpoint(agent.Port, pki.Intruder), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
         var refused = await Assert.ThrowsAsync<IOException>(() => intruder.AcquireAsync().WaitAsync(Timeout));
         Assert.Contains("PORTGATE-IDENTITY-MISMATCH", refused.Message);
 
         // A certificate pinned by its SHA-256 for edc-backup is accepted even though its CN differs.
-        await using var backup = await PortGateChannel.ConnectAsync(pki.Endpoint(agent.Port, pki.Backup), new PortGateOptions("edc-backup", "architect-port"), CancellationToken.None);
+        await using var backup = await PortGateTransportProvider.ConnectAsync(pki.Endpoint(agent.Port, pki.Backup), new PortGateOptions("edc-backup", "architect-port"), CancellationToken.None);
         var lease = await backup.AcquireAsync().WaitAsync(Timeout);
         Assert.True(lease.Generation > 0);
     }
@@ -146,9 +147,9 @@ public class PortGateTlsTests
         await agent.ConfigureAsync(configuration, pki.ProvisionAsync, tls: true);
         using var instrument = await instrumentListener.AcceptTcpClientAsync().WaitAsync(Timeout);
 
-        await using var owner = await PortGateChannel.ConnectAsync(pki.Endpoint(agent.Port, pki.Controller), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
-        await using var killer = await PortGateChannel.ConnectAsync(pki.Endpoint(agent.Port, pki.Backup), new PortGateOptions("edc-backup", "architect-port"), CancellationToken.None);
-        await using var observer = await PortGateChannel.ConnectAsync(pki.Endpoint(agent.Port, pki.Intruder), new PortGateOptions("intruder", "architect-port"), CancellationToken.None);
+        await using var owner = await PortGateTransportProvider.ConnectAsync(pki.Endpoint(agent.Port, pki.Controller), new PortGateOptions("edc-test", "architect-port"), CancellationToken.None);
+        await using var killer = await PortGateTransportProvider.ConnectAsync(pki.Endpoint(agent.Port, pki.Backup), new PortGateOptions("edc-backup", "architect-port"), CancellationToken.None);
+        await using var observer = await PortGateTransportProvider.ConnectAsync(pki.Endpoint(agent.Port, pki.Intruder), new PortGateOptions("intruder", "architect-port"), CancellationToken.None);
         var lease = await owner.AcquireAsync();
         using var observing = new CancellationTokenSource(Timeout);
         var observed = observer.SecurityEventsAsync(observing.Token).GetAsyncEnumerator(observing.Token);
@@ -165,7 +166,7 @@ public class PortGateTlsTests
         // Contest with secure close: the killer is dropped and blocked, the port is closed for everyone.
         Assert.True(await observer.ContestAsync(killId, "no maintenance window", secureClose: true, CancellationToken.None).WaitAsync(Timeout) > 0);
         await WaitForEventAsync(killer, PortGateEventKind.Closed, null);
-        await using (var again = await PortGateChannel.ConnectAsync(pki.Endpoint(agent.Port, pki.Backup), new PortGateOptions("edc-backup", "architect-port"), CancellationToken.None))
+        await using (var again = await PortGateTransportProvider.ConnectAsync(pki.Endpoint(agent.Port, pki.Backup), new PortGateOptions("edc-backup", "architect-port"), CancellationToken.None))
         {
             var blocked = await Assert.ThrowsAnyAsync<Exception>(() => again.AcquireAsync().WaitAsync(Timeout));
             Assert.Contains("PORTGATE-CONTROLLER-BLOCKED", blocked.Message);
@@ -189,11 +190,11 @@ public class PortGateTlsTests
         var serverSha = Convert.ToHexStringLower(SHA256.HashData(pki.Server.RawData));
         string? agentSha = null;
         // The server listens; it accepts only the agent whose self-signed certificate it pinned.
-        using var listener = new PortGateListener(new IPEndPoint(IPAddress.Loopback, 0), new TlsOptions
+        using var listener = new PortGateListener(new IPEndPoint(IPAddress.Loopback, 0), new SslServerAuthenticationOptions
         {
             ServerCertificate = pki.Server,
-            RequireClientCertificate = true,
-            CertificateValidation = (_, certificate, _, _) => certificate is not null && agentSha is not null &&
+            ClientCertificateRequired = true,
+            RemoteCertificateValidationCallback = (_, certificate, _, _) => certificate is not null && agentSha is not null &&
                 Convert.ToHexStringLower(SHA256.HashData(certificate.GetRawCertData())) == agentSha,
         });
         listener.Start();

@@ -9,7 +9,7 @@ using Astm.Abstractions.Transport;
 using Astm.Formats.Medical.Model;
 using Astm.Abstractions.Tracing;
 using Astm.Transport;
-using PortGate.Client;
+using Astm.Transport.PortGate;
 using Astm.Plugin.BioRad.Cfx;
 using Astm.Plugin.Sysmex.Urinalysis;
 using Astm.Runtime.Tracing;

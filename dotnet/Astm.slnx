@@ -42,6 +42,7 @@
     <Project Path="src/Astm.Protocol.Mllp/Astm.Protocol.Mllp.csproj" />
     <Project Path="src/Astm.Protocol.Modbus/Astm.Protocol.Modbus.csproj" />
     <Project Path="src/Astm.Transport/Astm.Transport.csproj" />
+    <Project Path="src/Astm.Transport.PortGate/Astm.Transport.PortGate.csproj" />
     <Project Path="src/PortGate.Client/PortGate.Client.csproj" />
   </Folder>
   <Folder Name="/src/Flujo clinico/">

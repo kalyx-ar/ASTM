@@ -3,6 +3,7 @@ using System.Net;
 using System.Net.Sockets;
 using Astm.Abstractions.Transport;
 using Astm.Transport;
+using Astm.Transport.PortGate;
 using PortGate.Client;
 
 namespace Astm.Diagnostics;
@@ -39,7 +40,7 @@ public static class PortGateBench
             var accepting = peerListener.AcceptTcpClientAsync(token).AsTask();
             await using var admin = await PortGateAdminClient.ConnectAsync("127.0.0.1", int.Parse(adminPort), "test-bench", cancellationToken: token);
             var configuration = new PortGateConfiguration("test-agent", [new("scenario", "scenario",
-                PortGateDevice.TestSerial(((IPEndPoint)peerListener.LocalEndpoint).Port, serial), [new("scenario", 10)])])
+                PortGateDevice.TestSerial(((IPEndPoint)peerListener.LocalEndpoint).Port, serial.ToPortGate()), [new("scenario", 10)])])
                 { ListenHost = "127.0.0.1", PlatformProfile = "test" };
             var linkPort = await admin.SetConfigAsync(1, configuration, token);
             using var peer = await accepting.WaitAsync(token); peer.NoDelay = true;

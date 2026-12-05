@@ -139,8 +139,10 @@ public sealed record GatewayView(string Id, string Host, int Port, bool Tls, boo
     public bool? ObserverSoftKill { get; init; }
     public IReadOnlyList<GatewayPortView> Ports { get; init; } = [];
 }
+public sealed record GatewayDeviceDescription(string Kind, string? Path, string? Host, int? Port, SerialSettings? Serial);
+
 public sealed record GatewayPortView(string PortId, string? InstrumentId, string Ownership, string TraceCapture, int MaxWriteBytes,
-    bool QueuedAcquisition, PortGate.Client.PortGateAnnouncedDevice? Device, IReadOnlyList<GatewayPortInstrument> Instruments)
+    bool QueuedAcquisition, GatewayDeviceDescription? Device, IReadOnlyList<GatewayPortInstrument> Instruments)
 {
     public string? VirtualCom { get; init; }
     public PortGate.Client.PortGatePortState? State { get; init; }

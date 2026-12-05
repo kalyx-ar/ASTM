@@ -1,12 +1,10 @@
 using System.Collections.Concurrent;
 using System.Net.Security;
-using System.Net.Sockets;
 using System.Security.Authentication;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Threading.Channels;
-using Astm.Transport;
 
 namespace PortGate.Client;
 
@@ -70,38 +68,41 @@ public sealed class PortGateAdminClient : IAsyncDisposable
     public static async Task<PortGateAdminClient> ConnectAsync(string host, int port, string serverId, string? agentCertificateSha256 = null,
         X509Certificate2? clientCertificate = null, CancellationToken cancellationToken = default)
     {
-        var client = new TcpClient { NoDelay = true };
-        try
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromSeconds(10));
+        var pinned = agentCertificateSha256?.Replace(":", "", StringComparison.Ordinal).ToLowerInvariant();
+        var endpoint = new PortGateEndpoint(host, port)
         {
-            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
-            timeout.CancelAfter(TimeSpan.FromSeconds(10));
-            await client.ConnectAsync(host, port, timeout.Token).ConfigureAwait(false);
-            Stream stream = client.GetStream();
-            if (agentCertificateSha256 is not null || clientCertificate is not null)
+            Tls = pinned is not null || clientCertificate is not null ? new SslClientAuthenticationOptions
             {
-                var pinned = agentCertificateSha256?.Replace(":", "", StringComparison.Ordinal).ToLowerInvariant();
-                var tls = new SslStream(client.GetStream(), leaveInnerStreamOpen: false);
-                await tls.AuthenticateAsClientAsync(new SslClientAuthenticationOptions
-                {
-                    TargetHost = host,
-                    EnabledSslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13,
-                    CertificateRevocationCheckMode = X509RevocationMode.NoCheck,
-                    // The agent certificate is self-signed: it is trusted by fingerprint, never by name or chain.
-                    RemoteCertificateValidationCallback = (_, certificate, _, _) => certificate is not null &&
-                        (pinned is null || Convert.ToHexStringLower(SHA256.HashData(certificate.GetRawCertData())) == pinned),
-                    // The agent pins this certificate by fingerprint, so it is offered whatever CA list the agent announces.
-                    LocalCertificateSelectionCallback = (_, _, _, _, _) => clientCertificate!,
-                    ClientCertificates = clientCertificate is null ? null : [clientCertificate],
-                }, timeout.Token).ConfigureAwait(false);
-                stream = tls;
-            }
-            return await OpenAsync(new OwnedStream(stream, client), serverId, timeout.Token).ConfigureAwait(false);
-        }
-        catch
-        {
-            client.Dispose();
-            throw;
-        }
+                TargetHost = host,
+                EnabledSslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13,
+                CertificateRevocationCheckMode = X509RevocationMode.NoCheck,
+                // Administration trusts the configured fingerprint and offers the configured client certificate.
+                RemoteCertificateValidationCallback = (_, certificate, _, _) => certificate is not null &&
+                    (pinned is null || Convert.ToHexStringLower(SHA256.HashData(certificate.GetRawCertData())) == pinned),
+                LocalCertificateSelectionCallback = (_, _, _, _, _) => clientCertificate!,
+                ClientCertificates = clientCertificate is null ? null : [clientCertificate],
+            } : null,
+        };
+        var stream = await endpoint.ConnectAsync(timeout.Token).ConfigureAwait(false);
+        return await OpenAsync(stream, serverId, timeout.Token).ConfigureAwait(false);
+    }
+
+    /// <summary>Updates the serial settings of a configured port and returns the active Link port.</summary>
+    public async Task<int> SetSerialSettingsAsync(string portId, PortGateSerialSettings settings, int currentLinkPort, CancellationToken cancellationToken)
+    {
+        var (revision, configuration) = await GetConfigAsync(cancellationToken).ConfigureAwait(false);
+        var ports = configuration?.GetValueOrDefault(7UL) as List<object?>
+            ?? throw new PortGateException("PORTGATE-CH-NOT-CONFIGURED", "the agent has no configuration");
+        var port = ports.OfType<SortedDictionary<ulong, object?>>().FirstOrDefault(entry => entry.GetValueOrDefault(0UL) as string == portId)
+            ?? throw new PortGateException("PORTGATE-CH-UNKNOWN-PORT", $"port {portId} is not configured");
+        if (port.GetValueOrDefault(2UL) is not SortedDictionary<ulong, object?> device || device.GetValueOrDefault(0UL) is not 0UL)
+            throw new PortGateException("PORTGATE-CH-NOT-SERIAL", $"port {portId} is not a serial device");
+
+        PortGateDevices.Apply(device, settings);
+        var body = await RequestAsync(LinkType.SetConfig, LinkCbor.Map((1, revision + 1), (2, configuration)), cancellationToken).ConfigureAwait(false);
+        return (int)(body.GetValueOrDefault(1UL) as ulong? ?? (ulong)currentLinkPort);
     }
 
     /// <summary>

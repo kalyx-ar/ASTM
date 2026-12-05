@@ -2,6 +2,7 @@ using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using System.Text.Json;
 using Astm.Operations;
+using Astm.Transport.PortGate;
 
 namespace Astm.Service;
 
@@ -198,7 +199,8 @@ public sealed class CommunicationService : IAsyncDisposable
                     {
                         Reachable = true, AgentId = agent.AgentId, AgentEpoch = agent.AgentEpoch, Platform = agent.Platform, ObserverSoftKill = agent.ObserverSoftKill,
                         Ports = agent.Ports.Select(port => new GatewayPortView(port.PortId, port.InstrumentId, port.Ownership, port.TraceCapture, port.MaxWriteBytes,
-                            port.QueuedAcquisition, port.Device, PortInstruments(configuration, target.Gateway, port))
+                            port.QueuedAcquisition, port.Device is { } device
+                                ? new(device.Kind, device.Path, device.Host, device.Port, device.Serial?.ToAstm()) : null, PortInstruments(configuration, target.Gateway, port))
                         { VirtualCom = port.VirtualCom, State = port.State, StateCode = port.State is null ? port.StateCode ?? "state.not-observed" : null }).ToArray(),
                     };
                 }
@@ -221,7 +223,7 @@ public sealed class CommunicationService : IAsyncDisposable
                 try
                 {
                     if (ConfigurationRules.ExpectedSerial(i.Effective, _profiles[i.Effective.ProfileId].Bind(i.Effective)) is { } expected)
-                        match = port.Device?.Serial == expected;
+                        match = port.Device?.Serial?.ToAstm() == expected;
                 }
                 catch (Exception exception) when (exception is ServiceException or ArgumentException or InvalidOperationException or TimeZoneNotFoundException) { }
                 return new GatewayPortInstrument(i.Configured.Id, inSession, match);
@@ -421,7 +423,7 @@ public sealed class CommunicationService : IAsyncDisposable
             throw new ServiceException("transport.portgate.unreachable");
         }
         var port = agent.Ports.FirstOrDefault(p => p.PortId == transport.PortId) ?? throw new ServiceException("transport.portgate.port-unknown");
-        if (ConfigurationRules.ExpectedSerial(effective, _profiles[effective.ProfileId].Bind(effective)) is { } expected && port.Device?.Serial != expected)
+        if (ConfigurationRules.ExpectedSerial(effective, _profiles[effective.ProfileId].Bind(effective)) is { } expected && port.Device?.Serial?.ToAstm() != expected)
             throw new ServiceException("transport.portgate.settings-mismatch");
         return "verified";
     }

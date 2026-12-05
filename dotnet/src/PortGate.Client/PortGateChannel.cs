@@ -1,8 +1,6 @@
 using System.Collections.Concurrent;
 using System.Runtime.CompilerServices;
 using System.Threading.Channels;
-using Astm.Abstractions.Transport;
-using Astm.Transport;
 
 namespace PortGate.Client;
 
@@ -41,15 +39,15 @@ public sealed record PortGateEvent(PortGateEventKind Kind, DateTimeOffset Timest
 public sealed record PortGateLease(uint Generation, Guid TransferId, TimeSpan Duration, bool UncertainTx, ulong UnownedRxBytes);
 
 /// <summary>Port as the agent announces it, including the serial settings in force (null for TCP devices).</summary>
-public sealed record PortGatePortInfo(string PortId, string? InstrumentId, int MaxWriteBytes, string? DeviceKind, SerialSettings? Serial)
+public sealed record PortGatePortInfo(string PortId, string? InstrumentId, int MaxWriteBytes, string? DeviceKind, PortGateSerialSettings? Serial)
 {
     public bool ObserverSoftKill { get; init; }
 }
 
 /// <summary>
 /// Connection to one port of a PortGate agent (spec/link-v1.md, spec/admin-v1.md). Acquiring the port yields a
-/// <see cref="Stream"/> for that tenure: an ASTM session runs on it, and it ends when the tenure ends (release,
-/// revocation, kill switch, connection loss). The lease is renewed automatically while held.
+/// <see cref="Stream"/> for that tenure, which ends on release,
+/// revocation, kill switch or connection loss. The lease is renewed automatically while held.
 /// </summary>
 public sealed class PortGateChannel : IAsyncDisposable
 {
@@ -95,12 +93,12 @@ public sealed class PortGateChannel : IAsyncDisposable
     /// <summary>Stream of the current tenure, or null while the port is not held.</summary>
     public Stream? Stream => _tenure?.Stream;
 
-    public static async Task<PortGateChannel> ConnectAsync(TcpEndpoint agent, PortGateOptions options, CancellationToken cancellationToken)
+    public static async Task<PortGateChannel> ConnectAsync(PortGateEndpoint agent, PortGateOptions options, CancellationToken cancellationToken)
     {
         using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         timeout.CancelAfter(options.HandshakeTimeout);
         // TLS is decided by the endpoint and never downgraded; the agent verifies the client certificate (mTLS) or PSK.
-        var stream = await LocalTransportProvider.ConnectAsync(agent, timeout.Token).ConfigureAwait(false);
+        var stream = await agent.ConnectAsync(timeout.Token).ConfigureAwait(false);
         return await OpenAsync(stream, options, cancellationToken).ConfigureAwait(false);
     }
 

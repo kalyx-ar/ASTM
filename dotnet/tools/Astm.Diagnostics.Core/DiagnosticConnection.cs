@@ -1,7 +1,7 @@
 using System.Net;
 using Astm.Abstractions.Transport;
 using Astm.Transport;
-using PortGate.Client;
+using Astm.Transport.PortGate;
 
 namespace Astm.Diagnostics;
 

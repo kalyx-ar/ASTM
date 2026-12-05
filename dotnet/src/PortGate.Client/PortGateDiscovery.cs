@@ -1,6 +1,3 @@
-using Astm.Abstractions.Transport;
-using Astm.Transport;
-
 namespace PortGate.Client;
 
 /// <summary>What an agent announces on accept (spec/link-v1.md, Hello and Capabilities).</summary>
@@ -17,7 +14,7 @@ public sealed record PortGateAnnouncedPort(string PortId, string? InstrumentId, 
 }
 
 /// <summary>Device in force as the agent announces it: path for serial devices, host/port for TCP ones.</summary>
-public sealed record PortGateAnnouncedDevice(string Kind, string? Path, string? Host, int? Port, SerialSettings? Serial);
+public sealed record PortGateAnnouncedDevice(string Kind, string? Path, string? Host, int? Port, PortGateSerialSettings? Serial);
 
 /// <summary>
 /// Read-only inspection of an agent: it never acquires a port nor changes the agent configuration. With observation,
@@ -26,13 +23,13 @@ public sealed record PortGateAnnouncedDevice(string Kind, string? Path, string? 
 /// </summary>
 public static class PortGateDiscovery
 {
-    public static async Task<PortGateAgentDescription> DescribeAsync(TcpEndpoint agent, string controllerId, bool observe,
+    public static async Task<PortGateAgentDescription> DescribeAsync(PortGateEndpoint agent, string controllerId, bool observe,
         TimeSpan timeout, CancellationToken cancellationToken)
     {
         if (string.IsNullOrWhiteSpace(controllerId)) throw new ArgumentException("controller id required", nameof(controllerId));
         using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         deadline.CancelAfter(timeout);
-        var stream = await LocalTransportProvider.ConnectAsync(agent, deadline.Token).ConfigureAwait(false);
+        var stream = await agent.ConnectAsync(deadline.Token).ConfigureAwait(false);
         await using (stream.ConfigureAwait(false))
             return await DescribeAsync(stream, controllerId, observe, deadline.Token).ConfigureAwait(false);
     }

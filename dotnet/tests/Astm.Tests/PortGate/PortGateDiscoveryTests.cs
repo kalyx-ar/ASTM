@@ -1,4 +1,3 @@
-using Astm.Abstractions.Transport;
 using Astm.Testing;
 using PortGate.Client;
 
@@ -57,7 +56,7 @@ public sealed class PortGateDiscoveryTests
         Assert.Equal(("com3", "analyzer-a", "enforced", "durable", 4096, true, "COM15"),
             (com3.PortId, com3.InstrumentId, com3.Ownership, com3.TraceCapture, com3.MaxWriteBytes, com3.QueuedAcquisition, com3.VirtualCom));
         Assert.Equal(("serial", "COM3"), (com3.Device!.Kind, com3.Device.Path));
-        Assert.Equal(new SerialSettings(9600, 8, SerialParity.Even) { Dtr = true, Rts = false }, com3.Device.Serial);
+        Assert.Equal(new PortGateSerialSettings(9600, 8, PortGateParity.Even) { Dtr = true, Rts = false }, com3.Device.Serial);
         Assert.Equal(new PortGatePortState(true, "astm-service/a", 7, 1, false, false, true), com3.State);
         var lan = description.Ports[1];
         Assert.Equal(("tcp", "192.0.2.10", 5000), (lan.Device!.Kind, lan.Device.Host, lan.Device.Port));

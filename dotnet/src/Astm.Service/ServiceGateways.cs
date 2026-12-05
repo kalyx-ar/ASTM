@@ -1,6 +1,7 @@
 using System.Net.Sockets;
 using System.Security.Authentication;
 using Astm.Transport;
+using Astm.Transport.PortGate;
 using PortGate.Client;
 
 namespace Astm.Service;
@@ -23,7 +24,7 @@ public sealed class PortGateProbe : IPortGateProbe
         try
         {
             return await PortGateDiscovery.DescribeAsync(new TcpEndpoint(gateway.Host, gateway.Port)
-            { Tls = tls, ConnectTimeout = TimeSpan.FromMilliseconds(gateway.ConnectTimeoutMs) },
+            { Tls = tls, ConnectTimeout = TimeSpan.FromMilliseconds(gateway.ConnectTimeoutMs) }.ToPortGate(),
                 gateway.ControllerId, gateway.Observe, TimeSpan.FromMilliseconds(gateway.ConnectTimeoutMs), token).ConfigureAwait(false);
         }
         finally

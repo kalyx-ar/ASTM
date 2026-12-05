@@ -6,6 +6,7 @@ using Astm.Plugins;
 using Astm.Testing;
 using Astm.Tests.PortGate;
 using Astm.Transport;
+using Astm.Transport.PortGate;
 using PortGate.Client;
 
 namespace Astm.Tests.Diagnostics;
