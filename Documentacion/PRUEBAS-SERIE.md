@@ -23,9 +23,13 @@ Es un escenario funcional derivado de la traza: prioriza el intercambio orden/re
 Compilar primero el agente nativo y después la GUI/CLI; ambas copian `portgate.exe` a su salida:
 
 ```powershell
+cmake -S PortGate -B PortGate/build/win-x64 -G "Visual Studio 18 2026" -A x64
 cmake --build PortGate/build/win-x64 --config Release
+ctest --test-dir PortGate/build/win-x64 -C Release
 dotnet publish dotnet/tools/Astm.Diagnostics.Maui -c Release -p:AstmRequireStrongName=true
 ```
+
+CMake descarga Mbed TLS y verifica su SHA-256. Para configurar con fuentes locales, usar `-DPORTGATE_MBEDTLS_SOURCE_DIR=<directorio>`. La suite .NET detecta el agente compilado o usa la ruta indicada en `PORTGATE_EXE` para ejecutar los ensayos de interoperabilidad.
 
 En Diagnostics, abrir una traza ASTM y pulsar **Probar PortGate**. Ejecuta hasta cinco mensajes, muestra el ensayo y selecciona Comunicación. El límite global suma 60 segundos al tiempo mínimo de serialización de los payloads; los timeouts del protocolo permanecen sin cambios. **Detener** cancela la prueba. El self-test de la GUI realiza un intercambio sintético por este puerto.
 

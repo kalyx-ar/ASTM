@@ -2,6 +2,10 @@
 
 Estado: política propuesta, 24 de octubre de 2026.
 
+## Instrumentación industrial
+
+Las pruebas públicas del perfil [MT-SICS](industrial/perfil-mt-sics.md) usan respuestas sintéticas. Las capturas y exportaciones de una instalación van en `trazas_externas/`, fuera del repositorio. Al preparar un corpus industrial, revisar también identificadores de lote, cliente, activo y planta, valores de producción y datos de configuración. La anonimización debe corresponder al formato del equipo. El flujo que se describe abajo está documentado para la etapa clínica.
+
 ## Hallazgo
 
 Las trazas de `trazas_externas/` son capturas reales de producción. Contienen **datos personales y clínicos**: nombres y apellidos, DNI, fechas de nacimiento, sexo, obra social, números de orden y resultados (incluidos serológicos). Se encontraron en los logs de interfaz del sistema legacy, en `legacy/Pedidos`, `legacy/Resultados` y en los logs de Sysmex. Los archivos de `Importar/` muestran principalmente controles de calidad, pero también llevan identificadores de muestra.

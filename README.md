@@ -1,46 +1,37 @@
 # ASTM
 
-Neutral integration of clinical laboratory instruments: PortGate (a protocol-agnostic serial ↔ TCP agent, administered by ASTM), a generic engine for the laboratory protocols (CLSI LIS01-A2 / LIS02-A2, a.k.a. ASTM E1381 / E1394; HL7 v2 MLLP) and vendor plugins. Any LIS/LIMS hosts it by implementing one port, `ILabWorkflowHost`.
+Librerías de integración de instrumentos de laboratorio e industriales. Cada perfil interpreta el protocolo o formato de un instrumento. El anfitrión elige el transporte, custodia los datos y decide cómo usar el resultado. ASTM se puede usar desde EDC, un LIS/LIMS u otra aplicación.
 
-Agents: [AGENTS.md](AGENTS.md) · pending work: [Documentacion/CONTINUACION.md](Documentacion/CONTINUACION.md) · documentation (Spanish): [Documentacion/README.md](Documentacion/README.md) · status: [Documentacion/ESTADO.md](Documentacion/ESTADO.md) · wire protocol: [spec/link-v1.md](spec/link-v1.md).
+| Área | Qué ofrece |
+|---|---|
+| [Núcleo compartido](Documentacion/README.md#n%C3%BAcleo-compartido) | Contratos de operación, diagnóstico, trazas y transporte por `Stream` o contenido completo entregado por el anfitrión. |
+| [Laboratorio clínico](Documentacion/clinica/README.md) | CLSI LIS01/LIS02, HL7 v2 sobre MLLP y los perfiles de Abbott, Bio-Rad, DIAGAST y Sysmex. |
+| [Instrumentación industrial](Documentacion/industrial/README.md) | Pesaje, caudal, punto de rocío, medición eléctrica y perfiles de laboratorio y obra para fuerza, viscosidad, espesor, adherencia, dureza, dimensiones, temperatura, humedad por secado, rebote en concreto y brillo. |
+| [PortGate](spec/link-v1.md) | Agente de comunicación serie/TCP con arbitraje. `PortGate.Client` y COM directo son opciones de transporte para el anfitrión. |
 
-Aplicación gráfica MAUI (entrega Windows autónoma): [diagnóstico de mantenimiento](Documentacion/DIAGNOSTICO-MANTENIMIENTO.md), con catálogo integrado, lectura de logs/exportaciones y captura TCP/SerialTunnel. Incluye Bio-Rad CFX (CSV/RDML), Sysmex U-WAM/XN-L/CS-2500, QWALYS y Abbott; cada perfil declara su evidencia y límites, sin atribuir homologación en hardware.
+## Instrumentos implementados por industria
 
-Servicio local neutral .NET, consumible desde Python u otros procesos: [contrato, configuración y ejemplos](Documentacion/SERVICIO-NEUTRAL.md). Aloja el runtime y conserva en el anfitrión la custodia, recepción durable y lógica de negocio.
+Al 5 de diciembre de 2026 hay **28 familias de instrumentos con integración implementada** en esta rama, **9 clínicas y 19 industriales**. Cada familia se cuenta una vez en su sector principal. Los modelos que comparten una integración se agrupan, al igual que las distintas interfaces de un mismo equipo. El total incluye equipos integrados mediante su software de fabricante. La [solución](dotnet/Astm.slnx) reúne estas integraciones en 7 bibliotecas clínicas y 15 industriales.
 
-## Layout
+| Sector principal | Familias | Equipos incluidos | Seguimiento |
+|---|---:|---|---|
+| [Laboratorio clínico](Documentacion/clinica/README.md) | 9 | Abbott ARCHITECT y CELL-DYN Ruby, Bio-Rad CFX, DIAGAST QWALYS 3, Sysmex CS-2500, XN-L y las líneas UF, UC y UD-10 de uroanálisis. | [#1](https://github.com/kalyx-ar/ASTM/issues/1) |
+| [Hidrocarburos y gases de proceso](Documentacion/industrial/README.md) | 4 | Anton Paar DMA mediante AP Connect, Emerson FloBoss S600+, Endress+Hauser Promass 300/500 y Vaisala DMT152. | [#2](https://github.com/kalyx-ar/ASTM/issues/2) |
+| Construcción, concreto y asfalto | 3 | Proceq Digi-Schmidt 2000 (rebote), DeFelsko PosiTest AT-A (arrancamiento) y Brookfield DV-II+Pro (viscosidad). | [#3](https://github.com/kalyx-ar/ASTM/issues/3) |
+| Metales, superficies y recubrimientos | 4 | DeFelsko PosiTector 6000, 200 y SPG (espesor o perfil de superficie) y Zehntner ZOL 1150 (brillo). | [#4](https://github.com/kalyx-ar/ASTM/issues/4) |
+| Papel, plásticos y envases | 4 | Mitutoyo LITEMATIC VL-50-B/VL-50S-B, Mark-10 Serie 5 incluido M5-2-COF, DeFelsko PosiTector SHD y máquinas de ensayo Instron mediante Bluehill Universal. | [#5](https://github.com/kalyx-ar/ASTM/issues/5) |
+| Laboratorio industrial y metrología | 4 | Balanzas METTLER TOLEDO XPR/XPR Essential, Keysight Truevolt 34461A, termómetros Fluke 1523/1524 y analizador de humedad KERN DAB 100-3. | [#6](https://github.com/kalyx-ar/ASTM/issues/6) |
 
-```text
-dotnet/      engine, channels, runtime, plugin SDK, plugins, tools and tests (net10.0)
-PortGate/   portgate agent, C++17 (Windows, POSIX; ESP32 planned)
-spec/        normative wire formats
-conformance/ vectors shared by the C++ and .NET implementations
+**Clínica está en pruebas reales.** La [matriz clínica](Documentacion/clinica/README.md) identifica los equipos con trazas reales revisadas, los que cuentan con documentación y pruebas de software, y las operaciones pendientes. **En industria sigue pendiente la validación física** de las 19 familias. El [listado industrial](Documentacion/industrial/README.md) detalla qué verificar en cada instalación y qué equipos tienen documentación para la próxima ampliación.
+
+## Código y pruebas
+
+`dotnet/Astm.slnx` agrupa las librerías compartidas y las del flujo clínico. `dotnet/plugins/` contiene los perfiles por fabricante, agrupados en clínica, industrial y pruebas. `PortGate/` contiene el agente nativo y `spec/` y `conformance/` contienen especificaciones y vectores de prueba.
+
+Para probar los perfiles industriales con archivos y flujos simulados:
+
+```powershell
+dotnet test dotnet/tests/Astm.Tests/Astm.Tests.csproj --filter FullyQualifiedName~Astm.Tests.Industrial
 ```
 
-## Build and test
-
-```bash
-dotnet test dotnet/Astm.slnx
-```
-
-```bash
-cmake -S PortGate -B PortGate/build/win-x64 -G "Visual Studio 18 2026" -A x64
-```
-
-```bash
-cmake --build PortGate/build/win-x64 --config Release
-```
-
-```bash
-ctest --test-dir PortGate/build/win-x64 -C Release
-```
-
-The first CMake configure downloads Mbed TLS 4.1.1 and checks its SHA-256 (offline: `-DPORTGATE_MBEDTLS_SOURCE_DIR=<folder>`; without TLS: `-DPORTGATE_ENABLE_TLS=OFF`). The .NET suite also runs interoperability tests (plain and mutual TLS) against `portgate` when it has been built (or when `PORTGATE_EXE` points to it); otherwise they are reported as skipped.
-
-## Data
-
-Instrument traces may contain patient data. Real traces and vendor manuals are kept out of version control (`Documentacion/trazas_externas/`, `Documentacion/manuales/`); only anonymized corpora are published. Use `astm-trace anonymize` and review its report before sharing a trace.
-
-Distribución verificada: la herramienta estándar .NET; ejecutable `dotnet/tools/Astm.Diagnostics.Maui/bin/Release/astm-diagnostics.exe`. [MAUI y NativeAOT](Documentacion/MAUI-Y-NATIVEAOT.md): WPF retirado, CLI NativeAOT y catálogo compilado; carga en caliente sólo en EDC.
-
-Mejoras de Diagnostics: interpretación por defecto, grupos completos, detección de logs, columnas automáticas/redimensionables, equipos con configuraciones internas y Lang opcional. Ver [usabilidad](Documentacion/USABILIDAD-DIAGNOSTICS.md).
+Consultá el [índice de documentación](Documentacion/README.md) para alojar el motor, operar el servicio o usar Diagnostics. El [estado](Documentacion/ESTADO.md) distingue la evidencia de pruebas y la validación en equipos. Las instrucciones de contribución y custodia de archivos están en [AGENTS.md](AGENTS.md) y [Datos de prueba](Documentacion/DATOS-DE-PRUEBA.md).

@@ -1,0 +1,51 @@
+# Instrumentación industrial
+
+Los perfiles industriales usan `Astm.Operations` y `Astm.Abstractions` para declarar capacidades y conservar evidencia. Cada perfil define datos y operaciones de su instrumento. El anfitrión identifica muestras y activos, aplica reglas de calidad y emite los informes. Las librerías se pueden consumir directamente desde un anfitrión .NET.
+
+El método de ensayo y la interfaz se verifican por separado. Por ejemplo, ASTM D4052 identifica el ensayo de densidad y ASTM E1947 especifica un formato de intercambio para cromatografía. La declaración de un formato de intercambio se hace cuando la salida del equipo o su software lo confirma. [ASTM D4052](https://store.astm.org/d4052-22.html) · [ASTM E1947](https://store.astm.org/standards/e1947)
+
+## Qué se puede integrar
+
+Hay **19 familias industriales** con código y pruebas de software en 15 bibliotecas. La validación con el equipo físico está pendiente para todas. Las pruebas disponibles usan archivos, informes y tramas sintéticas, con conexiones locales en los perfiles que las requieren. Las dos integraciones mediante exportaciones son Anton Paar DMA e Instron con Bluehill. [Resultados de verificación](../ESTADO.md) · [Inventario por industria](../../README.md#instrumentos-implementados-por-industria)
+
+| Sector principal | Familia | Lectura implementada | Qué comprobar con el equipo instalado |
+|---|---|---|---|
+| Hidrocarburos y gases | [Anton Paar DMA](perfil-ap-connect.md) | Densidad y temperatura opcional en la exportación de AP Connect. | Encabezados, unidades, método e identificación de muestra en un archivo de la instalación. |
+| Hidrocarburos y gases | [Emerson FloBoss S600+](perfil-floboss.md) | Puntos del computador de flujo por Modbus TCP. | Comparar el mapa Config600 y un valor recibido con el punto mostrado en planta. |
+| Hidrocarburos y gases | [Endress+Hauser Promass 300/500](perfil-promass.md) | Caudal, densidad y temperatura por Modbus TCP. | Verificar dirección de registro, orden de bytes y unidad para cada variable elegida. |
+| Hidrocarburos y gases | [Vaisala DMT152](perfil-vaisala-dmt152.md) | Punto de rocío y humedad en ppm por RS-485. | Cotejar el formato `FORM`, la dirección si se usa y una lectura indisponible. |
+| Construcción y asfalto | [Proceq Digi-Schmidt 2000](perfil-proceq-digi-schmidt.md) | Informe serie de rebotes y estimación de resistencia informada por el esclerómetro. | Comparar la serie de impactos y el resumen con la impresión inglesa en unidades métricas. |
+| Construcción y asfalto | [DeFelsko PosiTest AT-A](perfil-defelsko-posi.md) | Arrancamiento por USB serie. | Contrastar un ensayo terminado y uno cancelado, con unidad y estado. |
+| Construcción y asfalto | [Brookfield DV-II+Pro](perfil-brookfield-dvii-pro.md) | Impresión serie de viscosidad, temperatura, velocidad y par. | Capturar una impresión con el sistema de unidades del laboratorio y comprobar un estado fuera de rango. |
+| Metales y recubrimientos | [DeFelsko PosiTector 6000 Advanced](perfil-defelsko-posi.md) | Espesor de recubrimiento sobre metal por USB serie. | Identificar sonda, sustrato y canales si se trabaja en modo dúplex. |
+| Metales y recubrimientos | [DeFelsko PosiTector 200 Advanced](perfil-defelsko-posi.md) | Espesor de recubrimiento en sustratos como concreto o plástico, total o por capa. | Comparar la cantidad y el orden de capas que entrega la sonda instalada. |
+| Metales y recubrimientos | [DeFelsko PosiTector SPG Advanced](perfil-defelsko-posi.md) | Perfil de superficie por USB serie. | Cotejar sonda, sustrato y unidad, especialmente con la sonda TS para concreto. |
+| Metales y recubrimientos | [Zehntner ZOL 1150](perfil-zehntner-zol-1150.md) | Brillo en línea, geometría y estadísticas por UDP. | Capturar un datagrama del cabezal y cotejar geometría, alarma de brillo y estado del equipo. |
+| Papel, plásticos y envases | [Mitutoyo LITEMATIC VL-50-B/VL-50S-B](perfil-mitutoyo-litematic.md) | Dimensión y espesor por RS-232C. | Confirmar dirección, unidad configurada y modo de lectura del indicador. |
+| Papel, plásticos y envases | [Mark-10 Serie 5](perfil-mark10-serie5.md) | Fuerza, picos y promedio por GCL2. El M5-2-COF también informa fricción. | Confirmar la polaridad y la salida con unidades. Cotejar una lectura de fricción en el modelo COF. |
+| Papel, plásticos y envases | [DeFelsko PosiTector SHD Advanced](perfil-defelsko-posi.md) | Dureza Shore A o D por USB serie. | Confirmar escala y presencia de duración para la sonda instalada. |
+| Papel, plásticos y envases | [Instron con Bluehill Universal](perfil-bluehill.md) | Resultados de ensayo mecánico por probeta en una tabla exportada. | Cotejar identificador, columnas y unidades con la plantilla del método utilizado. |
+| Laboratorio y metrología | [METTLER TOLEDO XPR/XPR Essential](perfil-mt-sics.md) | Peso neto estable por consulta MT-SICS. | Contrastar unidad, respuesta estable y respuesta sin peso disponible. |
+| Laboratorio y metrología | [Keysight Truevolt 34461A](perfil-keysight-truevolt.md) | Tensión AC/DC y resistencia a dos hilos por SCPI/TCP. | Verificar el socket habilitado y cotejar una adquisición por función. |
+| Laboratorio y metrología | [Fluke 1523/1524](perfil-fluke-1523-1524.md) | Temperatura por canal y conversión de sonda por RS-232. | Verificar sonda, unidad y canal. El segundo canal corresponde al 1524. |
+| Laboratorio y metrología | [KERN DAB 100-3](perfil-kern-dab-100-3.md) | Informe final de humedad por secado y masas por RS-232. | Cotejar principio y fin del informe, codificación y masas con una corrida completa. |
+
+## Candidatos para ampliar la cobertura
+
+La primera prioridad son **PosiTector UTG y Mark-10 TT01**. Ambos tienen una salida serie documentada y sumarían magnitudes distintas de las actuales, el espesor de pared para inspección de tuberías y par de apertura para envases. Los siguientes candidatos quedan fuera del recuento hasta que exista la implementación.
+
+| Instrumento y aplicación | Evidencia de interfaz | Alcance inicial propuesto |
+|---|---|---|
+| DeFelsko PosiTector UTG Advanced · tuberías y tanques | La guía USB serie identifica `Thickness` para la sonda UTG. El fabricante vincula la medición ultrasónica de pared con ASTM E797. [Trama](https://www.defelsko.com/resource-pages/setup-usb-serial-streaming-mode) · [Equipo](https://www.defelsko.com/positector-utg) | Reutilizar el encuadre del plugin DeFelsko. Añadir identidad de sonda UTG, espesor de pared y unidad. Comparar la lectura con el visor. |
+| Mark-10 TT01 · envases con cierre roscado | El manual §12.1.2 publica ejemplos de salida RS-232/USB con valor, unidad y CRLF. La polaridad es configurable. ASTM D2063/D2063M describe el ensayo manual de retención de par en cierres de rosca continua. [Manual](https://mark-10.com/downloads/product-downloads/manualMTT01.pdf#page=17) · [Método](https://store.astm.org/d2063_d2063m-24.html) | Recibir una lectura de par con su unidad. Para distinguir apertura de cierre, registrar modo y polaridad configurados y cotejar un pico conocido en cada sentido. |
+| DeFelsko PosiTector RTR H Advanced · acero granallado | La guía serie identifica altura de perfil y grado de cinta. El fabricante vincula la medición con cinta réplica a ASTM D4417. [Trama](https://www.defelsko.com/resource-pages/setup-usb-serial-streaming-mode) · [Equipo](https://www.defelsko.com/positector-rtr) | Reutilizar la recepción USB y conservar altura, unidad y grado de cinta. Cotejar qué campos emite la variante H. |
+| Parr 6200 · poder calorífico de combustibles | La tabla D-2 de la versión anterior a octubre de 2010 define el archivo de corrida, incluidas unidades codificadas, estado y calor de combustión. Esa revisión también tiene salida de impresora RS-232. La ficha actual especifica USB. [Manual 442M, apéndice D](https://www.parrinst.com/wp-content/uploads/downloads/2011/06/442M_Parr_6200-Calorimeter-Operating-Instructions-pre-Oct-2010.pdf#page=74) · [Equipo actual](https://www.parrinst.com/products/oxygen-bomb-calorimeters/6200-isoperibol-calorimeter/specifications/) | Empezar por el archivo de corrida entregado por el anfitrión. Interpretar determinación o estandarización, estado preliminar o final y unidad. Obtener ejemplos de ambas clases y un informe serie si se requiere esa vía. |
+| Humboldt HM-3000.3F · suelos y asfalto | El manual describe la descarga ASCII por terminal de los ensayos CBR/LBR y Marshall. [Manual, secciones CBR/LBR y Marshall](https://www.humboldtmfg.com/legacy-manuals/HM-3000_man_0708.pdf#page=29) | Obtener una descarga completa por ensayo y cotejar carga, penetración o desplazamiento, unidades y límites del registro. Con esas muestras se puede definir el lector. |
+| Forney Test Pilot TA-1253 · compresión de concreto | Se documentan dos descargas RS-232. Sigue pendiente una captura pública identificable de los bytes transmitidos. [Evidencia y manuales](evidencia-forney-test-pilot.md) | Conseguir una curva de carga-tiempo y un resumen archivado. Cada captura permite especificar y probar su propio tipo de registro. |
+
+## Incorporar un instrumento
+
+1. Identificar modelo, firmware, interfaz habilitada y operación. Registrar la evidencia del fabricante por perfil y conservar la versión del método de ensayo cuando la fuente la informe.
+2. Usar COM directo como referencia para el ingreso serie. El mismo perfil recibe el flujo de otro proveedor cuando el anfitrión lo configura. La primera etapa se verifica con COM directo o un flujo simulado según la evidencia disponible. Para archivos o API, el anfitrión entrega el contenido asociado a su origen.
+3. Probar respuestas completas y parciales, rechazos, vencimiento del plazo y conservación del original. Identificar qué datos trae el equipo y cuáles agrega el anfitrión, por ejemplo el vínculo con una muestra o un lote.
+4. Incorporar el perfil validado al anfitrión que lo consume y comprobar el recorrido hasta la muestra o el activo al que se asocia la lectura.

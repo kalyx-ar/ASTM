@@ -1,6 +1,6 @@
 # Instrucciones para agentes de IA (ASTM)
 
-ASTM es un repositorio **neutral** (`github.com/kalyx-ar/ASTM`): integración de instrumentos de laboratorio sin dependencia de ningún LIS/LIMS. EDC es el primer anfitrión, pero no se referencia desde aquí. Antes de trabajar, leer [Documentacion/CONTINUACION.md](Documentacion/CONTINUACION.md) (pendientes y forma de retomarlos) y [Documentacion/ESTADO.md](Documentacion/ESTADO.md) (qué existe y qué se verificó).
+ASTM es un repositorio **neutral** (`github.com/kalyx-ar/ASTM`) para integrar instrumentos de laboratorio e industriales. EDC es el primer anfitrión y consume las librerías desde su repositorio. El [índice](Documentacion/README.md) reúne el núcleo compartido y las guías de cada dominio. Antes de trabajar, leer [Documentacion/CONTINUACION.md](Documentacion/CONTINUACION.md) (pendientes y forma de retomarlos) y [Documentacion/ESTADO.md](Documentacion/ESTADO.md) (qué existe y qué se verificó).
 
 ## Reglas
 
