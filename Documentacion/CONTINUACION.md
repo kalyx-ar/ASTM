@@ -1,5 +1,7 @@
 # Continuación del trabajo
 
+2026-12-05. La ampliación de `0.8.0-preview.2` incorpora UTG, RTR H, DPM, SST y PC de DeFelsko, Mark-10 TT01 y Rotronic HF5A. La [matriz industrial](industrial/README.md) indica las comprobaciones físicas por equipo. Para sumar actividad en granos, tratamiento de agua y color en textiles y papel, el [análisis de candidatos](industrial/README.md#candidatos-para-ampliar-la-cobertura) registra las muestras y configuraciones todavía necesarias. [Inventario ampliado #25](https://github.com/kalyx-ar/ASTM/issues/25)
+
 2026-12-05. Completar la firma Authenticode de los ensamblados de `0.7.0` y `0.8.0-preview.1`, actualizar los manifiestos SHA-256 de sus paquetes y comprobar ambos borradores antes de publicar. [Preparación de releases #22](https://github.com/kalyx-ar/ASTM/issues/22)
 
 2026-12-05. La [evaluación de candidatos industriales](industrial/README.md#candidatos-para-ampliar-la-cobertura) prioriza UTG para espesor de pared y TT01 para par de apertura, con fuentes del fabricante y una primera prueba por equipo. En clínica, la [matriz por familia](clinica/README.md) identifica la evidencia que falta incorporar de las pruebas reales y la oportunidad de integrar SUIT en hematología.

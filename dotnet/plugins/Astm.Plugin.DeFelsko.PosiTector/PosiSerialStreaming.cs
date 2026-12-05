@@ -6,7 +6,11 @@ using Astm.Operations;
 
 namespace Astm.Plugin.DeFelsko.PosiTector;
 
-public enum PosiInstrument { Coating6000, Ultrasonic200, SurfaceProfileSpg, ShoreHardnessShd, PullOffAtA }
+public enum PosiInstrument
+{
+    Coating6000, Ultrasonic200, SurfaceProfileSpg, ShoreHardnessShd, PullOffAtA,
+    WallThicknessUtg, ReplicaTapeRtrH, DewPointDpm, SolubleSaltsSst, PowderCoatingPc
+}
 
 public sealed record PosiMeasurement(string Code, string OriginalLabel, decimal Value, string OriginalValue,
     string? Unit, string? Material);
@@ -29,6 +33,11 @@ public static partial class PosiSerialStreaming
         PosiInstrument.SurfaceProfileSpg => "defelsko.positector-spg.usb-serial",
         PosiInstrument.ShoreHardnessShd => "defelsko.positector-shd.usb-serial",
         PosiInstrument.PullOffAtA => "defelsko.positest-at-a.usb-serial",
+        PosiInstrument.WallThicknessUtg => "defelsko.positector-utg.usb-serial",
+        PosiInstrument.ReplicaTapeRtrH => "defelsko.positector-rtr-h.usb-serial",
+        PosiInstrument.DewPointDpm => "defelsko.positector-dpm.usb-serial",
+        PosiInstrument.SolubleSaltsSst => "defelsko.positector-sst.usb-serial",
+        PosiInstrument.PowderCoatingPc => "defelsko.positector-pc.usb-serial",
         _ => throw new ArgumentOutOfRangeException(nameof(instrument))
     };
 
@@ -118,7 +127,7 @@ public static partial class PosiSerialStreaming
             var raw = match.Groups[2].Value;
             var unit = match.Groups[3].Success ? match.Groups[3].Value : null;
             var material = match.Groups[4].Success ? match.Groups[4].Value : null;
-            if (material is not null && (instrument != PosiInstrument.Coating6000 || material is not ("F" or "N")))
+            if (!AcceptsMaterial(instrument, material))
                 throw new InvalidDataException("posi.reply.substrate");
             if (!decimal.TryParse(raw, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
                 CultureInfo.InvariantCulture, out var value)) throw new InvalidDataException("posi.reply.number");
@@ -138,6 +147,24 @@ public static partial class PosiSerialStreaming
         (PosiInstrument.Ultrasonic200, "Layer_2") when IsLength(unit) => "layer-2-thickness",
         (PosiInstrument.Ultrasonic200, "Layer_3") when IsLength(unit) => "layer-3-thickness",
         (PosiInstrument.SurfaceProfileSpg, "Roughness") when IsLength(unit) => "surface-profile",
+        (PosiInstrument.WallThicknessUtg, "Thickness") when IsLength(unit) => "wall-thickness",
+        (PosiInstrument.PowderCoatingPc, "Thickness") when IsLength(unit) => "predicted-cured-coating-thickness",
+        (PosiInstrument.ReplicaTapeRtrH, "H") when IsLength(unit) => "replica-height",
+        (PosiInstrument.ReplicaTapeRtrH, "HL") when IsLength(unit) => "linearized-replica-height",
+        (PosiInstrument.ReplicaTapeRtrH, "H/HL" or "Roughness") when IsLength(unit) => "reported-replica-profile",
+        (PosiInstrument.DewPointDpm, "Ta") when IsTemperature(unit) => "air-temperature",
+        (PosiInstrument.DewPointDpm, "Ts") when IsTemperature(unit) => "surface-temperature",
+        (PosiInstrument.DewPointDpm, "Td") when IsTemperature(unit) => "dew-point",
+        (PosiInstrument.DewPointDpm, "Ts-Td") when IsTemperature(unit) => "surface-dew-point-difference",
+        (PosiInstrument.DewPointDpm, "Tw") when IsTemperature(unit) => "wet-bulb-temperature",
+        (PosiInstrument.DewPointDpm, "RH") when unit is null or "%" or "%RH" or "%rH" => "relative-humidity",
+        (PosiInstrument.SolubleSaltsSst, "Conductivity1") when IsConductivity(unit) => "reference-conductivity",
+        (PosiInstrument.SolubleSaltsSst, "Conductivity2") when IsConductivity(unit) => "sample-conductivity",
+        (PosiInstrument.SolubleSaltsSst, "Temperature1") when IsTemperature(unit) => "reference-temperature",
+        (PosiInstrument.SolubleSaltsSst, "Temperature2") when IsTemperature(unit) => "sample-temperature",
+        (PosiInstrument.SolubleSaltsSst, "Duration") when unit is null or "s" => "duration",
+        (PosiInstrument.SolubleSaltsSst, "Volume") when unit is "ml" => "sample-volume",
+        (PosiInstrument.SolubleSaltsSst, "Surface Density") when unit is "mg/m2" or "ug/cm2" => "soluble-salt-surface-density",
         (PosiInstrument.ShoreHardnessShd, "HA") when unit == "Shore_A" => "shore-a",
         (PosiInstrument.ShoreHardnessShd, "HD") when unit == "Shore_D" => "shore-d",
         (PosiInstrument.ShoreHardnessShd, "t") when unit is null or "s" => "duration",
@@ -161,6 +188,12 @@ public static partial class PosiSerialStreaming
     {
         if (instrument == PosiInstrument.ShoreHardnessShd && readings.Count(reading => reading.Code is "shore-a" or "shore-d") != 1)
             throw new InvalidDataException("posi.reply.shore-value");
+        if (instrument == PosiInstrument.PowderCoatingPc)
+        {
+            var thickness = readings.Single().Value;
+            if (thickness < 0m) throw new InvalidDataException("posi.reply.powder-thickness");
+            if (thickness == 0m) return (OperationState.Failed, "posi.powder.below-range");
+        }
         if (instrument != PosiInstrument.PullOffAtA) return (OperationState.Completed, "posi.reading.received");
         if (readings.Any(reading => reading.Code == "pass-fail" && reading.Value is not (0m or 1m)))
             throw new InvalidDataException("posi.reply.pass-fail");
@@ -176,6 +209,16 @@ public static partial class PosiSerialStreaming
     }
 
     private static bool IsLength(string? unit) => unit is not null && LengthUnits.Contains(unit, StringComparer.Ordinal);
+    private static bool IsTemperature(string? unit) => unit is "C" or "F";
+    private static bool IsConductivity(string? unit) => unit is "uS/cm" or "mS/m";
+
+    private static bool AcceptsMaterial(PosiInstrument instrument, string? material) => material is null || instrument switch
+    {
+        PosiInstrument.Coating6000 => material is "F" or "N",
+        PosiInstrument.ReplicaTapeRtrH => material is "C" or "XC",
+        _ => false
+    };
+
     private static bool IsLineEnd(byte value) => value is (byte)'\r' or (byte)'\n';
 
     [GeneratedRegex(@"\A[ \t]*([A-Za-z][A-Za-z0-9_ /\-]*?)[ \t]+([+-]?[0-9]+(?:\.[0-9]+)?)(?:[ \t]+([!-~]+))?(?:[ \t]+([!-~]+))?[ \t]*\z",

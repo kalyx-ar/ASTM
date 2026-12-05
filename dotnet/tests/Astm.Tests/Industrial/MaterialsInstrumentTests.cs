@@ -77,6 +77,12 @@ public sealed class MaterialsInstrumentTests
     [InlineData(PosiInstrument.SurfaceProfileSpg, "Roughness 0.72 mm", "surface-profile", 0.72, "mm", null)]
     [InlineData(PosiInstrument.ShoreHardnessShd, "HD 82 Shore_D\nt 3 s", "shore-d", 82, "Shore_D", null)]
     [InlineData(PosiInstrument.PullOffAtA, "Pressure 2.41 MPa\nStatus 1\nP/F 0", "pull-off-pressure", 2.41, "MPa", null)]
+    [InlineData(PosiInstrument.WallThicknessUtg, "Thickness 2.50 mm", "wall-thickness", 2.50, "mm", null)]
+    [InlineData(PosiInstrument.ReplicaTapeRtrH, "HL 73 microns XC", "linearized-replica-height", 73, "microns", "XC")]
+    [InlineData(PosiInstrument.ReplicaTapeRtrH, "H/HL 3.1 mils C", "reported-replica-profile", 3.1, "mils", "C")]
+    [InlineData(PosiInstrument.DewPointDpm, "Ta 23 C\nTs 25 C\nTd 17 C\nTs-Td 8 C\nRH 68.5 %", "relative-humidity", 68.5, "%", null)]
+    [InlineData(PosiInstrument.SolubleSaltsSst, "Conductivity1 1.2 uS/cm\nConductivity2 3.5 uS/cm\nSurface Density 4.1 mg/m2", "soluble-salt-surface-density", 4.1, "mg/m2", null)]
+    [InlineData(PosiInstrument.PowderCoatingPc, "Thickness 53 microns", "predicted-cured-coating-thickness", 53, "microns", null)]
     public async Task Posi_reads_only_the_fields_supported_by_the_configured_model(PosiInstrument model, string body,
         string code, double value, string unit, string? material)
     {
@@ -111,6 +117,32 @@ public sealed class MaterialsInstrumentTests
         Assert.Equal(new[] { "coating-thickness", "layer-1-thickness", "layer-2-thickness" }, initial.Measurements.Select(reading => reading.Code));
         Assert.Equal(62m, Assert.Single(following.Measurements).Value);
         Assert.Equal(contents, trace.Snapshot().SelectMany(entry => entry.Data.ToArray()).ToArray());
+    }
+
+    [Fact]
+    public async Task Posi_powder_checker_zero_is_below_range()
+    {
+        using var source = new MemoryStream(PosiFrame("Thickness 0 microns", "\r"), writable: false);
+        var result = await PosiSerialStreaming.ReceiveAsync(Guid.NewGuid(), PosiInstrument.PowderCoatingPc, source, new MemoryTraceSink(), Deadline);
+        Assert.Equal(OperationState.Failed, result.Receipt.State);
+        Assert.Equal("posi.powder.below-range", result.Receipt.Code);
+        Assert.Equal("0", Assert.Single(result.Measurements).OriginalValue);
+    }
+
+    [Theory]
+    [InlineData(PosiInstrument.WallThicknessUtg, "Layer_1 30 mm")]
+    [InlineData(PosiInstrument.ReplicaTapeRtrH, "H 30 microns F")]
+    [InlineData(PosiInstrument.DewPointDpm, "RH 30 mm")]
+    [InlineData(PosiInstrument.SolubleSaltsSst, "Conductivity1 30 C")]
+    [InlineData(PosiInstrument.PowderCoatingPc, "Thickness -- microns")]
+    public async Task Posi_rejects_frames_incompatible_with_the_new_probe(PosiInstrument instrument, string body)
+    {
+        var frame = PosiFrame(body, "\r");
+        using var source = new MemoryStream(frame, writable: false);
+        var trace = new MemoryTraceSink();
+        await Assert.ThrowsAsync<InvalidDataException>(() =>
+            PosiSerialStreaming.ReceiveAsync(Guid.NewGuid(), instrument, source, trace, Deadline));
+        Assert.Equal(frame, Assert.Single(trace.Snapshot()).Data.ToArray());
     }
 
     [Theory]

@@ -32,8 +32,10 @@
     <ProjectReference Include="../../plugins/Astm.Plugin.Kern.Dab/Astm.Plugin.Kern.Dab.csproj" />
     <ProjectReference Include="../../plugins/Astm.Plugin.Keysight.Truevolt/Astm.Plugin.Keysight.Truevolt.csproj" />
     <ProjectReference Include="../../plugins/Astm.Plugin.Mark10.Series5/Astm.Plugin.Mark10.Series5.csproj" />
+    <ProjectReference Include="../../plugins/Astm.Plugin.Mark10.Tt01/Astm.Plugin.Mark10.Tt01.csproj" />
     <ProjectReference Include="../../plugins/Astm.Plugin.Mitutoyo.Litematic/Astm.Plugin.Mitutoyo.Litematic.csproj" />
     <ProjectReference Include="../../plugins/Astm.Plugin.Proceq.DigiSchmidt/Astm.Plugin.Proceq.DigiSchmidt.csproj" />
+    <ProjectReference Include="../../plugins/Astm.Plugin.Rotronic.Hf5a/Astm.Plugin.Rotronic.Hf5a.csproj" />
     <ProjectReference Include="../../plugins/Astm.Plugin.Vaisala.Dmt152/Astm.Plugin.Vaisala.Dmt152.csproj" />
     <ProjectReference Include="../../plugins/Astm.Plugin.Zehntner.Zol1150/Astm.Plugin.Zehntner.Zol1150.csproj" />
     <ProjectReference Include="..\..\plugins\Astm.Plugin.MettlerToledo.MtSics\Astm.Plugin.MettlerToledo.MtSics.csproj" />
