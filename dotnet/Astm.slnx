@@ -9,6 +9,7 @@
     <Project Path="plugins/Astm.Plugin.Abbott.CellDynRuby/Astm.Plugin.Abbott.CellDynRuby.csproj" />
   </Folder>
   <Folder Name="/plugins/Industrial/">
+    <Project Path="plugins/Astm.Plugin.Addium.Aqualab/Astm.Plugin.Addium.Aqualab.csproj" />
     <Project Path="plugins/Astm.Plugin.AntonPaar.ApConnect/Astm.Plugin.AntonPaar.ApConnect.csproj" />
     <Project Path="plugins/Astm.Plugin.Brookfield.DvIiPro/Astm.Plugin.Brookfield.DvIiPro.csproj" />
     <Project Path="plugins/Astm.Plugin.DeFelsko.PosiTector/Astm.Plugin.DeFelsko.PosiTector.csproj" />
@@ -25,6 +26,8 @@
     <Project Path="plugins/Astm.Plugin.Proceq.DigiSchmidt/Astm.Plugin.Proceq.DigiSchmidt.csproj" />
     <Project Path="plugins/Astm.Plugin.Rotronic.Hf5a/Astm.Plugin.Rotronic.Hf5a.csproj" />
     <Project Path="plugins/Astm.Plugin.Vaisala.Dmt152/Astm.Plugin.Vaisala.Dmt152.csproj" />
+    <Project Path="plugins/Astm.Plugin.Vaisala.Pr33/Astm.Plugin.Vaisala.Pr33.csproj" />
+    <Project Path="plugins/Astm.Plugin.Ysi.Exo/Astm.Plugin.Ysi.Exo.csproj" />
     <Project Path="plugins/Astm.Plugin.Zehntner.Zol1150/Astm.Plugin.Zehntner.Zol1150.csproj" />
   </Folder>
   <Folder Name="/plugins/Pruebas/">

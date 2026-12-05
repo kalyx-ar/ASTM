@@ -38,6 +38,9 @@
     <ProjectReference Include="../../plugins/Astm.Plugin.Rotronic.Hf5a/Astm.Plugin.Rotronic.Hf5a.csproj" />
     <ProjectReference Include="../../plugins/Astm.Plugin.Vaisala.Dmt152/Astm.Plugin.Vaisala.Dmt152.csproj" />
     <ProjectReference Include="../../plugins/Astm.Plugin.Zehntner.Zol1150/Astm.Plugin.Zehntner.Zol1150.csproj" />
+    <ProjectReference Include="../../plugins/Astm.Plugin.Addium.Aqualab/Astm.Plugin.Addium.Aqualab.csproj" />
+    <ProjectReference Include="../../plugins/Astm.Plugin.Ysi.Exo/Astm.Plugin.Ysi.Exo.csproj" />
+    <ProjectReference Include="../../plugins/Astm.Plugin.Vaisala.Pr33/Astm.Plugin.Vaisala.Pr33.csproj" />
     <ProjectReference Include="..\..\plugins\Astm.Plugin.MettlerToledo.MtSics\Astm.Plugin.MettlerToledo.MtSics.csproj" />
     <ProjectReference Include="..\..\src\Astm.Runtime\Astm.Runtime.csproj" />
     <ProjectReference Include="..\..\src\Astm.Testing\Astm.Testing.csproj" />
