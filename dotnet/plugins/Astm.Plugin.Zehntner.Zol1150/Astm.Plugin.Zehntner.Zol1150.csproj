@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Description>Zehntner ZOL 1150 inline gloss measurements from passive DSM telemetry.</Description></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Astm.Abstractions/Astm.Abstractions.csproj" />
+    <ProjectReference Include="../../src/Astm.Operations/Astm.Operations.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,5 @@
 <Solution>
-  <Folder Name="/plugins/">
+  <Folder Name="/plugins/Clinica/">
     <Project Path="plugins/Astm.Plugin.Sysmex.Urinalysis/Astm.Plugin.Sysmex.Urinalysis.csproj" />
     <Project Path="plugins/Astm.Plugin.BioRad.Cfx/Astm.Plugin.BioRad.Cfx.csproj" />
     <Project Path="plugins/Astm.Plugin.Sysmex.XnL/Astm.Plugin.Sysmex.XnL.csproj" />
@@ -7,26 +7,50 @@
     <Project Path="plugins/Astm.Plugin.Diagast.Qwalys/Astm.Plugin.Diagast.Qwalys.csproj" />
     <Project Path="plugins/Astm.Plugin.Abbott.Architect/Astm.Plugin.Abbott.Architect.csproj" />
     <Project Path="plugins/Astm.Plugin.Abbott.CellDynRuby/Astm.Plugin.Abbott.CellDynRuby.csproj" />
+  </Folder>
+  <Folder Name="/plugins/Industrial/">
+    <Project Path="plugins/Astm.Plugin.AntonPaar.ApConnect/Astm.Plugin.AntonPaar.ApConnect.csproj" />
+    <Project Path="plugins/Astm.Plugin.Brookfield.DvIiPro/Astm.Plugin.Brookfield.DvIiPro.csproj" />
+    <Project Path="plugins/Astm.Plugin.DeFelsko.PosiTector/Astm.Plugin.DeFelsko.PosiTector.csproj" />
+    <Project Path="plugins/Astm.Plugin.Emerson.FloBoss/Astm.Plugin.Emerson.FloBoss.csproj" />
+    <Project Path="plugins/Astm.Plugin.EndressHauser.Promass/Astm.Plugin.EndressHauser.Promass.csproj" />
+    <Project Path="plugins/Astm.Plugin.Fluke.ReferenceThermometer/Astm.Plugin.Fluke.ReferenceThermometer.csproj" />
+    <Project Path="plugins/Astm.Plugin.Instron.Bluehill/Astm.Plugin.Instron.Bluehill.csproj" />
+    <Project Path="plugins/Astm.Plugin.Kern.Dab/Astm.Plugin.Kern.Dab.csproj" />
+    <Project Path="plugins/Astm.Plugin.Keysight.Truevolt/Astm.Plugin.Keysight.Truevolt.csproj" />
+    <Project Path="plugins/Astm.Plugin.Mark10.Series5/Astm.Plugin.Mark10.Series5.csproj" />
+    <Project Path="plugins/Astm.Plugin.MettlerToledo.MtSics/Astm.Plugin.MettlerToledo.MtSics.csproj" />
+    <Project Path="plugins/Astm.Plugin.Mitutoyo.Litematic/Astm.Plugin.Mitutoyo.Litematic.csproj" />
+    <Project Path="plugins/Astm.Plugin.Proceq.DigiSchmidt/Astm.Plugin.Proceq.DigiSchmidt.csproj" />
+    <Project Path="plugins/Astm.Plugin.Vaisala.Dmt152/Astm.Plugin.Vaisala.Dmt152.csproj" />
+    <Project Path="plugins/Astm.Plugin.Zehntner.Zol1150/Astm.Plugin.Zehntner.Zol1150.csproj" />
+  </Folder>
+  <Folder Name="/plugins/Pruebas/">
     <Project Path="plugins/Astm.Plugin.Legacy.Testing/Astm.Plugin.Legacy.Testing.csproj" />
     <Project Path="plugins/Astm.Plugin.Testing.Synthetic/Astm.Plugin.Testing.Synthetic.csproj" />
   </Folder>
-  <Folder Name="/src/">
-    <Project Path="src/Astm.Service/Astm.Service.csproj" />
-    <Project Path="src/Astm.Operations/Astm.Operations.csproj" />
-    <Project Path="src/Astm.Formats.Medical/Astm.Formats.Medical.csproj" />
+  <Folder Name="/src/Compartido/">
     <Project Path="src/Astm.Abstractions/Astm.Abstractions.csproj" />
-    <Project Path="src/Astm.Plugins/Astm.Plugins.csproj" />
-    <Project Path="src/Astm.Protocol.Lis01/Astm.Protocol.Lis01.csproj" />
-    <Project Path="src/Astm.Protocol.Lis02/Astm.Protocol.Lis02.csproj" />
+    <Project Path="src/Astm.Formats.Industrial/Astm.Formats.Industrial.csproj" />
+    <Project Path="src/Astm.Operations/Astm.Operations.csproj" />
+    <Project Path="src/Astm.Protocol.Ascii/Astm.Protocol.Ascii.csproj" />
     <Project Path="src/Astm.Protocol.Mllp/Astm.Protocol.Mllp.csproj" />
-    <Project Path="src/Astm.Protocol.Hl7v2/Astm.Protocol.Hl7v2.csproj" />
-    <Project Path="src/Astm.Runtime/Astm.Runtime.csproj" />
-    <Project Path="src/Astm.Testing/Astm.Testing.csproj" />
-    <Project Path="src/Astm.Tracing/Astm.Tracing.csproj" />
+    <Project Path="src/Astm.Protocol.Modbus/Astm.Protocol.Modbus.csproj" />
     <Project Path="src/Astm.Transport/Astm.Transport.csproj" />
     <Project Path="src/PortGate.Client/PortGate.Client.csproj" />
   </Folder>
+  <Folder Name="/src/Flujo clinico/">
+    <Project Path="src/Astm.Formats.Medical/Astm.Formats.Medical.csproj" />
+    <Project Path="src/Astm.Plugins/Astm.Plugins.csproj" />
+    <Project Path="src/Astm.Protocol.Lis01/Astm.Protocol.Lis01.csproj" />
+    <Project Path="src/Astm.Protocol.Lis02/Astm.Protocol.Lis02.csproj" />
+    <Project Path="src/Astm.Protocol.Hl7v2/Astm.Protocol.Hl7v2.csproj" />
+    <Project Path="src/Astm.Runtime/Astm.Runtime.csproj" />
+    <Project Path="src/Astm.Service/Astm.Service.csproj" />
+    <Project Path="src/Astm.Tracing/Astm.Tracing.csproj" />
+  </Folder>
   <Folder Name="/tests/">
+    <Project Path="src/Astm.Testing/Astm.Testing.csproj" />
     <Project Path="tests/Astm.Tests/Astm.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">

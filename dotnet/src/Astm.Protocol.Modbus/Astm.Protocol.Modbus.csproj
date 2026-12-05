@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Description>Read-only Modbus TCP register exchanges over a host-supplied stream.</Description></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Astm.Abstractions/Astm.Abstractions.csproj" /></ItemGroup>
+</Project>

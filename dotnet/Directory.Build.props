@@ -11,7 +11,7 @@
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <Version>0.7.0</Version>
     <Product>ASTM</Product>
-    <Description>ASTM: neutral clinical laboratory instrument integration.</Description>
+    <Description>ASTM: neutral laboratory and industrial instrument integration.</Description>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
 </Project>

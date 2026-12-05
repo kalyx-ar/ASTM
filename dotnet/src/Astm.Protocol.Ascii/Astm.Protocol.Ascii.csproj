@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Description>Bounded ASCII line queries over a host-supplied instrument stream.</Description></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Astm.Abstractions/Astm.Abstractions.csproj" /></ItemGroup>
+</Project>
