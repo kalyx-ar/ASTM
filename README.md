@@ -11,20 +11,87 @@ Librerías de integración de instrumentos de laboratorio e industriales. Cada p
 
 ## Instrumentos implementados por industria
 
-El código de `0.8.0-preview.3` incluye **38 familias de instrumentos con integración implementada**, **9 clínicas y 29 industriales**. Cada familia se cuenta una vez en su sector principal. Los modelos que comparten una integración se agrupan, al igual que las distintas interfaces de un mismo equipo. El total incluye equipos integrados mediante su software de fabricante. La [solución](dotnet/Astm.slnx) reúne estas integraciones en 7 bibliotecas clínicas y 20 industriales.
+`0.8.0-preview.3` incluye **38 familias**, 9 clínicas y 29 industriales. Cada familia se cuenta una vez en su sector principal. El recuento agrupa sus variantes de modelo e interfaz e incluye equipos integrados mediante el software del fabricante. La solución reúne 7 bibliotecas clínicas y 20 industriales. [Proyectos de la solución](dotnet/Astm.slnx)
 
-| Sector principal | Familias | Equipos incluidos | Seguimiento |
-|---|---:|---|---|
-| [Laboratorio clínico](Documentacion/clinica/README.md) | 9 | Abbott ARCHITECT y CELL-DYN Ruby, Bio-Rad CFX, DIAGAST QWALYS 3, Sysmex CS-2500, XN-L y las líneas UF, UC y UD-10 de uroanálisis. | [#1](https://github.com/kalyx-ar/ASTM/issues/1) |
-| [Agroalimentos y Bromatología](Documentacion/industrial/README.md#mediciones-para-bromatología) | 2 | AQUALAB 4TE/LITE/TDL (actividad de agua) y Vaisala PR-33-AC (refractometría sanitaria). | [#26](https://github.com/kalyx-ar/ASTM/issues/26) |
-| [Calidad de agua y efluentes](Documentacion/industrial/perfil-ysi-exo.md) | 1 | YSI EXO con adaptador 599825 y sondas multiparámetro. | [#27](https://github.com/kalyx-ar/ASTM/issues/27) |
-| [Hidrocarburos y gases de proceso](Documentacion/industrial/README.md) | 5 | Anton Paar DMA mediante AP Connect, Emerson FloBoss S600+, Endress+Hauser Promass 300/500, Vaisala DMT152 y DeFelsko PosiTector UTG. | [#2](https://github.com/kalyx-ar/ASTM/issues/2) |
-| Construcción, concreto y asfalto | 3 | Proceq Digi-Schmidt 2000 (rebote), DeFelsko PosiTest AT-A (arrancamiento) y Brookfield DV-II+Pro (viscosidad). | [#3](https://github.com/kalyx-ar/ASTM/issues/3) |
-| Metales, superficies y recubrimientos | 8 | DeFelsko PosiTector 6000, 200, SPG, RTR H, DPM, SST y PC, y Zehntner ZOL 1150. | [#4](https://github.com/kalyx-ar/ASTM/issues/4) |
-| Papel, plásticos y envases | 5 | Mitutoyo LITEMATIC VL-50-B/VL-50S-B, Mark-10 Serie 5 incluido M5-2-COF, Mark-10 TT01, DeFelsko PosiTector SHD y máquinas de ensayo Instron mediante Bluehill Universal. | [#5](https://github.com/kalyx-ar/ASTM/issues/5) |
-| Laboratorio industrial y metrología | 5 | Balanzas METTLER TOLEDO XPR/XPR Essential, Keysight Truevolt 34461A, termómetros Fluke 1523/1524, analizador de humedad KERN DAB 100-3 y transmisor Rotronic HF5A. | [#6](https://github.com/kalyx-ar/ASTM/issues/6) |
+Clínica está en pruebas reales. El catálogo clínico indica la evidencia por equipo. Los perfiles industriales tienen pruebas de software y su validación física sigue pendiente. [Matriz clínica](Documentacion/clinica/README.md#equipos-implementados-y-pruebas-reales) · [Matriz industrial](Documentacion/industrial/README.md#qué-se-puede-integrar)
 
-**Clínica está en pruebas reales.** La [matriz clínica](Documentacion/clinica/README.md) identifica los equipos con trazas reales revisadas, los que cuentan con documentación y pruebas de software, y las operaciones pendientes. **En industria sigue pendiente la validación física** de las 29 familias. El [listado industrial](Documentacion/industrial/README.md) detalla qué verificar en cada instalación y qué equipos tienen documentación para la próxima ampliación.
+### Laboratorio clínico · 9 familias
+
+- **Abbott ARCHITECT** — química clínica e inmunoensayos.
+- **Abbott CELL-DYN Ruby** — hematología.
+- **Bio-Rad CFX** — resultados de PCR en tiempo real mediante CFX Maestro.
+- **DIAGAST QWALYS 3** — inmunohematología.
+- **Sysmex CS-2500** — coagulación.
+- **Sysmex XN-L** — hematología.
+- **Sysmex UF** — sedimento urinario mediante U-WAM.
+- **Sysmex UC** — química urinaria mediante U-WAM, con lectura serie directa para UC-3500.
+- **Sysmex UD-10** — identificación de la celda en resultados de uroanálisis mediante U-WAM.
+
+[Seguimiento de laboratorio clínico #1](https://github.com/kalyx-ar/ASTM/issues/1)
+
+### Agroalimentos y Bromatología · 2 familias
+
+- [AQUALAB 4TE, LITE y TDL](Documentacion/industrial/perfil-aqualab.md) — actividad de agua y temperatura de muestra.
+- [Vaisala PR-33-AC](Documentacion/industrial/perfil-vaisala-pr33.md) — refractometría sanitaria.
+
+[Mediciones para Bromatología](Documentacion/industrial/README.md#mediciones-para-bromatología) · [Seguimiento de Agroalimentos y Bromatología #26](https://github.com/kalyx-ar/ASTM/issues/26)
+
+### Calidad de agua y efluentes · 1 familia
+
+- [YSI EXO con adaptador 599825](Documentacion/industrial/perfil-ysi-exo.md) — pH, conductividad, turbidez y otros parámetros según las sondas instaladas.
+
+[Seguimiento de calidad de agua y efluentes #27](https://github.com/kalyx-ar/ASTM/issues/27)
+
+### Hidrocarburos y gases de proceso · 5 familias
+
+- [Anton Paar DMA](Documentacion/industrial/perfil-ap-connect.md) — densidad mediante AP Connect.
+- [Emerson FloBoss S600+](Documentacion/industrial/perfil-floboss.md) — lectura de puntos del computador de flujo.
+- [Endress+Hauser Promass 300 y 500](Documentacion/industrial/perfil-promass.md) — caudal, densidad y temperatura.
+- [Vaisala DMT152](Documentacion/industrial/perfil-vaisala-dmt152.md) — punto de rocío y humedad en gases.
+- [DeFelsko PosiTector UTG](Documentacion/industrial/perfil-defelsko-posi.md) — espesor de pared en tuberías y tanques.
+
+[Seguimiento de hidrocarburos y gases de proceso #2](https://github.com/kalyx-ar/ASTM/issues/2)
+
+### Construcción, concreto y asfalto · 3 familias
+
+- [Proceq Digi-Schmidt 2000](Documentacion/industrial/perfil-proceq-digi-schmidt.md) — rebote en concreto.
+- [DeFelsko PosiTest AT-A](Documentacion/industrial/perfil-defelsko-posi.md) — adherencia por arrancamiento.
+- [Brookfield DV-II+Pro](Documentacion/industrial/perfil-brookfield-dvii-pro.md) — viscosidad.
+
+[Seguimiento de construcción, concreto y asfalto #3](https://github.com/kalyx-ar/ASTM/issues/3)
+
+### Metales, superficies y recubrimientos · 8 familias
+
+- [DeFelsko PosiTector 6000](Documentacion/industrial/perfil-defelsko-posi.md) — espesor de recubrimientos sobre metal.
+- [DeFelsko PosiTector 200](Documentacion/industrial/perfil-defelsko-posi.md) — espesor de recubrimientos en sustratos como concreto y plástico.
+- [DeFelsko PosiTector SPG](Documentacion/industrial/perfil-defelsko-posi.md) — perfil de superficie.
+- [DeFelsko PosiTector RTR H](Documentacion/industrial/perfil-defelsko-posi.md) — perfil de superficie con cinta réplica.
+- [DeFelsko PosiTector DPM](Documentacion/industrial/perfil-defelsko-posi.md) — condiciones ambientales durante el pintado.
+- [DeFelsko PosiTector SST](Documentacion/industrial/perfil-defelsko-posi.md) — sales solubles en superficies.
+- [DeFelsko PosiTector PC](Documentacion/industrial/perfil-defelsko-posi.md) — espesor curado previsto de recubrimiento en polvo.
+- [Zehntner ZOL 1150](Documentacion/industrial/perfil-zehntner-zol-1150.md) — brillo en línea.
+
+[Seguimiento de metales, superficies y recubrimientos #4](https://github.com/kalyx-ar/ASTM/issues/4)
+
+### Papel, plásticos y envases · 5 familias
+
+- [Mitutoyo LITEMATIC VL-50-B y VL-50S-B](Documentacion/industrial/perfil-mitutoyo-litematic.md) — dimensiones y espesor.
+- [Mark-10 Serie 5, incluido M5-2-COF](Documentacion/industrial/perfil-mark10-serie5.md) — fuerza y, en la variante COF, fricción.
+- [Mark-10 TT01](Documentacion/industrial/perfil-mark10-tt01.md) — par de apertura y cierre.
+- [DeFelsko PosiTector SHD](Documentacion/industrial/perfil-defelsko-posi.md) — dureza Shore.
+- [Instron con Bluehill Universal](Documentacion/industrial/perfil-bluehill.md) — resultados de ensayos mecánicos por probeta.
+
+[Seguimiento de papel, plásticos y envases #5](https://github.com/kalyx-ar/ASTM/issues/5)
+
+### Laboratorio industrial y metrología · 5 familias
+
+- [METTLER TOLEDO XPR y XPR Essential](Documentacion/industrial/perfil-mt-sics.md) — peso neto estable.
+- [Keysight Truevolt 34461A](Documentacion/industrial/perfil-keysight-truevolt.md) — tensión y resistencia eléctrica.
+- [Fluke 1523 y 1524](Documentacion/industrial/perfil-fluke-1523-1524.md) — temperatura de referencia.
+- [KERN DAB 100-3](Documentacion/industrial/perfil-kern-dab-100-3.md) — humedad por secado.
+- [Rotronic HF5A](Documentacion/industrial/perfil-rotronic-hf5a.md) — humedad relativa, temperatura y punto de rocío.
+
+[Seguimiento de laboratorio industrial y metrología #6](https://github.com/kalyx-ar/ASTM/issues/6)
 
 ## Código y pruebas
 
