@@ -1,6 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>0.7.0</Version>
     <Description>Neutral tracing: reconstruction of real and theoretical traces from pure content, layered event stack, metrics and codec-aware anonymization.</Description>
   </PropertyGroup>
   <ItemGroup>

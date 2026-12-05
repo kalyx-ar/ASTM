@@ -1,6 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>0.7.0</Version>
     <Description>Industry-neutral operation and data contracts; no transport, host or medical dependencies.</Description>
   </PropertyGroup>
 </Project>
