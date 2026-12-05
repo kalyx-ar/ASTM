@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>YSI EXO water quality observations through the 599825 Modbus adapter.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Astm.Abstractions/Astm.Abstractions.csproj" />
+    <ProjectReference Include="../../Astm.Operations/Astm.Operations.csproj" />
+    <ProjectReference Include="../../Astm.Protocol.Modbus/Astm.Protocol.Modbus.csproj" />
+  </ItemGroup>
+</Project>

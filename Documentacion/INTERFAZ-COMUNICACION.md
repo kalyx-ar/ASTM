@@ -130,13 +130,13 @@ PortGate/
 - Un proceso, varios puertos. Cada puerto tiene su máquina de estados Puerto/Propiedad de CONTRATOS.
 - Lectura serial con entrega inmediata de lo disponible (sin esperar trama); latencia acotada por `forwardDelayMs` configurable (0 por defecto).
 - Captura durable: implementada en PortGate como captura sellada AES-256-GCM con clave del anfitrión, borrado por custodia y huecos explícitos (`traceCapture = 2` en esos puertos; ver `spec/admin-v1.md` § Sealed capture). No hay anillo RAM ni spool plano.
-- Configuración CBOR instalada por el servidor ([spec/admin-v1.md](../spec/admin-v1.md)); el agente rechaza claves desconocidas y conserva sólo la configuración vigente.
+- Configuración CBOR instalada por el servidor ([spec/admin-v1.md](https://github.com/kalyx-ar/PortGate/blob/main/spec/admin-v1.md)); el agente rechaza claves desconocidas y conserva sólo la configuración vigente.
 - Sin intérprete ASTM: el agente no conoce ENQ ni ACK.
 
 ## Canal en el host (.NET)
 
 ```text
-dotnet/src/Astm.Channels/
+src/Astm.Channels/
   SerialTunnel/   cliente Link v1 (System.IO.Pipelines), TLS con SslStream
   TcpNative/      cliente/servidor TCP, TLS opcional
   LocalSerial/    System.IO.Ports

@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(EnableKalyxLang)' == 'true'"><DefineConstants>$(DefineConstants);KALYX_LANG</DefineConstants></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../tools/Astm.Service.Host/Astm.Service.Host.csproj" />
+    <ProjectReference Include="..\..\src\Astm.Operations\Astm.Operations.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\tools\Astm.Diagnostics.Core\Astm.Diagnostics.Core.csproj" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Astm.Protocol.Lis01\Astm.Protocol.Lis01.csproj" />
+    <ProjectReference Include="..\..\src\Astm.Protocol.Lis02\Astm.Protocol.Lis02.csproj" />
+    <ProjectReference Include="..\..\src\Astm.Protocol.Mllp\Astm.Protocol.Mllp.csproj" />
+    <ProjectReference Include="..\..\src\Instruments\Astm.Plugin.Abbott.Architect\Astm.Plugin.Abbott.Architect.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.AntonPaar.ApConnect/Astm.Plugin.AntonPaar.ApConnect.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Brookfield.DvIiPro/Astm.Plugin.Brookfield.DvIiPro.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.DeFelsko.PosiTector/Astm.Plugin.DeFelsko.PosiTector.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Emerson.FloBoss/Astm.Plugin.Emerson.FloBoss.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.EndressHauser.Promass/Astm.Plugin.EndressHauser.Promass.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Fluke.ReferenceThermometer/Astm.Plugin.Fluke.ReferenceThermometer.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Instron.Bluehill/Astm.Plugin.Instron.Bluehill.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Kern.Dab/Astm.Plugin.Kern.Dab.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Keysight.Truevolt/Astm.Plugin.Keysight.Truevolt.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Mark10.Series5/Astm.Plugin.Mark10.Series5.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Mark10.Tt01/Astm.Plugin.Mark10.Tt01.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Mitutoyo.Litematic/Astm.Plugin.Mitutoyo.Litematic.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Proceq.DigiSchmidt/Astm.Plugin.Proceq.DigiSchmidt.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Rotronic.Hf5a/Astm.Plugin.Rotronic.Hf5a.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Vaisala.Dmt152/Astm.Plugin.Vaisala.Dmt152.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Zehntner.Zol1150/Astm.Plugin.Zehntner.Zol1150.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Addium.Aqualab/Astm.Plugin.Addium.Aqualab.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Ysi.Exo/Astm.Plugin.Ysi.Exo.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Vaisala.Pr33/Astm.Plugin.Vaisala.Pr33.csproj" />
+    <ProjectReference Include="..\..\src\Instruments\Astm.Plugin.MettlerToledo.MtSics\Astm.Plugin.MettlerToledo.MtSics.csproj" />
+    <ProjectReference Include="..\..\src\Astm.Runtime\Astm.Runtime.csproj" />
+    <ProjectReference Include="..\..\src\Astm.Testing\Astm.Testing.csproj" />
+    <ProjectReference Include="..\..\src\Astm.Transport\Astm.Transport.csproj" />
+    <ProjectReference Include="..\..\src\Astm.Transport.PortGate\Astm.Transport.PortGate.csproj" />
+    <ProjectReference Include="..\..\src\Astm.Tracing\Astm.Tracing.csproj" />
+    <ProjectReference Include="..\..\src\Instruments\Astm.Plugin.Sysmex.Urinalysis\Astm.Plugin.Sysmex.Urinalysis.csproj" />
+    <ProjectReference Include="..\..\src\Instruments\Astm.Plugin.Legacy.Testing\Astm.Plugin.Legacy.Testing.csproj" />
+    <ProjectReference Include="..\..\src\Instruments\Astm.Plugin.Testing.Synthetic\Astm.Plugin.Testing.Synthetic.csproj" />
+    <ProjectReference Include="..\..\src\Instruments\Astm.Plugin.Abbott.CellDynRuby\Astm.Plugin.Abbott.CellDynRuby.csproj" />
+  </ItemGroup>
+</Project>

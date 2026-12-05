@@ -42,15 +42,15 @@ PortGateChannel ofrece ObserveAsync, CursorAfter y SoftKillSwitchAsync mientras 
 
 Las pruebas nativas usan dispositivo TCP simulado y un sustituto del frontend local, sin modificar la admisión de identidades del producto. Comprueban declaraciones, frescura/pérdidas, guarda opcional, RX/TX, tokens atrasados y entrega exacta. La máquina del VCOM comprueba bytes binarios, pausa/errores y disponibilidad posterior sin interpretación. No equivale a prueba del driver instalado.
 
-Verificación 2026-11-01: build Release del agente y driver correctos. CTest repetido: 855 verificaciones del agente y 33 del transporte VCOM, cero fallos, 7,53 y 7,51 s. `dotnet test dotnet/Astm.slnx --no-restore -m:1 -v quiet` repetido: 424 correctas, una omitida, cero fallos, 13 s por ejecución. La omitida requiere una traza privada seleccionada expresamente; no se usa información clínica real para esta validación. InfVerif `/w` correcto e Inf2Cat sin errores/advertencias; generan un catálogo **sin firma**. Hash de la DLL y procedencia del kit en DEPENDENCIAS.
+Verificación 2026-11-01: build Release del agente y driver correctos. CTest repetido: 855 verificaciones del agente y 33 del transporte VCOM, cero fallos, 7,53 y 7,51 s. `dotnet test Astm.slnx --no-restore -m:1 -v quiet` repetido: 424 correctas, una omitida, cero fallos, 13 s por ejecución. La omitida requiere una traza privada seleccionada expresamente; no se usa información clínica real para esta validación. InfVerif `/w` correcto e Inf2Cat sin errores/advertencias; generan un catálogo **sin firma**. Hash de la DLL y procedencia del kit en DEPENDENCIAS.
 
 ## Build y prueba pendiente
 
 Agente y pruebas: comandos vigentes de CONTINUACION. Driver separado, con WDK Microsoft verificado y SDK correspondiente instalado:
 
 ```powershell
-cmake -S PortGate/driver/windows -B PortGate/build/vcom-26100 -G "Visual Studio 18 2026" -A "x64,version=10.0.26100.0" "-DPORTGATE_WDK_ROOT=H:/Github/EDC/LIMS/ASTM/PortGate/build/wdk/Microsoft.Windows.WDK.26100"
-cmake --build PortGate/build/vcom-26100 --config Release
+cmake -S external/PortGate/src/PortGate.Server/driver/windows -B external/PortGate/build/vcom-26100 -G "Visual Studio 18 2026" -A "x64,version=10.0.26100.0" "-DPORTGATE_WDK_ROOT=C:/wdk/Microsoft.Windows.WDK.26100"
+cmake --build external/PortGate/build/vcom-26100 --config Release
 ```
 
 La DLL y el INF quedan juntos en Release. La generación/firma del catálogo y la firma del driver siguen el procedimiento de publicación aprobado; este build no genera certificados ni modifica confianza. Herramientas/licencias/hashes en DEPENDENCIAS. Strong Name del SDK .NET no sustituye a la firma del driver.

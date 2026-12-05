@@ -7,11 +7,11 @@ Librerías de integración de instrumentos de laboratorio e industriales. Cada p
 | [Núcleo compartido](Documentacion/README.md#n%C3%BAcleo-compartido) | Contratos de operación, diagnóstico, trazas y transporte por `Stream` o contenido completo entregado por el anfitrión. |
 | [Laboratorio clínico](Documentacion/clinica/README.md) | CLSI LIS01/LIS02, HL7 v2 sobre MLLP y los perfiles de Abbott, Bio-Rad, DIAGAST y Sysmex. |
 | [Instrumentación industrial](Documentacion/industrial/README.md) | Pesaje, caudal, punto de rocío, medición eléctrica y perfiles de laboratorio y obra para fuerza, viscosidad, espesor, adherencia, dureza, dimensiones, temperatura, humedad por secado, rebote en concreto y brillo. |
-| [PortGate](spec/link-v1.md) | Agente de comunicación serie/TCP con arbitraje. `PortGate.Client` y COM directo son opciones de transporte para el anfitrión. |
+| [PortGate](https://github.com/kalyx-ar/PortGate/blob/main/spec/link-v1.md) | Agente de comunicación serie/TCP con arbitraje. `PortGate.Client` y COM directo son opciones de transporte para el anfitrión. |
 
 ## Instrumentos implementados por industria
 
-`0.8.0-preview.3` incluye **38 familias**, 9 clínicas y 29 industriales. Cada familia se cuenta una vez en su sector principal. El recuento agrupa sus variantes de modelo e interfaz e incluye equipos integrados mediante el software del fabricante. La solución reúne 7 bibliotecas clínicas y 20 industriales. [Proyectos de la solución](dotnet/Astm.slnx)
+`0.8.0-beta.1` incluye **38 familias**, 9 clínicas y 29 industriales. Cada familia se cuenta una vez en su sector principal. El recuento agrupa sus variantes de modelo e interfaz e incluye equipos integrados mediante el software del fabricante. La solución reúne 7 bibliotecas clínicas y 20 industriales. [Proyectos de la solución](Astm.slnx)
 
 Clínica está en pruebas reales. El catálogo clínico indica la evidencia por equipo. Los perfiles industriales tienen pruebas de software y su validación física sigue pendiente. [Matriz clínica](Documentacion/clinica/README.md#equipos-implementados-y-pruebas-reales) · [Matriz industrial](Documentacion/industrial/README.md#qué-se-puede-integrar)
 
@@ -95,12 +95,14 @@ Clínica está en pruebas reales. El catálogo clínico indica la evidencia por 
 
 ## Código y pruebas
 
-`dotnet/Astm.slnx` agrupa las librerías compartidas, clínicas e industriales. `dotnet/plugins/` contiene los perfiles por fabricante, agrupados en clínica, industrial y pruebas. `PortGate/` contiene el agente nativo y `spec/` y `conformance/` contienen especificaciones y vectores de prueba.
+[Astm.slnx](Astm.slnx) agrupa las bibliotecas compartidas y los perfiles clínicos e industriales. Las bibliotecas están en [src](src/) y los plugins en [src/Instruments](src/Instruments/). El SDK y el agente se desarrollan en [PortGate](https://github.com/kalyx-ar/PortGate). ASTM fija la revisión que usa en `external/PortGate`.
+
+Desde una copia existente, inicializá la dependencia con `git submodule update --init --recursive`. Para clonar desde cero, usá `git clone --recurse-submodules https://github.com/kalyx-ar/ASTM.git`. Las [notas de la beta](Documentacion/versiones/0.8.0-beta.1.md) detallan la migración.
 
 Para probar los perfiles industriales con archivos y flujos simulados:
 
 ```powershell
-dotnet test dotnet/tests/Astm.Tests/Astm.Tests.csproj --filter FullyQualifiedName~Astm.Tests.Industrial
+dotnet test tests/Astm.Tests/Astm.Tests.csproj --filter FullyQualifiedName~Astm.Tests.Industrial
 ```
 
 Consultá el [índice de documentación](Documentacion/README.md) para alojar el motor, operar el servicio o usar Diagnostics. El [estado](Documentacion/ESTADO.md) distingue la evidencia de pruebas y la validación en equipos. Las instrucciones de contribución y custodia de archivos están en [AGENTS.md](AGENTS.md) y [Datos de prueba](Documentacion/DATOS-DE-PRUEBA.md).

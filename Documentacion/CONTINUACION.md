@@ -80,42 +80,44 @@ Salida anterior al renombrado: GUI MAUI autónoma y CLI NativeAOT `0.2.0+d6f101d
 
 ## Cómo retomar
 
+Inicializar la revisión de PortGate con `git submodule update --init --recursive`. Para probar con un agente ya compilado, indicar su ruta absoluta en `PORTGATE_EXE`. Agente y cliente se mantienen en [PortGate](https://github.com/kalyx-ar/PortGate).
+
 Presentación UC-3500: los hallazgos genéricos usan frases breves; la conservación de códigos/originales se explica en el detalle, sin repetirla en cada fila.
 
 ```bash
-dotnet test dotnet/Astm.slnx
+dotnet test Astm.slnx
 ```
 
 ```bash
-cmake -S PortGate -B PortGate/build/win-x64 -G "Visual Studio 18 2026" -A x64
+cmake -S external/PortGate -B external/PortGate/build/win-x64 -G "Visual Studio 18 2026" -A x64
 ```
 
 ```bash
-cmake --build PortGate/build/win-x64 --config Release
+cmake --build external/PortGate/build/win-x64 --config Release
 ```
 
 ```bash
-ctest --test-dir PortGate/build/win-x64 -C Release
+ctest --test-dir external/PortGate/build/win-x64 -C Release
 ```
 
 Al cerrar los campos UF: 391 pruebas .NET (7 contra el agente compilado, 5 por TLS) y 542 verificaciones nativas. Repetir ambas antes de commitear. GUI Windows Release y self-test de ventana/runtime privado/DPAPI por separado; incluye 8 vistas, 14 perfiles, avisos y contadores UF, campos por lectura, bloques cronológicos y tiempos HH:mm:ss.fff. SDK API 2: discriminación por perfil, intervalos de respuesta/operación/proceso separados y campos binarios con rangos. Las pruebas cruzadas se omiten (y lo informan) si el agente no está compilado.
 
 Salida anterior verificada: GUI y CLI 0.1.0+62aa329e5f755ad5b1c1fc084811c13b3e44aecc; self-tests, auditoría de referencias y corpus agregado correctos. Lang real: 1 prueba correcta (258 ms). [Informe de campos binarios en #205](https://github.com/kalyx-ar/EDC/issues/205#issuecomment-6419638927). Parser neutral BinaryWireParser/BinaryFrameLayout y lectura de campos de 1–4 bytes; vocabulario/seed ASTM común en Astm.Plugins. BinaryFields y FirstByteOffset relacionan campos reconstruidos con lecturas, incluso de un byte, sin falsos ACK/EOT dentro de números. UF binario: 34.373 entradas, 2.193 mensajes completos, 349 avisos y 1.981 mensajes de contadores. Las 34.371 lecturas con datos tienen contexto de campos. El nombre del archivo no participa. P-15 conserva asignación física/unidades de contadores, nombres operativos de estados, campos desconocidos, integridad, roles y límites de operaciones; no inventar porcentajes ni nombres de reactivos a partir de la hipótesis documentada. Expansiones mantienen posición y no se cortan hijos al paginar.
 
-Aplicación Windows: dotnet publish dotnet/tools/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release -p:AstmRequireStrongName=true; salida directa en dotnet/tools/Astm.Diagnostics.Maui/bin/Release. No hay script de empaquetado ni ZIP.
+Aplicación Windows: dotnet publish tools/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release -p:AstmRequireStrongName=true; salida directa en tools/Astm.Diagnostics.Maui/bin/Release. No hay script de empaquetado ni ZIP.
 
 Verificación local con trazas reales (no se publican; imprimir sólo agregados):
 
 ```bash
-dotnet run --project dotnet/tools/Astm.Tools.Trace -- plugins
+dotnet run --project tools/Astm.Tools.Trace -- plugins
 ```
 
 ```bash
-dotnet run --project dotnet/tools/Astm.Tools.Trace -- extract sysmex.port-monitor "Documentacion/trazas_externas/Sysmex/20251105_AMS .txt" ams.astmtrace --recorded-by instrument
+dotnet run --project tools/Astm.Tools.Trace -- extract sysmex.port-monitor "Documentacion/trazas_externas/Sysmex/20251105_AMS .txt" ams.astmtrace --recorded-by instrument
 ```
 
 ```bash
-dotnet run --project dotnet/tools/Astm.Tools.Trace -- metrics ams.astmtrace --profile sysmex.uwam.lis2a2.without-chemistry
+dotnet run --project tools/Astm.Tools.Trace -- metrics ams.astmtrace --profile sysmex.uwam.lis2a2.without-chemistry
 ```
 
 Los mismos pasos sirven con `legacy.interface-log` (logs `Documentacion/trazas_externas/legacy/Logs/*.log`) y los perfiles `abbott.architect.asi-rs232` o `abbott.celldyn-ruby.lis2a`. `theoretical` y `compare` construyen la traza teórica y la comparan con la real. Las cifras de referencia están en ESTADO § Verificación.
@@ -124,18 +126,18 @@ Los mismos pasos sirven con `legacy.interface-log` (logs `Documentacion/trazas_e
 
 | Pieza | Dónde |
 |---|---|
-| Contratos neutrales | `dotnet/src/Astm.Abstractions` |
-| LIS01-A2 (enlace activo y observador pasivo) | `dotnet/src/Astm.Protocol.Lis01` |
-| LIS02-A2 / MLLP | `dotnet/src/Astm.Protocol.Lis02`, `Astm.Protocol.Mllp` |
-| SDK de plugins, dialecto estándar, adaptador regex de logs | `dotnet/src/Astm.Plugins` |
-| Sesión ASTM | `dotnet/src/Astm.Runtime/Sessions/AstmInstrumentSession.cs` |
-| Transporte opcional y cliente PortGate | `dotnet/src/Astm.Transport`, `dotnet/src/PortGate.Client` |
-| Trazas real/teórica, pila, métricas, anonimizador | `dotnet/src/Astm.Tracing`, CLI `dotnet/tools/Astm.Tools.Trace` |
-| Plugins | `dotnet/plugins/*` (Architect, Ruby, U-WAM, XN-L, CS-2500, Bio-Rad CFX, QWALYS y legacy de pruebas) |
-| Catálogo compartido y anfitrión de mantenimiento | `dotnet/tools/Astm.Diagnostics.Core` |
-| GUI MAUI Windows | `dotnet/tools/Astm.Diagnostics.Maui` (DPAPI del usuario; no depende de EDC) |
-| Agente nativo | `PortGate/core`, `PortGate/platform`, `PortGate/tls`, `PortGate/app` |
-| Protocolo agente ↔ host | `spec/link-v1.md`, `conformance/link-v1/vectors.txt` |
+| Contratos neutrales | `src/Astm.Abstractions` |
+| LIS01-A2 (enlace activo y observador pasivo) | `src/Astm.Protocol.Lis01` |
+| LIS02-A2 / MLLP | `src/Astm.Protocol.Lis02`, `Astm.Protocol.Mllp` |
+| SDK de plugins, dialecto estándar, adaptador regex de logs | `src/Astm.Plugins` |
+| Sesión ASTM | `src/Astm.Runtime/Sessions/AstmInstrumentSession.cs` |
+| Transporte opcional | `src/Astm.Transport` y `src/Astm.Transport.PortGate` |
+| Trazas real/teórica, pila, métricas, anonimizador | `src/Astm.Tracing`, CLI `tools/Astm.Tools.Trace` |
+| Plugins | `src/Instruments/*` (Architect, Ruby, U-WAM, XN-L, CS-2500, Bio-Rad CFX, QWALYS y legacy de pruebas) |
+| Catálogo compartido y anfitrión de mantenimiento | `tools/Astm.Diagnostics.Core` |
+| GUI MAUI Windows | `tools/Astm.Diagnostics.Maui` (DPAPI del usuario; no depende de EDC) |
+| Agente nativo | [PortGate.Server](https://github.com/kalyx-ar/PortGate/tree/main/src/PortGate.Server) |
+| Protocolo agente ↔ host | [Link v1](https://github.com/kalyx-ar/PortGate/blob/main/spec/link-v1.md) y [vectores](https://github.com/kalyx-ar/PortGate/blob/main/conformance/link-v1/vectors.txt) |
 | Sistema legacy (sólo consulta) | `../LEGACY` (fuera del repositorio; ver [REFERENCIAS-LEGACY](REFERENCIAS-LEGACY.md)) |
 
 ## Pendientes
@@ -239,7 +241,7 @@ Con el manual o un equipo de prueba, actualizar el perfil y quitar las marcas de
 
 ### P-16 PortGate: servicio y administración remota — primer incremento entregado
 
-Implementado según [ADMINISTRACION-REMOTA](ADMINISTRACION-REMOTA.md) y [spec/admin-v1.md](../spec/admin-v1.md): estado protegido (DPAPI de máquina; 0600 en POSIX) con sólo la configuración vigente, arranque siempre con la última configuración, registro persistente de eventos con rotación, endpoint de administración TLS/plano en el puerto 28240 con certificado autogenerado y fijación por huella, PSK con (EC)DHE, `SetTls` rechazado por canal plano, `ListDevices` con identidad USB (SetupAPI) y eventos de aparición/retiro, semáforo con `maxHoldMs`, solicitud de cesión cooperativa, kill switch, impugnación, cierre por seguridad y reapertura administrativa. Cliente .NET `PortGateAdminClient`, configuración tipada `PortGateConfiguration` y extensiones de `SerialTunnelChannel`. Servicio Windows (`LocalService`, ACL protegida, reinicio ante fallos) y unidad systemd. Se retiró la configuración JSON (`--config`/`--check`).
+Implementado según [ADMINISTRACION-REMOTA](https://github.com/kalyx-ar/PortGate/blob/main/Documentacion/ADMINISTRACION-REMOTA.md) y [spec/admin-v1.md](https://github.com/kalyx-ar/PortGate/blob/main/spec/admin-v1.md): estado protegido (DPAPI de máquina; 0600 en POSIX) con sólo la configuración vigente, arranque siempre con la última configuración, registro persistente de eventos con rotación, endpoint de administración TLS/plano en el puerto 28240 con certificado autogenerado y fijación por huella, PSK con (EC)DHE, `SetTls` rechazado por canal plano, `ListDevices` con identidad USB (SetupAPI) y eventos de aparición/retiro, semáforo con `maxHoldMs`, solicitud de cesión cooperativa, kill switch, impugnación, cierre por seguridad y reapertura administrativa. Cliente .NET `PortGateAdminClient`, configuración tipada `PortGateConfiguration` y extensiones de `SerialTunnelChannel`. Servicio Windows (`LocalService`, ACL protegida, reinicio ante fallos) y unidad systemd. Se retiró la configuración JSON (`--config`/`--check`).
 
 Pendiente:
 

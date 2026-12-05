@@ -1,6 +1,6 @@
 # Plugins específicos
 
-Estado: contratos de motor implementados; kits formales de conformidad pendientes; catálogo compilado por decisión humana del 2026-10-25. Los ejemplos declarativos siguientes siguen siendo propuesta (contratos reales en `dotnet/src/Astm.Plugins`). Un plugin encapsula **un dialecto de un fabricante/familia** sobre el motor genérico. No conoce el LIS/LIMS que lo aloja ni el canal físico. Repertorio vigente y aplicación Windows: [DIAGNOSTICO-MANTENIMIENTO](DIAGNOSTICO-MANTENIMIENTO.md).
+Estado: contratos de motor implementados; kits formales de conformidad pendientes; catálogo compilado por decisión humana del 2026-10-25. Los ejemplos declarativos siguientes siguen siendo propuesta (contratos reales en `src/Astm.Plugins`). Un plugin encapsula **un dialecto de un fabricante/familia** sobre el motor genérico. No conoce el LIS/LIMS que lo aloja ni el canal físico. Repertorio vigente y aplicación Windows: [DIAGNOSTICO-MANTENIMIENTO](DIAGNOSTICO-MANTENIMIENTO.md).
 
 ## Qué hace y qué no hace
 

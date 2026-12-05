@@ -63,7 +63,7 @@ La distribución independiente usa seeds de **español neutral**. UI en `Astm.Di
 El anfitrión puede habilitar la referencia compilada a la biblioteca propia existente:
 
 ```powershell
-dotnet build dotnet/tools/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release `
+dotnet build tools/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release `
   -p:EnableKalyxLang=true `
   -p:KalyxGlobalizationProject=H:/Github/EDC/Kalyx.Globalization/Kalyx.Globalization.csproj
 ```
@@ -82,7 +82,7 @@ Se inspeccionó una ventana del primer candidato con accesibilidad y captura. El
 
 ## Destino único y retiro de compatibilidad
 
-Decisión humana posterior: sólo se mantiene legacy por traspaso activo o fuerza mayor (ejemplo Windows XP). La salida única es dotnet/tools/Astm.Diagnostics.Maui/bin/Release/astm-diagnostics.exe. Se eliminaron el alias Windows, salidas anteriores, los comprimidos de entrega y tools/Publish-Diagnostics.ps1. Se compila directamente con .NET y se verifica el ejecutable resultante; sin mover, duplicar ni comprimir salidas. No se eliminan datos de usuario ni se reescribe el historial de changelogs.
+Decisión humana posterior: sólo se mantiene legacy por traspaso activo o fuerza mayor (ejemplo Windows XP). La salida única es tools/Astm.Diagnostics.Maui/bin/Release/astm-diagnostics.exe. Se eliminaron el alias Windows, salidas anteriores, los comprimidos de entrega y tools/Publish-Diagnostics.ps1. Se compila directamente con .NET y se verifica el ejecutable resultante; sin mover, duplicar ni comprimir salidas. No se eliminan datos de usuario ni se reescribe el historial de changelogs.
 
 La detección preserva también HL7/MLLP dentro de un log: infiere el lado del registrador por OUL/QBP cuando hay evidencia, conserva el perfil HL7 seleccionado y nunca lo reemplaza por U-WAM por encontrar un nombre de equipo. Reconocer MSH no elige una marca: sin configuración HL7 compatible del equipo se solicita seleccionarla, en vez de interpretar con otro fabricante. La prueba adicional cubre ambas direcciones y el rechazo de esa suposición.
 

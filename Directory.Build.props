@@ -1,0 +1,22 @@
+<Project>
+  <!-- ASTM is a standalone repository: this file (and Directory.Build.targets) stop MSBuild
+       from importing the props/targets of any repository that happens to contain this checkout. -->
+  <PropertyGroup>
+    <ShouldUnsetParentConfigurationAndPlatform>false</ShouldUnsetParentConfigurationAndPlatform>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Version>0.8.0-beta.1</Version>
+    <AstmPortGateSourceRoot>$(MSBuildThisFileDirectory)external/PortGate/</AstmPortGateSourceRoot>
+    <PortGateExecutable Condition="'$(PortGateExecutable)' == ''">$(PORTGATE_EXE)</PortGateExecutable>
+    <_AstmEdcKey>$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '..', 'EDC', 'Build', 'Signing', 'Kalyx.EDC.snk'))</_AstmEdcKey>
+    <AstmStrongNameKeyFile Condition="'$(AstmStrongNameKeyFile)' == '' and Exists('$(_AstmEdcKey)')">$(_AstmEdcKey)</AstmStrongNameKeyFile>
+    <Product>ASTM</Product>
+    <Description>ASTM: neutral laboratory and industrial instrument integration.</Description>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+</Project>

@@ -21,8 +21,8 @@ como pendientes operativos si no se dispone del entorno.
 
 ## Implementación
 
-`dotnet/src/Astm.Service` aloja el runtime sin referencias a fabricantes. El
-ejecutable `dotnet/tools/Astm.Service.Host` compone los plugins reales y CLSI:
+`src/Astm.Service` aloja el runtime sin referencias a fabricantes. El
+ejecutable `tools/Astm.Service.Host` compone los plugins reales y CLSI:
 14 perfiles consultables, sin cargar DLL arbitrarias ni importar Legacy. No
 depende de Diagnostics, de una aplicación web ni de un LIS concreto. El código
 del consumidor Python es sólo una demostración de la frontera entre procesos.
@@ -217,7 +217,7 @@ o cobertura incompleta no se convierten en `NoPendingOperations`.
 [consumidor Python](ejemplos/servicio/demo.py). Desde la raíz ASTM:
 
 ```powershell
-dotnet run --project dotnet/tools/Astm.Service.Host -- --config Documentacion/ejemplos/servicio/config.synthetic.json
+dotnet run --project tools/Astm.Service.Host -- --config Documentacion/ejemplos/servicio/config.synthetic.json
 ```
 
 En otra consola, con Python 3 disponible:
@@ -229,7 +229,7 @@ python Documentacion/ejemplos/servicio/demo.py --endpoint astm-synthetic --synth
 Parada independiente del consumidor:
 
 ```powershell
-dotnet run --project dotnet/tools/Astm.Service.Host -- --stop astm-synthetic
+dotnet run --project tools/Astm.Service.Host -- --stop astm-synthetic
 ```
 
 La demostración sólo usa mensajes sintéticos, traza en memoria e ingestión
@@ -314,9 +314,9 @@ y debe incluirse al ensayar los presupuestos de cada equipo.
 ## Compilación y validación
 
 ```powershell
-dotnet test dotnet/Astm.slnx
-ctest --test-dir PortGate/build/win-x64 -C Release
-dotnet publish dotnet/tools/Astm.Service.Host/Astm.Service.Host.csproj -c Release -r win-x64 -p:PublishAot=true -p:AstmRequireStrongName=true
+dotnet test Astm.slnx
+ctest --test-dir external/PortGate/build/win-x64 -C Release
+dotnet publish tools/Astm.Service.Host/Astm.Service.Host.csproj -c Release -r win-x64 -p:PublishAot=true -p:AstmRequireStrongName=true
 ```
 
 El build usa exclusivamente BCL y proyectos/paquetes ya aprobados. La SNK de

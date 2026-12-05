@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Description>Anton Paar DMA density results from configurable AP Connect CSV exports.</Description></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../Astm.Formats.Industrial/Astm.Formats.Industrial.csproj" /></ItemGroup>
+</Project>

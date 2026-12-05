@@ -1,7 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><Description>Keysight Truevolt 34461A SCPI measurement queries over a TCP socket stream.</Description></PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="../../src/Astm.Operations/Astm.Operations.csproj" />
-    <ProjectReference Include="../../src/Astm.Protocol.Ascii/Astm.Protocol.Ascii.csproj" />
-  </ItemGroup>
-</Project>

@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>PortGate adapter for ASTM Stream-based transports.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Astm.Transport/Astm.Transport.csproj" />
+    <ProjectReference Include="$(AstmPortGateSourceRoot)src/PortGate.Client/PortGate.Client.csproj"
+                      AdditionalProperties="PortGateStrongNameKeyFile=$(AstmStrongNameKeyFile)" />
+  </ItemGroup>
+</Project>

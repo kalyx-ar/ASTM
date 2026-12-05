@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>MT-SICS stable net weight query for Mettler Toledo XPR balances.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Astm.Abstractions/Astm.Abstractions.csproj" />
+    <ProjectReference Include="../../Astm.Operations/Astm.Operations.csproj" />
+  </ItemGroup>
+</Project>

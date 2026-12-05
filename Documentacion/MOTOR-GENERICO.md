@@ -101,7 +101,7 @@ El motor informa evidencia (estado de capa baja, último frame confirmado, progr
 ## Paquetes
 
 ```text
-dotnet/src/
+src/
   Astm.Abstractions     canal, eventos, capacidades, modelo canónico, contratos de plugin y host
   Astm.Protocol.Lis01   capa baja LIS01-A2
   Astm.Protocol.Lis02   codec LIS02-A2

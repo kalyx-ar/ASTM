@@ -2,7 +2,7 @@
 
 ## WDK/SDK Microsoft para COM virtual (#404, 2026-11-01)
 
-Consumidor: build opcional del driver propio `PortGate/driver/windows`, UMDF 2.15 para Windows 10 1803+/11 x64. No integra com0com ni SDK/driver tercero. Las herramientas/kit no se redistribuyen con EDC; Windows proporciona el runtime UMDF/reflector. Fuente oficial: [WDK NuGet](https://learn.microsoft.com/en-us/windows-hardware/drivers/install-the-wdk-using-nuget), paquete `Microsoft.Windows.WDK.x64` de nuget.org, autor Microsoft, librerías de plataforma con aprobación implícita EDC y registro previo en [#404](https://github.com/kalyx-ar/EDC/issues/404).
+Consumidor: build opcional del driver propio `src/PortGate.Server/driver/windows`, UMDF 2.15 para Windows 10 1803+/11 x64. No integra com0com ni SDK/driver tercero. Las herramientas/kit no se redistribuyen con EDC; Windows proporciona el runtime UMDF/reflector. Fuente oficial: [WDK NuGet](https://learn.microsoft.com/en-us/windows-hardware/drivers/install-the-wdk-using-nuget), paquete `Microsoft.Windows.WDK.x64` de nuget.org, autor Microsoft, librerías de plataforma con aprobación implícita EDC y registro previo en [#404](https://github.com/kalyx-ar/EDC/issues/404).
 
 Kit final evaluado: **10.0.26100.6584**, SHA256 del nupkg `C393D03DFB640B5C92F546B32F6770EF68CD3AAF691956E7D66D8E2C28A1B55E`. Dependencia declarada `Microsoft.Windows.SDK.cpp.x64 [10.0.26100,10.0.26101)`; se usa SDK 10.0.26100.0 Microsoft ya instalado. `LICENSE.txt` del paquete rotulado Microsoft pre-release: se utiliza para diseño/build/evaluación, sin desplegar el kit en operación viva. Conservar sus términos en el entorno de herramientas y revisar los aplicables al publicar.
 
@@ -20,16 +20,16 @@ Registro de cada dependencia externa: origen, versión, licencia, consumidores, 
 
 | Campo | Valor |
 |---|---|
-| Uso | Transporte TLS del agente nativo (`PortGate/tls`), modo `Tls` de PortGate Link v1 |
+| Uso | Transporte TLS del agente nativo (`src/PortGate.Server/tls`), modo `Tls` de PortGate Link v1 |
 | Versión | 4.1.1, rama 4.1 LTS: correcciones de errores y de seguridad hasta al menos marzo de 2029 |
 | Mantenedor | Proyecto Mbed TLS bajo TrustedFirmware.org (Linaro), patrocinado por Arm |
 | Licencia | Apache-2.0 o GPL-2.0-or-later, a elección; ASTM la usa bajo Apache-2.0 |
 | Origen | `https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-4.1.1/mbedtls-4.1.1.tar.bz2` |
-| Integridad | SHA-256 `3359a349e23db3d5536fcee032ae7b2ecbfc08972fab643089b5cbf2a375c98c`, igual al `mbedtls-4.1.1-sha256sum.txt` y al digest del release; fijado en `PortGate/CMakeLists.txt` (`URL_HASH`) |
+| Integridad | SHA-256 `3359a349e23db3d5536fcee032ae7b2ecbfc08972fab643089b5cbf2a375c98c`, igual al `mbedtls-4.1.1-sha256sum.txt` y al digest del release; fijado en [CMakeLists.txt de PortGate.Server](https://github.com/kalyx-ar/PortGate/blob/main/src/PortGate.Server/CMakeLists.txt) (`URL_HASH`) |
 | Firma | El release no publica firma de código; la verificación es por hash del archivo oficial |
 | Incluye | TF-PSA-Crypto (criptografía PSA) y el framework de build del mismo proyecto, dentro del mismo archivo |
 | Herramientas de build | CMake; no requiere Python (los archivos generados vienen en el release) |
-| Configuración propia | `PortGate/tls/config`: `MBEDTLS_THREADING_C` con implementación sobre `std::mutex` y, en el build XP, entropía propia (`RtlGenRandom`) en lugar de `BCryptGenRandom` |
+| Configuración propia | `src/PortGate.Server/tls/config`: `MBEDTLS_THREADING_C` con implementación sobre `std::mutex` y, en el build XP, entropía propia (`RtlGenRandom`) en lugar de `BCryptGenRandom` |
 | Distribución | No se copia al repositorio; CMake la descarga y verifica, o usa `-DPORTGATE_MBEDTLS_SOURCE_DIR=<carpeta>` para builds sin red |
 | Aprobación | Responsable del proyecto, 24 de octubre de 2026: «usar directamente 4.1 LTS». Se tomó el último parche de la rama (4.1.1, 7 de julio de 2026), que corrige 13 avisos de seguridad de la 4.1.0 |
 | Seguimiento | Revisar los avisos de seguridad de cada release 4.1.x y actualizar versión y hash juntos |

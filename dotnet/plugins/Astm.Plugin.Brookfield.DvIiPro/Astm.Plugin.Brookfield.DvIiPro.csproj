@@ -1,7 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><Description>Brookfield DV-II+Pro rotational viscosity from serial print records.</Description></PropertyGroup>
-  <ItemGroup>
-    <ProjectReference Include="../../src/Astm.Operations/Astm.Operations.csproj" />
-    <ProjectReference Include="../../src/Astm.Protocol.Ascii/Astm.Protocol.Ascii.csproj" />
-  </ItemGroup>
-</Project>

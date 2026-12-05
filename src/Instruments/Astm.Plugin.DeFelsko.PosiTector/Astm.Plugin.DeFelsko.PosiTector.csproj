@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Description>DeFelsko PosiTector and PosiTest material readings over USB serial streaming.</Description></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Astm.Abstractions/Astm.Abstractions.csproj" />
+    <ProjectReference Include="../../Astm.Operations/Astm.Operations.csproj" />
+  </ItemGroup>
+</Project>

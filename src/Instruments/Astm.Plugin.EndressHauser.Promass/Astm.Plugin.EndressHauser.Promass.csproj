@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Description>Endress+Hauser Promass 300/500 process variables over Modbus TCP.</Description></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Astm.Operations/Astm.Operations.csproj" />
+    <ProjectReference Include="../../Astm.Protocol.Modbus/Astm.Protocol.Modbus.csproj" />
+  </ItemGroup>
+</Project>

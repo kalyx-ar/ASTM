@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Vaisala PR-33-AC sanitary refractometer readings from native UDP datagrams.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Astm.Abstractions/Astm.Abstractions.csproj" />
+    <ProjectReference Include="../../Astm.Operations/Astm.Operations.csproj" />
+  </ItemGroup>
+</Project>

@@ -20,7 +20,8 @@ Decisiones humanas del 2026-10-26:
 | Sesiones | `Astm.Runtime` | Un `Stream` abierto, reloj y `ITraceSink` | Cómo se abrió, semáforos, COM, TLS |
 | Conocimiento | `Astm.Plugins` (+ plugins) | `TransportKnowledge` por perfil, con evidencia | Abrir puertos |
 | Transporte opcional | `Astm.Transport` | `TransportTarget`, configurador, COM local (`System.IO.Ports`), TCP/TLS | Protocolos de laboratorio |
-| Túnel | `PortGate.Client` | PortGate Link y administración; entrega un `Stream` por puerto tomado | Protocolos de laboratorio |
+| Adaptador remoto | `Astm.Transport.PortGate` | Traduce parámetros entre ASTM y el SDK de PortGate y entrega el `Stream` | Interpretación del protocolo del instrumento |
+| Infraestructura remota | `PortGate.Client` | Link, descubrimiento, tenencia y administración del agente | Interpretación de bytes del instrumento |
 
 Una sesión trata el cierre o el fallo del `Stream` como desconexión. El semáforo, la tenencia del puerto y su pérdida son del anfitrión y del túnel: al perder la tenencia, `PortGate.Client` cierra el `Stream`.
 
@@ -40,7 +41,7 @@ El anfitrión elige **dónde** está el puerto y **cómo** se configura por sepa
 
 - `SerialSettings` (baudios, datos, paridad, parada, flujo, DTR, RTS) se arma desde el conocimiento del perfil o a mano.
 - El destino es un COM local, un endpoint TCP/TLS o un puerto de PortGate.
-- `ITransportProvider.OpenAsync(target)` devuelve el `Stream`. Para PortGate, el proveedor del cliente lleva `SerialSettings` hasta el agente: los compara con los anunciados por el puerto y, si difieren y el anfitrión administra ese agente, los aplica con `SetConfig`; si no puede aplicarlos, falla con un error explícito en lugar de usar parámetros distintos.
+- `ITransportProvider.OpenAsync(target)` devuelve el `Stream`. Para PortGate, `PortGateTransportProvider` de `Astm.Transport.PortGate` lleva `SerialSettings` hasta el agente: los compara con los anunciados por el puerto y, si difieren y el anfitrión administra ese agente, los aplica con `SetConfig`; si no puede aplicarlos, falla con un error explícito en lugar de usar parámetros distintos.
 
 ## PortGate para equipos Ethernet
 

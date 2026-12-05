@@ -1,4 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><Description>Instron Bluehill Universal results from configurable delimited exports.</Description></PropertyGroup>
-  <ItemGroup><ProjectReference Include="../../src/Astm.Formats.Industrial/Astm.Formats.Industrial.csproj" /></ItemGroup>
-</Project>

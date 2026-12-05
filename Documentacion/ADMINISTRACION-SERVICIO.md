@@ -77,7 +77,7 @@ local, como el resto del contrato). `data`: `{}` o `{"gatewayIds": ["..."]}`.
 
 Para cada agente configurado (y para cada `host:port` usado directamente por un
 instrumento `portgate`, con `implicit: true`) el servicio abre una conexión Link,
-recibe `Hello` y `Capabilities` (spec/link-v1.md) y se presenta con
+recibe `Hello` y `Capabilities` (https://github.com/kalyx-ar/PortGate/blob/main/spec/link-v1.md) y se presenta con
 `controllerId`. **No adquiere puertos ni envía `SetConfig`.** Devuelve:
 
 | Campo | Contenido |

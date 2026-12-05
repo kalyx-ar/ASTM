@@ -4,9 +4,9 @@ Entrega del 2026-10-24, trazada en [kalyx-ar/EDC#205](https://github.com/kalyx-a
 
 ## Aplicación Windows
 
-`dotnet/tools/Astm.Diagnostics.Maui` es la presentación MAUI vigente desde el 2026-10-25, alineada con EDC; WPF está retirado. Núcleo/catálogo en `Astm.Diagnostics.Core`, sin dependencia de EDC. Trece perfiles compilados, sin carga en caliente.
+`tools/Astm.Diagnostics.Maui` es la presentación MAUI vigente desde el 2026-10-25, alineada con EDC; WPF está retirado. Núcleo/catálogo en `Astm.Diagnostics.Core`, sin dependencia de EDC. Trece perfiles compilados, sin carga en caliente.
 
-Compilar con dotnet publish dotnet/tools/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release -p:AstmRequireStrongName=true. Ejecutable: dotnet/tools/Astm.Diagnostics.Maui/bin/Release/astm-diagnostics.exe. Conservar sus dependencias de la misma carpeta; incluye .NET y Windows App SDK. No se generan ZIP ni se usa un publicador PowerShell. MAUI Windows .NET 10 es self-contained/ReadyToRun; NativeAOT corresponde a la CLI.
+Compilar con dotnet publish tools/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release -p:AstmRequireStrongName=true. Ejecutable: tools/Astm.Diagnostics.Maui/bin/Release/astm-diagnostics.exe. Conservar sus dependencias de la misma carpeta; incluye .NET y Windows App SDK. No se generan ZIP ni se usa un publicador PowerShell. MAUI Windows .NET 10 es self-contained/ReadyToRun; NativeAOT corresponde a la CLI.
 
 Uso:
 
