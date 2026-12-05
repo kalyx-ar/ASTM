@@ -1,5 +1,7 @@
 # Estado de la implementación
 
+2026-12-05. `0.8.0-preview.1` versiona la expansión industrial de 19 familias. La solución ASTM en Debug aprobó 738 pruebas en cada una de dos ejecuciones en serie y omitió una que requiere una traza privada. CTest en Release aprobó 2 de 2 en ambas ejecuciones. La publicación de `0.7.0` y de la preview queda pendiente de Authenticode. [Preparación de releases #22](https://github.com/kalyx-ar/ASTM/issues/22)
+
 La implementación industrial quedó registrada en el commit `2898d6b1ab68`. La solución ASTM en Debug aprobó 738 pruebas y omitió una que requiere una traza privada. En una repetición con colecciones en paralelo fallaron dos pruebas de comunicación de PortGate. Ambas pasaron aisladas y la suite completa pasó al ejecutar las colecciones en serie. CTest en Release aprobó 2 de 2 en dos ejecuciones. Las comprobaciones se hicieron con equipos simulados. [Implementación industrial #7](https://github.com/kalyx-ar/ASTM/issues/7) · [Inventario por industria #8](https://github.com/kalyx-ar/ASTM/issues/8)
 
 2026-12-05. El [inventario por industria](../README.md#instrumentos-implementados-por-industria) identifica 9 familias clínicas y 19 industriales en la rama de expansión. La [matriz clínica](clinica/README.md) registra las pruebas reales en curso y su alcance conocido por equipo. El [listado industrial](industrial/README.md) identifica la prueba física pendiente por familia. Recuento documental contrastado con los proyectos y sus perfiles.

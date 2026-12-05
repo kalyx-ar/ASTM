@@ -1,5 +1,7 @@
 # Continuación del trabajo
 
+2026-12-05. Completar la firma Authenticode de los ensamblados de `0.7.0` y `0.8.0-preview.1`, actualizar los manifiestos SHA-256 de sus paquetes y comprobar ambos borradores antes de publicar. [Preparación de releases #22](https://github.com/kalyx-ar/ASTM/issues/22)
+
 2026-12-05. La [evaluación de candidatos industriales](industrial/README.md#candidatos-para-ampliar-la-cobertura) prioriza UTG para espesor de pared y TT01 para par de apertura, con fuentes del fabricante y una primera prueba por equipo. En clínica, la [matriz por familia](clinica/README.md) identifica la evidencia que falta incorporar de las pruebas reales y la oportunidad de integrar SUIT en hematología.
 
 2026-12-05. Incorporados [Proceq Digi-Schmidt 2000](industrial/perfil-proceq-digi-schmidt.md) y [Zehntner ZOL 1150](industrial/perfil-zehntner-zol-1150.md). En campo, cotejar la impresión serie inglesa en unidades métricas de Digi-Schmidt y la telemetría `DSM` del cabezal ZOL. La investigación del [Forney Test Pilot TA-1253](industrial/evidencia-forney-test-pilot.md) confirmó que ambas descargas serie se guardan como texto con extensión `.csv` en el procedimiento de la versión 3.3. Para implementar el perfil faltan la captura íntegra de una curva y la de un resumen almacenado.
