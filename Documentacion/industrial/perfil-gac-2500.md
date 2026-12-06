@@ -1,0 +1,7 @@
+# DICKEY-john GAC 2500 INTL/C · humedad de granos
+
+El perfil `dickey-john.gac-2500-intl-c.csv01.rs232` recibe el resultado que el medidor emite por RS-232 en modo `CSV01`. La configuración documentada para CSV01 usa 9600 baudios. Seleccioná `CRLF` como terminador y verificá los bits, la paridad y el modo de impresión con la configuración del equipo. El perfil espera un registro ASCII por línea. El uso habitual es recibir la línea tras el ensayo, con impresión automática habilitada en el equipo. [Manual GAC 2500 INTL/C, Printer Setup](https://dickey-john.com/getmedia/d8905c66-126f-4a40-bd8b-c4f5503077b2/6017889-GAC-2500-INTL-C-EN-Rev-A_Web.pdf#page=41)
+
+`Gac2500Serial.ReceiveAsync` toma un `Stream` abierto por el anfitrión y un `GacCsv01Layout` basado en el registro de esa instalación. El mapa declara el número de columnas y las posiciones de muestra, grano y humedad. Al mapear temperatura o peso específico, indica también su unidad. Permite fijar el separador decimal y mapear la fecha original y el estado. El lector conserva todos los campos y los bytes. Una fila con estado de error se devuelve como operación fallida, con sus campos originales y sin valores de medición.
+
+La disposición de columnas se valida a partir de una línea real de cada configuración de salida. Las pruebas usan filas sintéticas con columnas reordenadas, comillas, separador decimal local y respuesta de error. En equipo físico queda cotejar el mapa, las unidades del menú `Units` y una lectura normal y otra con error. [Seguimiento #34](https://github.com/kalyx-ar/ASTM/issues/34)

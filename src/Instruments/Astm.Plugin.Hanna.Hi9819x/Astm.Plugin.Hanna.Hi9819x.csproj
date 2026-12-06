@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Hanna HI98190 and HI98191 USB pH measurements.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Astm.Operations/Astm.Operations.csproj" />
+    <ProjectReference Include="../../Astm.Abstractions/Astm.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

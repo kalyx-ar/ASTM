@@ -6,13 +6,17 @@ El método de ensayo y la interfaz se verifican por separado. Por ejemplo, ASTM 
 
 ## Qué se puede integrar
 
-Hay **29 familias industriales** con código y pruebas de software en 20 bibliotecas. La validación con el equipo físico está pendiente para todas. Las pruebas disponibles usan archivos, informes y tramas sintéticas, con conexiones locales en los perfiles que las requieren. Las dos integraciones mediante exportaciones son Anton Paar DMA e Instron con Bluehill. [Resultados de verificación](../ESTADO.md) · [Inventario por industria](../../README.md#instrumentos-implementados-por-industria)
+Hay **33 familias industriales** con código y pruebas de software en 24 bibliotecas. La validación con el equipo físico está pendiente para todas. Las pruebas disponibles usan archivos, informes y tramas sintéticas, con conexiones locales en los perfiles que las requieren. Las dos integraciones mediante exportaciones son Anton Paar DMA e Instron con Bluehill. [Resultados de verificación](../ESTADO.md) · [Inventario por industria](../../README.md#instrumentos-implementados-por-industria)
 
 | Sector principal | Familia | Lectura implementada | Qué comprobar con el equipo instalado |
 |---|---|---|---|
 | Agroalimentos y Bromatología | [AQUALAB 4TE, LITE y TDL](perfil-aqualab.md) | Actividad de agua, temperatura de muestra y tiempo de medición por serie. | Cotejar delimitación original, campos y valores con la pantalla del equipo. |
 | Agroalimentos y Bromatología | [Vaisala PR-33-AC](perfil-vaisala-pr33.md) | Concentración, temperatura e índice de refracción mediante consulta UDP. | Confirmar unidad de la curva y contrastar los estados normal y sin muestra. |
+| Agroalimentos y Bromatología | [DICKEY-john GAC 2500 INTL/C](perfil-gac-2500.md) | Humedad, temperatura y peso hectolítrico de granos mediante CSV01 por RS-232. | Confirmar las columnas y las unidades del equipo instalado con una lectura normal y una con error. |
+| Agroalimentos y Bromatología | [Minolta CR-300/CR-310 con DP-301](perfil-minolta-cr300.md) | Color absoluto CIELAB de la pantalla por RS‑232C. | Confirmar modo, iluminante, cable y valores mostrados. |
 | Calidad de agua y efluentes | [YSI EXO con adaptador 599825](perfil-ysi-exo.md) | pH, conductividad, temperatura, potencial redox, turbidez, oxígeno disuelto y otros parámetros de las sondas configuradas por Modbus RTU. | Confirmar orden de bytes y cotejar una lectura y el estado de un parámetro no disponible. |
+| Calidad de agua y efluentes | [Hanna HI98190/HI98191](perfil-hanna-hi9819x.md) | pH, mV del electrodo y temperatura mediante RAS por USB. | Confirmar la suma de comprobación y el estado de rango con una captura del equipo. |
+| Calidad de agua y efluentes | [Atlas Scientific EZO-pH y EZO-DO](perfil-atlas-ezo.md) | Consultas UART de pH y oxígeno disuelto en mg/L. | Confirmar modo de lectura individual, códigos de respuesta y unidad de salida del EZO-DO. |
 | Hidrocarburos y gases | [Anton Paar DMA](perfil-ap-connect.md) | Densidad y temperatura opcional en la exportación de AP Connect. | Encabezados, unidades, método e identificación de muestra en un archivo de la instalación. |
 | Hidrocarburos y gases | [Emerson FloBoss S600+](perfil-floboss.md) | Puntos del computador de flujo por Modbus TCP. | Comparar el mapa Config600 y un valor recibido con el punto mostrado en planta. |
 | Hidrocarburos y gases | [Endress+Hauser Promass 300/500](perfil-promass.md) | Caudal, densidad y temperatura por Modbus TCP. | Verificar dirección de registro, orden de bytes y unidad para cada variable elegida. |
@@ -48,7 +52,10 @@ Una ficha de muestra o lote puede reunir mediciones de varios perfiles. El anfit
 |---|---|
 | Actividad de agua y temperatura de muestra | [AQUALAB](perfil-aqualab.md) |
 | Concentración en línea y °Bx si la curva activa lo indica | [Vaisala PR-33-AC](perfil-vaisala-pr33.md) |
-| pH, conductividad, turbidez y oxígeno en agua | [YSI EXO](perfil-ysi-exo.md) |
+| Humedad, temperatura y peso hectolítrico de granos | [GAC 2500 INTL/C](perfil-gac-2500.md) |
+| Color CIELAB de la muestra | [Minolta CR-300/CR-310 con DP-301](perfil-minolta-cr300.md) |
+| pH, mV del electrodo y temperatura | [Hanna HI98190/HI98191](perfil-hanna-hi9819x.md) |
+| pH, conductividad, turbidez y oxígeno en agua | [YSI EXO](perfil-ysi-exo.md) · [Atlas EZO para pH y oxígeno disuelto](perfil-atlas-ezo.md) |
 | Humedad por secado | [KERN DAB 100-3](perfil-kern-dab-100-3.md) |
 | Masa de muestra | [METTLER TOLEDO XPR](perfil-mt-sics.md) |
 | Viscosidad de un producto | [Brookfield DV-II+Pro](perfil-brookfield-dvii-pro.md) |
@@ -62,7 +69,6 @@ Los candidatos de la tabla requieren fuentes o capturas adicionales antes de inc
 | Instrumento y aplicación | Evidencia de interfaz | Alcance inicial propuesto |
 |---|---|---|
 | HunterLab ColorFlex EZ · color en papel, textiles, plásticos y alimentos | El equipo guarda resultados en USB en CSV o en el formato ASCII nativo `.dtg`. [Manual del fabricante](https://www.hunterlabcolor.cn/media/documents/ColorFlex_EZ_Users_Manual_ver_2.0_A60-1014-593.1.pdf#page=41) | Conseguir un `.dtg` que conserve la escala, el iluminante y el observador, y comprobar qué metadatos se mantienen en cada lectura. |
-| DICKEY-john GAC 2500 INTL/C · humedad de granos | El manual describe emisión de resultados por RS-232 en modo `CSV01`, a 9600 baudios y con CRLF configurable. [Manual, configuración de impresora](https://dickey-john.com/getmedia/d8905c66-126f-4a40-bd8b-c4f5503077b2/6017889-GAC-2500-INTL-C-EN-Rev-A_Web.pdf#page=41) | Capturar una medición regular y una con error. Cotejar orden de campos, delimitadores y cómo distingue humedad, temperatura y peso hectolítrico por tipo de grano. |
 | Hanna HI84532 · acidez titulable de jugos | Exporta registros y curvas de titulación como texto por USB. [Manual, transferencia de datos](https://www.hannainst.com/hubfs/product-manuals/MAN84532_07_21.pdf#page=43) | Obtener un registro con concentración y unidad, uno fuera de rango que conserve su comparador y una curva completa con volumen y pH. |
 | HORIBA F-72/73/74 · pH de laboratorio | La tabla del fabricante describe los registros serie de medidas y calibraciones. [Tabla de comandos y formato](https://static.horiba.com/fileadmin/Horiba/Products/Water/Download/Instruction_Manual/F-72_73_74_DS-72_CommandTable_.pdf#page=16) | Confirmar con una captura el encuadre y los campos de muestra, estado, pH y temperatura antes de incorporar el perfil. |
 | Hach pHD/ORP sc · tratamiento de aguas y efluentes | El manual de los sensores publica registros Modbus para pH, potencial redox y temperatura. [Manual, apéndice A](https://cdn.hach.com/7FYZVWYB/at/nknv4nbh4n853475v3fb69tx/DOC0235803253_4ed.pdf#page=27) | Identificar el controlador y su interfaz externa, verificar el mapa efectivo de una sonda y cotejar la escala y unidad de temperatura y potencial redox. |

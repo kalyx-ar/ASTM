@@ -27,6 +27,10 @@
     <Project Path="src/Instruments/Astm.Plugin.Rotronic.Hf5a/Astm.Plugin.Rotronic.Hf5a.csproj" />
     <Project Path="src/Instruments/Astm.Plugin.Vaisala.Dmt152/Astm.Plugin.Vaisala.Dmt152.csproj" />
     <Project Path="src/Instruments/Astm.Plugin.Vaisala.Pr33/Astm.Plugin.Vaisala.Pr33.csproj" />
+    <Project Path="src/Instruments/Astm.Plugin.AtlasScientific.Ezo/Astm.Plugin.AtlasScientific.Ezo.csproj" />
+    <Project Path="src/Instruments/Astm.Plugin.Hanna.Hi9819x/Astm.Plugin.Hanna.Hi9819x.csproj" />
+    <Project Path="src/Instruments/Astm.Plugin.Minolta.Cr300/Astm.Plugin.Minolta.Cr300.csproj" />
+    <Project Path="src/Instruments/Astm.Plugin.DickeyJohn.Gac2500/Astm.Plugin.DickeyJohn.Gac2500.csproj" />
     <Project Path="src/Instruments/Astm.Plugin.Ysi.Exo/Astm.Plugin.Ysi.Exo.csproj" />
     <Project Path="src/Instruments/Astm.Plugin.Zehntner.Zol1150/Astm.Plugin.Zehntner.Zol1150.csproj" />
   </Folder>

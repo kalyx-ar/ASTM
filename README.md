@@ -11,7 +11,7 @@ Librerías de integración de instrumentos de laboratorio e industriales. Cada p
 
 ## Instrumentos implementados por industria
 
-`0.8.0-beta.1` incluye **38 familias**, 9 clínicas y 29 industriales. Cada familia se cuenta una vez en su sector principal. El recuento agrupa sus variantes de modelo e interfaz e incluye equipos integrados mediante el software del fabricante. La solución reúne 7 bibliotecas clínicas y 20 industriales. [Proyectos de la solución](Astm.slnx)
+El catálogo de fuentes incluye **42 familias**, 9 clínicas y 33 industriales. Cada familia se cuenta una vez en su sector principal. El recuento agrupa sus variantes de modelo e interfaz e incluye equipos integrados mediante el software del fabricante. La solución reúne 7 bibliotecas clínicas y 24 industriales. [Proyectos de la solución](Astm.slnx)
 
 Clínica está en pruebas reales. El catálogo clínico indica la evidencia por equipo. Los perfiles industriales tienen pruebas de software y su validación física sigue pendiente. [Matriz clínica](Documentacion/clinica/README.md#equipos-implementados-y-pruebas-reales) · [Matriz industrial](Documentacion/industrial/README.md#qué-se-puede-integrar)
 
@@ -29,16 +29,20 @@ Clínica está en pruebas reales. El catálogo clínico indica la evidencia por 
 
 [Seguimiento de laboratorio clínico #1](https://github.com/kalyx-ar/ASTM/issues/1)
 
-### Agroalimentos y Bromatología · 2 familias
+### Agroalimentos y Bromatología · 4 familias
 
 - [AQUALAB 4TE, LITE y TDL](Documentacion/industrial/perfil-aqualab.md) — actividad de agua y temperatura de muestra.
 - [Vaisala PR-33-AC](Documentacion/industrial/perfil-vaisala-pr33.md) — refractometría sanitaria.
+- [DICKEY-john GAC 2500 INTL/C](Documentacion/industrial/perfil-gac-2500.md) — humedad, temperatura y peso hectolítrico de granos por RS‑232, con mapa de columnas de la instalación.
+- [Minolta CR-300 y CR-310 con DP-301](Documentacion/industrial/perfil-minolta-cr300.md) — color CIELAB en control de alimentos.
 
 [Mediciones para Bromatología](Documentacion/industrial/README.md#mediciones-para-bromatología) · [Seguimiento de Agroalimentos y Bromatología #26](https://github.com/kalyx-ar/ASTM/issues/26)
 
-### Calidad de agua y efluentes · 1 familia
+### Calidad de agua y efluentes · 3 familias
 
 - [YSI EXO con adaptador 599825](Documentacion/industrial/perfil-ysi-exo.md) — pH, conductividad, turbidez y otros parámetros según las sondas instaladas.
+- [Hanna HI98190 y HI98191](Documentacion/industrial/perfil-hanna-hi9819x.md) — pH, mV del electrodo y temperatura por USB.
+- [Atlas Scientific EZO-pH y EZO-DO](Documentacion/industrial/perfil-atlas-ezo.md) — pH y oxígeno disuelto por UART.
 
 [Seguimiento de calidad de agua y efluentes #27](https://github.com/kalyx-ar/ASTM/issues/27)
 

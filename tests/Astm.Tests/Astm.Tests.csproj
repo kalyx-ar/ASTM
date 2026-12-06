@@ -39,6 +39,10 @@
     <ProjectReference Include="../../src/Instruments/Astm.Plugin.Vaisala.Dmt152/Astm.Plugin.Vaisala.Dmt152.csproj" />
     <ProjectReference Include="../../src/Instruments/Astm.Plugin.Zehntner.Zol1150/Astm.Plugin.Zehntner.Zol1150.csproj" />
     <ProjectReference Include="../../src/Instruments/Astm.Plugin.Addium.Aqualab/Astm.Plugin.Addium.Aqualab.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.AtlasScientific.Ezo/Astm.Plugin.AtlasScientific.Ezo.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Hanna.Hi9819x/Astm.Plugin.Hanna.Hi9819x.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.Minolta.Cr300/Astm.Plugin.Minolta.Cr300.csproj" />
+    <ProjectReference Include="../../src/Instruments/Astm.Plugin.DickeyJohn.Gac2500/Astm.Plugin.DickeyJohn.Gac2500.csproj" />
     <ProjectReference Include="../../src/Instruments/Astm.Plugin.Ysi.Exo/Astm.Plugin.Ysi.Exo.csproj" />
     <ProjectReference Include="../../src/Instruments/Astm.Plugin.Vaisala.Pr33/Astm.Plugin.Vaisala.Pr33.csproj" />
     <ProjectReference Include="..\..\src\Instruments\Astm.Plugin.MettlerToledo.MtSics\Astm.Plugin.MettlerToledo.MtSics.csproj" />

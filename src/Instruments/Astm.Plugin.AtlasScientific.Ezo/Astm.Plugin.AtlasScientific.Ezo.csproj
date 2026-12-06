@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Atlas Scientific EZO-pH and EZO-DO UART measurements.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Astm.Operations/Astm.Operations.csproj" />
+    <ProjectReference Include="../../Astm.Protocol.Ascii/Astm.Protocol.Ascii.csproj" />
+  </ItemGroup>
+</Project>

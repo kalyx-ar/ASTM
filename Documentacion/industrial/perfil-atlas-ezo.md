@@ -1,0 +1,7 @@
+# Atlas Scientific EZO-pH y EZO-DO · calidad de agua
+
+Los perfiles `atlas-scientific.ezo-ph.uart` y `atlas-scientific.ezo-do.uart` usan ASCII por UART a 9600 baudios, 8N1 y sin control de flujo en la configuración de fábrica. Para integrar por COM, conectá el circuito mediante una placa portadora USB o un adaptador UART adecuado. La entrada al perfil es el `Stream` serie abierto por el anfitrión. [Ficha EZO-pH](https://files.atlas-scientific.com/pH_EZO_Datasheet.pdf#page=13) · [Ficha EZO-DO](https://files.atlas-scientific.com/DO_EZO_Datasheet.pdf#page=11) · [Placa portadora y configuración UART](https://files.atlas-scientific.com/WF8-G4-SIS-M-datasheet.pdf#page=17)
+
+`EzoUart.ReadAsync` pide una lectura con `R` y termina el intercambio al recibir el código final. Se usa con emisión continua desactivada y los códigos de respuesta habilitados. Para EZO-DO, confirmá que esté activa únicamente la salida de oxígeno en mg/L. La forma escalar del dato no incluye la unidad. El perfil conserva el original, y un código de fallo del circuito se registra como operación fallida.
+
+Se verificaron pH y oxígeno disuelto con flujos sintéticos, datos fragmentados, acuse final, error del circuito y rechazo de una respuesta con columnas adicionales. Los dos perfiles requieren cotejo con la lectura de una sonda instalada y revisión de la configuración UART y de salida. [Seguimiento #34](https://github.com/kalyx-ar/ASTM/issues/34)
