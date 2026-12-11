@@ -315,7 +315,7 @@ y debe incluirse al ensayar los presupuestos de cada equipo.
 
 ```powershell
 dotnet test Astm.slnx
-ctest --test-dir external/PortGate/build/win-x64 -C Release
+ctest --test-dir external/PortGate/.build/native/win-x64 -C Release
 dotnet publish tools/Astm.Service.Host/Astm.Service.Host.csproj -c Release -r win-x64 -p:PublishAot=true -p:AstmRequireStrongName=true
 ```
 

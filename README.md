@@ -103,6 +103,8 @@ Clínica está en pruebas reales. El catálogo clínico indica la evidencia por 
 
 Desde una copia existente, inicializá la dependencia con `git submodule update --init --recursive`. Para clonar desde cero, usá `git clone --recurse-submodules https://github.com/kalyx-ar/ASTM.git`. Las [notas de la beta](Documentacion/versiones/0.8.0-beta.1.md) detallan la migración.
 
+Todo lo compilado queda bajo `.build/`: `bin/` y `obj/` por proyecto y `package/` para los paquetes. PortGate usa su propio `.build/` dentro de `external/PortGate`, con el agente nativo en `.build/native/{plataforma}`. Para mover la salida, pasá `-p:AstmBuildRoot=<ruta>`; EDC la ubica en `EDC/.build/{perfil}/ASTM`.
+
 Para probar los perfiles industriales con archivos y flujos simulados:
 
 ```powershell

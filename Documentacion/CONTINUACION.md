@@ -93,22 +93,22 @@ dotnet test Astm.slnx
 ```
 
 ```bash
-cmake -S external/PortGate -B external/PortGate/build/win-x64 -G "Visual Studio 18 2026" -A x64
+cmake -S external/PortGate -B external/PortGate/.build/native/win-x64 -G "Visual Studio 18 2026" -A x64
 ```
 
 ```bash
-cmake --build external/PortGate/build/win-x64 --config Release
+cmake --build external/PortGate/.build/native/win-x64 --config Release
 ```
 
 ```bash
-ctest --test-dir external/PortGate/build/win-x64 -C Release
+ctest --test-dir external/PortGate/.build/native/win-x64 -C Release
 ```
 
 Al cerrar los campos UF: 391 pruebas .NET (7 contra el agente compilado, 5 por TLS) y 542 verificaciones nativas. Repetir ambas antes de commitear. GUI Windows Release y self-test de ventana/runtime privado/DPAPI por separado; incluye 8 vistas, 14 perfiles, avisos y contadores UF, campos por lectura, bloques cronológicos y tiempos HH:mm:ss.fff. SDK API 2: discriminación por perfil, intervalos de respuesta/operación/proceso separados y campos binarios con rangos. Las pruebas cruzadas se omiten (y lo informan) si el agente no está compilado.
 
 Salida anterior verificada: GUI y CLI 0.1.0+62aa329e5f755ad5b1c1fc084811c13b3e44aecc; self-tests, auditoría de referencias y corpus agregado correctos. Lang real: 1 prueba correcta (258 ms). [Informe de campos binarios en #205](https://github.com/kalyx-ar/EDC/issues/205#issuecomment-6419638927). Parser neutral BinaryWireParser/BinaryFrameLayout y lectura de campos de 1–4 bytes; vocabulario/seed ASTM común en Astm.Plugins. BinaryFields y FirstByteOffset relacionan campos reconstruidos con lecturas, incluso de un byte, sin falsos ACK/EOT dentro de números. UF binario: 34.373 entradas, 2.193 mensajes completos, 349 avisos y 1.981 mensajes de contadores. Las 34.371 lecturas con datos tienen contexto de campos. El nombre del archivo no participa. P-15 conserva asignación física/unidades de contadores, nombres operativos de estados, campos desconocidos, integridad, roles y límites de operaciones; no inventar porcentajes ni nombres de reactivos a partir de la hipótesis documentada. Expansiones mantienen posición y no se cortan hijos al paginar.
 
-Aplicación Windows: dotnet publish tools/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release -p:AstmRequireStrongName=true; salida directa en tools/Astm.Diagnostics.Maui/bin/Release. No hay script de empaquetado ni ZIP.
+Aplicación Windows: dotnet publish tools/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release -p:AstmRequireStrongName=true; salida directa en .build/bin/Astm.Diagnostics.Maui/Release. No hay script de empaquetado ni ZIP.
 
 Verificación local con trazas reales (no se publican; imprimir sólo agregados):
 
