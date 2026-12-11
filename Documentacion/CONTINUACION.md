@@ -108,20 +108,20 @@ Al cerrar los campos UF: 391 pruebas .NET (7 contra el agente compilado, 5 por T
 
 Salida anterior verificada: GUI y CLI 0.1.0+62aa329e5f755ad5b1c1fc084811c13b3e44aecc; self-tests, auditoría de referencias y corpus agregado correctos. Lang real: 1 prueba correcta (258 ms). [Informe de campos binarios en #205](https://github.com/kalyx-ar/EDC/issues/205#issuecomment-6419638927). Parser neutral BinaryWireParser/BinaryFrameLayout y lectura de campos de 1–4 bytes; vocabulario/seed ASTM común en Astm.Plugins. BinaryFields y FirstByteOffset relacionan campos reconstruidos con lecturas, incluso de un byte, sin falsos ACK/EOT dentro de números. UF binario: 34.373 entradas, 2.193 mensajes completos, 349 avisos y 1.981 mensajes de contadores. Las 34.371 lecturas con datos tienen contexto de campos. El nombre del archivo no participa. P-15 conserva asignación física/unidades de contadores, nombres operativos de estados, campos desconocidos, integridad, roles y límites de operaciones; no inventar porcentajes ni nombres de reactivos a partir de la hipótesis documentada. Expansiones mantienen posición y no se cortan hijos al paginar.
 
-Aplicación Windows: dotnet publish tools/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release -p:AstmRequireStrongName=true; salida directa en .build/bin/Astm.Diagnostics.Maui/Release. No hay script de empaquetado ni ZIP.
+Aplicación Windows: dotnet publish src/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release -p:AstmRequireStrongName=true; salida directa en .build/bin/Astm.Diagnostics.Maui/Release. No hay script de empaquetado ni ZIP.
 
 Verificación local con trazas reales (no se publican; imprimir sólo agregados):
 
 ```bash
-dotnet run --project tools/Astm.Tools.Trace -- plugins
+dotnet run --project src/Astm.Tools.Trace -- plugins
 ```
 
 ```bash
-dotnet run --project tools/Astm.Tools.Trace -- extract sysmex.port-monitor "Documentacion/trazas_externas/Sysmex/20251105_AMS .txt" ams.astmtrace --recorded-by instrument
+dotnet run --project src/Astm.Tools.Trace -- extract sysmex.port-monitor "Documentacion/trazas_externas/Sysmex/20251105_AMS .txt" ams.astmtrace --recorded-by instrument
 ```
 
 ```bash
-dotnet run --project tools/Astm.Tools.Trace -- metrics ams.astmtrace --profile sysmex.uwam.lis2a2.without-chemistry
+dotnet run --project src/Astm.Tools.Trace -- metrics ams.astmtrace --profile sysmex.uwam.lis2a2.without-chemistry
 ```
 
 Los mismos pasos sirven con `legacy.interface-log` (logs `Documentacion/trazas_externas/legacy/Logs/*.log`) y los perfiles `abbott.architect.asi-rs232` o `abbott.celldyn-ruby.lis2a`. `theoretical` y `compare` construyen la traza teórica y la comparan con la real. Las cifras de referencia están en ESTADO § Verificación.
@@ -136,10 +136,10 @@ Los mismos pasos sirven con `legacy.interface-log` (logs `Documentacion/trazas_e
 | SDK de plugins, dialecto estándar, adaptador regex de logs | `src/Astm.Plugins` |
 | Sesión ASTM | `src/Astm.Runtime/Sessions/AstmInstrumentSession.cs` |
 | Transporte opcional | `src/Astm.Transport` y `src/Astm.Transport.PortGate` |
-| Trazas real/teórica, pila, métricas, anonimizador | `src/Astm.Tracing`, CLI `tools/Astm.Tools.Trace` |
+| Trazas real/teórica, pila, métricas, anonimizador | `src/Astm.Tracing`, CLI `src/Astm.Tools.Trace` |
 | Plugins | `src/Instruments/*` (Architect, Ruby, U-WAM, XN-L, CS-2500, Bio-Rad CFX, QWALYS y legacy de pruebas) |
-| Catálogo compartido y anfitrión de mantenimiento | `tools/Astm.Diagnostics.Core` |
-| GUI MAUI Windows | `tools/Astm.Diagnostics.Maui` (DPAPI del usuario; no depende de EDC) |
+| Catálogo compartido y anfitrión de mantenimiento | `src/Astm.Diagnostics.Core` |
+| GUI MAUI Windows | `src/Astm.Diagnostics.Maui` (DPAPI del usuario; no depende de EDC) |
 | Agente nativo | [PortGate.Server](https://github.com/kalyx-ar/PortGate/tree/main/src/PortGate.Server) |
 | Protocolo agente ↔ host | [Link v1](https://github.com/kalyx-ar/PortGate/blob/main/spec/link-v1.md) y [vectores](https://github.com/kalyx-ar/PortGate/blob/main/conformance/link-v1/vectors.txt) |
 | Sistema legacy (sólo consulta) | `../LEGACY` (fuera del repositorio; ver [REFERENCIAS-LEGACY](REFERENCIAS-LEGACY.md)) |

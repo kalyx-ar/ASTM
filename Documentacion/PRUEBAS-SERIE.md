@@ -26,7 +26,7 @@ Compilar primero el agente nativo y después la GUI/CLI; ambas copian `portgate.
 cmake -S external/PortGate -B external/PortGate/.build/native/win-x64 -G "Visual Studio 18 2026" -A x64
 cmake --build external/PortGate/.build/native/win-x64 --config Release
 ctest --test-dir external/PortGate/.build/native/win-x64 -C Release
-dotnet publish tools/Astm.Diagnostics.Maui -c Release -p:AstmRequireStrongName=true
+dotnet publish src/Astm.Diagnostics.Maui -c Release -p:AstmRequireStrongName=true
 ```
 
 CMake descarga Mbed TLS y verifica su SHA-256. Para configurar con fuentes locales, usar `-DPORTGATE_MBEDTLS_SOURCE_DIR=<directorio>`. La suite .NET detecta el agente compilado o usa la ruta indicada en `PORTGATE_EXE` para ejecutar los ensayos de interoperabilidad.

@@ -10,8 +10,8 @@ lo que manda, en lugar de que el administrador lo elija?
 |---|---|---|
 | `IInstrumentHeaderProbe.RecognizesHeader` | El plugin reconoce el registro H de ASTM/LIS2 (nombre del emisor, H.5). Contrato opcional: "identifica un dialecto, no opciones instaladas, firmware homologado ni permiso para mandar comandos" | ARCHITECT ASI, CELL-DYN Ruby, CS-2500, XN-L, U-WAM/UC |
 | `IInstrumentTracePlugin.Recognizes` | Reconoce trazas de los lectores propios (UC directo, UF binario) | Sysmex Urinalysis |
-| `DiagnosticCatalog.ResolveAstmInterpretation` | Diagnostics ya elige el dialecto por el H de lo capturado y falla con `ASTM-DIAG-AMBIGUOUS-INPUT` si dos plugins lo reconocen; conserva la opción elegida dentro del mismo dialecto | `tools/Astm.Diagnostics.Core` |
-| `DiagnosticInputDetector` | Detecta el formato de un archivo con ambigüedad explícita | `tools/Astm.Diagnostics.Core` |
+| `DiagnosticCatalog.ResolveAstmInterpretation` | Diagnostics ya elige el dialecto por el H de lo capturado y falla con `ASTM-DIAG-AMBIGUOUS-INPUT` si dos plugins lo reconocen; conserva la opción elegida dentro del mismo dialecto | `src/Astm.Diagnostics.Core` |
+| `DiagnosticInputDetector` | Detecta el formato de un archivo con ambigüedad explícita | `src/Astm.Diagnostics.Core` |
 | Inspección de mensajes | Mapas por perfil de P/O/R y PID/OBR/OBX | [INSPECCION-DE-MENSAJES](INSPECCION-DE-MENSAJES.md) |
 | PortGate | Capta el tráfico de un puerto compartido (`Observe`) y opcionalmente una captura sellada; nunca interpreta | spec/admin-v1.md |
 

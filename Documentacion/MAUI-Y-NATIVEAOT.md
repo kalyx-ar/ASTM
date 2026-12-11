@@ -25,7 +25,7 @@ Se reemplazó la serialización por reflexión por metadatos generados: `AstmJso
 Desde la raíz ASTM:
 
 ```powershell
-dotnet publish tools/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release -p:AstmRequireStrongName=true
+dotnet publish src/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release -p:AstmRequireStrongName=true
 ```
 
 Entrega directa: .build/bin/Astm.Diagnostics.Maui/Release/astm-diagnostics.exe y sus dependencias. No se generan comprimidos ni se mantiene un script para mover/comprimir. La verificación usa los comandos self-test y verify-publication sobre la salida real. PublicationAudit inspecciona metadatos PE sin cargar código; la prueba propia comprueba CLR/WinUI privados y casos protegidos.
@@ -35,7 +35,7 @@ Prueba de publicación: la aplicación crea la ventana MAUI y su handler, valida
 CLI nativa:
 
 ```powershell
-dotnet publish tools/Astm.Tools.Trace/Astm.Tools.Trace.csproj -c Release -r win-x64 -p:PublishProfile=NativeAot -p:AstmRequireStrongName=true
+dotnet publish src/Astm.Tools.Trace/Astm.Tools.Trace.csproj -c Release -r win-x64 -p:PublishProfile=NativeAot -p:AstmRequireStrongName=true
 ```
 
 Resultado en `.build/bin/Astm.Tools.Trace/Release/Native/astm-trace.exe`. `self-test` ejercita contenido sintético en memoria. `verify-publication <directorio>` detecta referencias propias faltantes, incluida la publicación anterior rota. No se interpreta el tamaño del EXE como prueba de AOT: se verifica la compilación nativa y se ejecuta el artefacto.
