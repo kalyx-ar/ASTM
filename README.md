@@ -7,7 +7,7 @@ Librerías de integración de instrumentos de laboratorio e industriales. Cada p
 | [Núcleo compartido](Documentacion/README.md#n%C3%BAcleo-compartido) | Contratos de operación, diagnóstico, trazas y transporte por `Stream` o contenido completo entregado por el anfitrión. |
 | [Laboratorio clínico](Documentacion/clinica/README.md) | CLSI LIS01/LIS02, HL7 v2 sobre MLLP y los perfiles de Abbott, Bio-Rad, DIAGAST y Sysmex. |
 | [Instrumentación industrial](Documentacion/industrial/README.md) | Pesaje, caudal, punto de rocío, medición eléctrica y perfiles de laboratorio y obra para fuerza, viscosidad, espesor, adherencia, dureza, dimensiones, temperatura, humedad por secado, rebote en concreto y brillo. |
-| [PortGate](https://github.com/kalyx-ar/PortGate/blob/main/spec/link-v1.md) | Agente de comunicación serie/TCP con arbitraje. `PortGate.Client` y COM directo son opciones de transporte para el anfitrión. |
+| [PortGate](https://github.com/kalyx-ar/PortGate/blob/main/spec/link-v1.md) | Agente de comunicación serie/TCP con arbitraje. `PortGate.Client` y COM directo son opciones de transporte para el anfitrión. El enlace usa TLS y, si el agente la ofrece, la capa postcuántica ML-KEM-768 (política `PostQuantum`: `Prefer`, `Require` u `Off`; la protección negociada es `Plain`, `Classic` o `Hybrid`). [Detalle](Documentacion/TRANSPORTE.md#capa-postcuántica-de-portgate) |
 
 ## Instrumentos implementados por industria
 

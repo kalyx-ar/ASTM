@@ -47,6 +47,18 @@ El anfitrión elige **dónde** está el puerto y **cómo** se configura por sepa
 
 Además del puerto serie y del cliente TCP hacia un equipo servidor, PortGate escucha a un equipo que actúa como cliente TCP (dispositivo `tcp-listen`). En los tres casos se aplican el semáforo, el kill switch, la impugnación y la administración remota, y la red de los instrumentos puede quedar aislada detrás del agente.
 
+## Capa postcuántica de PortGate
+
+`PortGateTarget.Options` acepta un `PortGateOptions`; su campo `PostQuantum` fija la política de la capa ML-KEM-768 que PortGate agrega dentro de TLS:
+
+| Política | Efecto |
+|---|---|
+| `Prefer` (predeterminada) | Usa la capa si el agente la ofrece y la plataforma tiene ML-KEM (Windows 11 24H2 o posterior, Linux con OpenSSL 3.5 o posterior); si no, queda en TLS |
+| `Require` | Para enlaces que salen de la LAN: sin la capa falla con `PORTGATE-CH-PQ-REQUIRED` (el servicio lo informa como `transport.portgate.pq-required`) |
+| `Off` | Sólo TLS; únicamente por compatibilidad |
+
+`PortGateTransportProvider.OpenAsync` aplica la misma política al reconectar tras `SetConfig`. `PortGateTarget.OnProtection` informa la protección de la conexión que quedó abierta y `PortGateChannel.Protection` la de una conexión propia: `Plain` (sin TLS), `Classic` (TLS) o `Hybrid` (TLS y capa). La capa sólo se ofrece en conexiones TLS iniciadas por el controlador; las que inicia el agente y el endpoint Admin siguen sólo con TLS. La prueba de banco de Diagnostics usa un agente local sin TLS y por eso informa `Plain`.
+
 ## Latencia del túnel y de la operación
 
 PortGate ofrece una sonda Link en el canal de control. Mide la ida y vuelta entre el controlador y el agente, incluso cuando otro controlador tiene el puerto. Sus muestras registran RTT y tiempos agotados. [PortGate #1](https://github.com/kalyx-ar/PortGate/issues/1)
