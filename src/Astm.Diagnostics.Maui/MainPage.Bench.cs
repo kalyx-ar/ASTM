@@ -22,6 +22,7 @@ public sealed partial class MainPage
             _title.Text = T("Scenario.Title"); _summary.Text = F("View.Summary", _case!.Entries.Count, _analysis.Messages.Count, _analysis.Observations.Count, _analysis.Diagnostics.Count);
             _tab = 7; ShowTable();
             _status.Text = F(report.ProtocolBudgetsMet && report.HostCommands > 0 ? "Scenario.Passed" : "Scenario.Partial", report.HostCommands, report.Observations, DiagnosticDuration.Format(report.Elapsed));
+            if (report.Protection is { } protection) _status.Text += " · " + T("Scenario.Protection." + protection);
         }
         catch (OperationCanceledException) { _status.Text = T("Scenario.Cancelled"); }
         catch (Exception error) { ShowError(error); }

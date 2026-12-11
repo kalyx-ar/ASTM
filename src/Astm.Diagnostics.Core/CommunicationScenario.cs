@@ -152,4 +152,6 @@ public sealed record CommunicationScenarioResult(int Messages, int Observations,
     public int HostCommands { get; init; }
     public DiagnosticCase? CapturedCase { get; init; }
     public TimeSpan Elapsed { get; init; }
+    /// <summary>Protection the PortGate bench negotiated (null when the run did not use PortGate).</summary>
+    public PortGate.Client.PortGateLinkProtection? Protection { get; init; }
 }

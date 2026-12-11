@@ -130,6 +130,7 @@ public sealed class SyntheticCircuitTests
     {
         using var timeout = new CancellationTokenSource(Timeout);
         var report = await PortGateBench.RunAsync(PortGateProcess.Executable()!, new SimulationOptions(SimulationMode.Randomized, 11, 4), timeout.Token);
+        Assert.Equal(global::PortGate.Client.PortGateLinkProtection.Plain, report.Protection);
         Assert.True(report.Passed, report.Policy);
         Assert.NotEmpty(report.CapturedCase!.Entries);
     }

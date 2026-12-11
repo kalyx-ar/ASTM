@@ -65,6 +65,8 @@ internal static class Globals
         ["Scenario.Run"] = "Probar PortGate", ["Scenario.Title"] = "Prueba de comunicación · Puerto serie simulado",
         ["Scenario.Running"] = "Probando instrucciones y respuestas por PortGate…", ["Scenario.Cancelled"] = "Prueba cancelada.",
         ["Scenario.Passed"] = "Prueba correcta · {0} instrucciones · {1} resultados · {2}",
+        ["Scenario.Protection.Plain"] = "Enlace sin protección (banco local sin TLS)", ["Scenario.Protection.Classic"] = "Enlace protegido con TLS",
+        ["Scenario.Protection.Hybrid"] = "Enlace protegido con TLS y capa postcuántica",
         ["Scenario.Partial"] = "Prueba parcial · {0} instrucciones · {1} resultados · {2}",
         ["Live.Ownership"] = "Conexión propia. PortGate toma control exclusivo; no observa otra sesión.",
         ["Live.QueryBudget"] = "Presupuesto de consulta HL7 (segundos)", ["Live.ResponseBudget"] = "Presupuesto de respuesta HL7 (segundos)",
