@@ -55,6 +55,10 @@ public sealed record GatewayConfiguration(string Id, string Host, int Port)
     /// <summary>Ask for the semaphore of every port when listing (needs the observe right; the agent records it).</summary>
     public bool Observe { get; init; }
     public int ConnectTimeoutMs { get; init; } = 10000;
+    /// <summary>Post-quantum layer policy for every instrument of this agent: <c>prefer</c> (default, also for configurations written before it existed), <c>require</c> or <c>off</c>.</summary>
+    public string PostQuantum { get => _postQuantum ?? ServicePostQuantum.Prefer; init => _postQuantum = value; }
+    // The JSON source generator leaves absent init-only members at null instead of their initializer, so absence is read as prefer here.
+    private readonly string? _postQuantum;
 }
 public sealed record AdministrationConfiguration(string AuditPath, IReadOnlyList<AdminPrincipal> Principals);
 /// <summary>ECDSA P-256 public key (SubjectPublicKeyInfo, Base64); the private key stays with the host.</summary>
@@ -79,6 +83,8 @@ public sealed record TransportConfiguration(string Kind)
     public string? ClientCertificatePath { get; init; }
     public bool Tls { get; init; }
     public int ConnectTimeoutMs { get; set; } = 10000;
+    /// <summary>Post-quantum layer policy of a PortGate instrument. Null takes the one of <see cref="GatewayId"/>, or <c>prefer</c> without a gateway.</summary>
+    public string? PostQuantum { get; init; }
 }
 
 public sealed record IpcEnvelope(int V, Guid Id, string Kind, JsonElement Data)
@@ -114,7 +120,11 @@ public sealed record SessionStatus(Guid SessionId, Guid Generation, string Instr
 {
     public string ProfileRevision { get; init; } = "";
 }
-public sealed record TransportTenure(Guid AgentEpoch, uint Generation, Guid TransferId, bool UncertainTx, ulong UnownedRxBytes);
+public sealed record TransportTenure(Guid AgentEpoch, uint Generation, Guid TransferId, bool UncertainTx, ulong UnownedRxBytes)
+{
+    /// <summary>What protects the Link connection: <c>plain</c>, <c>classic</c> (TLS) or <c>hybrid</c> (TLS and post-quantum layer).</summary>
+    public string? Protection { get; init; }
+}
 public sealed record ContentRequest(Guid ReceptionId, byte[] Content);
 public sealed record ContentResult(IReadOnlyList<IngestOutcome> Outcomes, byte[][] Responses, Astm.Abstractions.Diagnostics.AstmDiagnostic[] Diagnostics);
 public sealed record PrepareResult(string Format, byte[] Content, OperationDefinition Definition);
@@ -148,7 +158,11 @@ public sealed record GatewayPortView(string PortId, string? InstrumentId, string
     public PortGate.Client.PortGatePortState? State { get; init; }
     public string? StateCode { get; init; }
 }
-public sealed record GatewayPortInstrument(string InstrumentId, bool InSession, bool? SettingsMatch);
+public sealed record GatewayPortInstrument(string InstrumentId, bool InSession, bool? SettingsMatch)
+{
+    /// <summary>Protection of the open session of this instrument (null without session): <c>plain</c>, <c>classic</c> or <c>hybrid</c>.</summary>
+    public string? Protection { get; init; }
+}
 public sealed record AdminChallenge(string Nonce, Guid InstanceId, DateTimeOffset ExpiresUtc, string Algorithm = ServiceAdministration.Algorithm);
 public sealed record AdminAuthenticateRequest(string PrincipalId, string Signature);
 public sealed record AdminIdentity(string PrincipalId, IReadOnlyList<string> Rights);

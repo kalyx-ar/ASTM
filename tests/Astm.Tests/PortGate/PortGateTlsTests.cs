@@ -13,10 +13,11 @@ public class PortGateTlsTests
 {
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(20);
 
-    private static async Task<PortGateProcess> StartTlsAsync(int instrumentPort, TestPki pki, string? backupCertificateSha256 = null,
-        IReadOnlyList<PortGateController>? extraControllers = null, PortGateSecurity? security = null, X509Certificate2? adminCertificate = null, bool restricted = true)
+    internal static async Task<PortGateProcess> StartTlsAsync(int instrumentPort, TestPki pki, string? backupCertificateSha256 = null,
+        IReadOnlyList<PortGateController>? extraControllers = null, PortGateSecurity? security = null, X509Certificate2? adminCertificate = null, bool restricted = true,
+        string? executable = null)
     {
-        var agent = await PortGateProcess.LaunchAsync();
+        var agent = executable is null ? await PortGateProcess.LaunchAsync() : await PortGateProcess.LaunchFromAsync(executable);
         await agent.ConfigureAsync(PortGateProcess.Configuration(instrumentPort, tls: true, backupCertificateSha256, extraControllers, security) with { Restricted = restricted },
             pki.ProvisionAsync, tls: true, adminCertificate);
         return agent;
@@ -242,7 +243,7 @@ public class PortGateTlsTests
     }
 
     /// <summary>Throw-away PKI: CA, agent server certificate and controller client certificates, written as PEM for the agent.</summary>
-    private sealed class TestPki : IDisposable
+    internal sealed class TestPki : IDisposable
     {
         private TestPki(X509Certificate2 ca, X509Certificate2 server, X509Certificate2 controller, X509Certificate2 intruder, X509Certificate2 backup, string directory)
         {

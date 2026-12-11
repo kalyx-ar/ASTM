@@ -217,8 +217,12 @@ public sealed class CommunicationService : IAsyncDisposable
                 && string.Equals(t.Host, gateway.Host, StringComparison.OrdinalIgnoreCase) && t.Port == gateway.Port)
             .Select(i =>
             {
-                bool inSession;
-                lock (_gate) inSession = _sessions.Values.Any(s => s.InstrumentId == i.Configured.Id);
+                bool inSession; string? protection;
+                lock (_gate)
+                {
+                    var open = _sessions.Values.FirstOrDefault(s => s.InstrumentId == i.Configured.Id);
+                    inSession = open is not null; protection = open?.Status.Tenure?.Protection;
+                }
                 bool? match = null;
                 try
                 {
@@ -226,7 +230,7 @@ public sealed class CommunicationService : IAsyncDisposable
                         match = port.Device?.Serial?.ToAstm() == expected;
                 }
                 catch (Exception exception) when (exception is ServiceException or ArgumentException or InvalidOperationException or TimeZoneNotFoundException) { }
-                return new GatewayPortInstrument(i.Configured.Id, inSession, match);
+                return new GatewayPortInstrument(i.Configured.Id, inSession, match) { Protection = protection };
             }).ToArray();
 
     // ---- Principal authentication ----
@@ -413,7 +417,7 @@ public sealed class CommunicationService : IAsyncDisposable
         {
             Tls = transport.Tls, CertificateSha256 = transport.CertificateSha256, TlsTargetHost = transport.TlsTargetHost,
             ClientCertificatePath = transport.ClientCertificatePath, ConnectTimeoutMs = transport.ConnectTimeoutMs,
-            ControllerId = "astm-service/" + effective.Id,
+            ControllerId = "astm-service/" + effective.Id, PostQuantum = transport.PostQuantum ?? ServicePostQuantum.Prefer,
         };
         PortGate.Client.PortGateAgentDescription agent;
         try { agent = await _probe.DescribeAsync(gateway, token).ConfigureAwait(false); }
@@ -425,6 +429,24 @@ public sealed class CommunicationService : IAsyncDisposable
         var port = agent.Ports.FirstOrDefault(p => p.PortId == transport.PortId) ?? throw new ServiceException("transport.portgate.port-unknown");
         if (ConfigurationRules.ExpectedSerial(effective, _profiles[effective.ProfileId].Bind(effective)) is { } expected && port.Device?.Serial?.ToAstm() != expected)
             throw new ServiceException("transport.portgate.settings-mismatch");
+        if (ServicePostQuantum.Parse(transport.PostQuantum) == PortGate.Client.PortGatePostQuantumMode.Require)
+        {
+            // The inspection stays on TLS; a required layer is checked by connecting with it (nothing is acquired).
+            var tls = ServiceTransportFactory.Tls(effective.Transport);
+            try
+            {
+                using var deadline = CancellationTokenSource.CreateLinkedTokenSource(token);
+                deadline.CancelAfter(transport.ConnectTimeoutMs);
+                await using var probe = await ServicePostQuantum.ConnectAsync(new(transport.Host!, transport.Port) { Tls = tls },
+                    new("astm-service/" + effective.Id, transport.PortId!), ServicePostQuantum.Require, deadline.Token).ConfigureAwait(false);
+            }
+            catch (Exception exception) when (!token.IsCancellationRequested && exception is not ServiceException)
+            {
+                if (allowUnreachable) return "unverified";
+                throw new ServiceException("transport.portgate.unreachable");
+            }
+            finally { if (tls?.ClientCertificates is not null) foreach (var certificate in tls.ClientCertificates) certificate.Dispose(); }
+        }
         return "verified";
     }
 
