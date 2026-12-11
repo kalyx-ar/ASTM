@@ -62,9 +62,9 @@
     <Project Path="src/Astm.Testing/Astm.Testing.csproj" />
     <Project Path="tests/Astm.Tests/Astm.Tests.csproj" />
   </Folder>
-  <Folder Name="/tools/">
-    <Project Path="tools/Astm.Service.Host/Astm.Service.Host.csproj" />
-    <Project Path="tools/Astm.Diagnostics.Core/Astm.Diagnostics.Core.csproj" />
-    <Project Path="tools/Astm.Tools.Trace/Astm.Tools.Trace.csproj" />
+  <Folder Name="/src/Herramientas/">
+    <Project Path="src/Astm.Service.Host/Astm.Service.Host.csproj" />
+    <Project Path="src/Astm.Diagnostics.Core/Astm.Diagnostics.Core.csproj" />
+    <Project Path="src/Astm.Tools.Trace/Astm.Tools.Trace.csproj" />
   </Folder>
 </Solution>

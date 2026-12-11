@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><Description>Independent diagnostic host: bundled catalog, analysis and protected-case contracts.</Description></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Astm.Testing\Astm.Testing.csproj" />
+    <ProjectReference Include="..\Astm.Tracing\Astm.Tracing.csproj" />
+    <ProjectReference Include="..\Astm.Transport\Astm.Transport.csproj" />
+    <ProjectReference Include="..\Astm.Transport.PortGate\Astm.Transport.PortGate.csproj" />
+    <ProjectReference Include="..\Instruments\Astm.Plugin.Abbott.Architect\Astm.Plugin.Abbott.Architect.csproj" />
+    <ProjectReference Include="..\Instruments\Astm.Plugin.Abbott.CellDynRuby\Astm.Plugin.Abbott.CellDynRuby.csproj" />
+    <ProjectReference Include="..\Instruments\Astm.Plugin.Sysmex.Urinalysis\Astm.Plugin.Sysmex.Urinalysis.csproj" />
+    <ProjectReference Include="..\Instruments\Astm.Plugin.Sysmex.XnL\Astm.Plugin.Sysmex.XnL.csproj" />
+    <ProjectReference Include="..\Instruments\Astm.Plugin.Sysmex.Cs2500\Astm.Plugin.Sysmex.Cs2500.csproj" />
+    <ProjectReference Include="..\Instruments\Astm.Plugin.BioRad.Cfx\Astm.Plugin.BioRad.Cfx.csproj" />
+    <ProjectReference Include="..\Instruments\Astm.Plugin.Diagast.Qwalys\Astm.Plugin.Diagast.Qwalys.csproj" />
+    <ProjectReference Include="..\Instruments\Astm.Plugin.Legacy.Testing\Astm.Plugin.Legacy.Testing.csproj" />
+    <ProjectReference Include="..\Instruments\Astm.Plugin.Testing.Synthetic\Astm.Plugin.Testing.Synthetic.csproj" />
+  </ItemGroup>
+  <Import Project="..\..\KalyxLang.props" />
+</Project>
