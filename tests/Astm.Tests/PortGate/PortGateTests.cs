@@ -380,7 +380,7 @@ internal sealed class PortGateProcess : IAsyncDisposable
         var name = OperatingSystem.IsWindows() ? "portgate.exe" : "portgate";
         for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
         {
-            foreach (var build in new[] { Path.Combine(directory.FullName, "PortGate", "build"), Path.Combine(directory.FullName, "external", "PortGate", "build") })
+            foreach (var build in new[] { Path.Combine(directory.FullName, "external", "PortGate", ".build", "native"), Path.Combine(directory.FullName, "PortGate", "native") })
             {
                 if (!Directory.Exists(build))
                     continue;

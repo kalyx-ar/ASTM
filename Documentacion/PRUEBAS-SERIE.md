@@ -23,9 +23,9 @@ Es un escenario funcional derivado de la traza: prioriza el intercambio orden/re
 Compilar primero el agente nativo y después la GUI/CLI; ambas copian `portgate.exe` a su salida:
 
 ```powershell
-cmake -S external/PortGate -B external/PortGate/build/win-x64 -G "Visual Studio 18 2026" -A x64
-cmake --build external/PortGate/build/win-x64 --config Release
-ctest --test-dir external/PortGate/build/win-x64 -C Release
+cmake -S external/PortGate -B external/PortGate/.build/native/win-x64 -G "Visual Studio 18 2026" -A x64
+cmake --build external/PortGate/.build/native/win-x64 --config Release
+ctest --test-dir external/PortGate/.build/native/win-x64 -C Release
 dotnet publish tools/Astm.Diagnostics.Maui -c Release -p:AstmRequireStrongName=true
 ```
 

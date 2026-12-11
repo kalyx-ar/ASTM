@@ -9,8 +9,8 @@ Decisión humana del 2026-10-27, [EDC#205](https://github.com/kalyx-ar/EDC/issue
 | Repositorio y carpeta | `kalyx-ar/ASTM`, `LIMS/ASTM` |
 | Solución | `Astm.slnx` |
 | Proyectos, namespaces y paquetes | `Astm.*` |
-| GUI MAUI | `tools/Astm.Diagnostics.Maui/bin/Release/astm-diagnostics.exe` |
-| CLI NativeAOT | `tools/Astm.Tools.Trace/bin/Release/Native/astm-trace.exe` |
+| GUI MAUI | `.build/bin/Astm.Diagnostics.Maui/Release/astm-diagnostics.exe` |
+| CLI NativeAOT | `.build/bin/Astm.Tools.Trace/Release/Native/astm-trace.exe` |
 | MSBuild de distribución | `AstmRequireStrongName`, `AstmStrongNameKeyFile` |
 | Adaptador EDC | `Kalyx.Lims.Astm`, `LimsAstmOptions`, contrato `kalyx.lims.astm` |
 | Feed local EDC | `Feeds/astm`, paquetes propios 0.3.0 |

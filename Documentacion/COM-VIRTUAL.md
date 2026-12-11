@@ -49,8 +49,8 @@ Verificación 2026-11-01: build Release del agente y driver correctos. CTest rep
 Agente y pruebas: comandos vigentes de CONTINUACION. Driver separado, con WDK Microsoft verificado y SDK correspondiente instalado:
 
 ```powershell
-cmake -S external/PortGate/src/PortGate.Server/driver/windows -B external/PortGate/build/vcom-26100 -G "Visual Studio 18 2026" -A "x64,version=10.0.26100.0" "-DPORTGATE_WDK_ROOT=C:/wdk/Microsoft.Windows.WDK.26100"
-cmake --build external/PortGate/build/vcom-26100 --config Release
+cmake -S external/PortGate/src/PortGate.Server/driver/windows -B external/PortGate/.build/native/vcom-26100 -G "Visual Studio 18 2026" -A "x64,version=10.0.26100.0" "-DPORTGATE_WDK_ROOT=C:/wdk/Microsoft.Windows.WDK.26100"
+cmake --build external/PortGate/.build/native/vcom-26100 --config Release
 ```
 
 La DLL y el INF quedan juntos en Release. La generación/firma del catálogo y la firma del driver siguen el procedimiento de publicación aprobado; este build no genera certificados ni modifica confianza. Herramientas/licencias/hashes en DEPENDENCIAS. Strong Name del SDK .NET no sustituye a la firma del driver.

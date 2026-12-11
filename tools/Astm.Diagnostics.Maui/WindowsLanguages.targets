@@ -21,7 +21,7 @@
     </ItemGroup>
   </Target>
   <!-- Unpackaged WinAppSDK also stages its MUI under obj/MsixContent as ordinary copy items.
-       Filter that build path too: PublishDir and OutputPath intentionally share bin/Release. -->
+       Filter that build path too: PublishDir and OutputPath intentionally share .build/bin/Astm.Diagnostics.Maui/Release. -->
   <Target Name="FilterAstmStagedWinUiLanguages" BeforeTargets="_CopyOutOfDateSourceItemsToOutputDirectory;_CopyOutOfDateSourceItemsToOutputDirectoryAlways;_CopyOutOfDateSourceItemsToOutputDirectoryIfDifferent">
     <ItemGroup>
       <_SourceItemsToCopyToOutputDirectory Remove="@(_SourceItemsToCopyToOutputDirectory)"

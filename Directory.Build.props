@@ -11,6 +11,15 @@
     <Deterministic>true</Deterministic>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <Version>0.8.0-beta.1</Version>
+    <!-- Todo lo compilado queda bajo .build (bin/obj por proyecto, package para los nupkg y PortGate para el agente nativo).
+         EDC pasa AstmBuildRoot=EDC/.build/{perfil}/ASTM/ cuando compila ASTM desde su builder. -->
+    <AstmBuildRoot Condition="'$(AstmBuildRoot)' == ''">$(MSBuildThisFileDirectory).build/</AstmBuildRoot>
+    <AstmBuildRoot Condition="!HasTrailingSlash('$(AstmBuildRoot)')">$(AstmBuildRoot)/</AstmBuildRoot>
+    <!-- bin/ y obj/ junto al proyecto son restos de la salida anterior: nunca se compilan como fuente. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
+    <BaseOutputPath>$(AstmBuildRoot)bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(AstmBuildRoot)obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <PackageOutputPath>$(AstmBuildRoot)package/</PackageOutputPath>
     <AstmPortGateSourceRoot>$(MSBuildThisFileDirectory)external/PortGate/</AstmPortGateSourceRoot>
     <PortGateExecutable Condition="'$(PortGateExecutable)' == ''">$(PORTGATE_EXE)</PortGateExecutable>
     <_AstmEdcKey>$([MSBuild]::NormalizePath('$(MSBuildThisFileDirectory)', '..', 'EDC', 'Build', 'Signing', 'Kalyx.EDC.snk'))</_AstmEdcKey>

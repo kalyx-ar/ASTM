@@ -1,6 +1,6 @@
 {
   "endpoint": "astm-synthetic",
-  "ownershipDirectory": "artifacts/service-synthetic-owner",
+  "ownershipDirectory": ".build/service-synthetic-owner",
   "instruments": [
     {
       "id": "synthetic",

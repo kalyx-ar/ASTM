@@ -28,7 +28,7 @@ Desde la raíz ASTM:
 dotnet publish tools/Astm.Diagnostics.Maui/Astm.Diagnostics.Maui.csproj -c Release -p:AstmRequireStrongName=true
 ```
 
-Entrega directa: tools/Astm.Diagnostics.Maui/bin/Release/astm-diagnostics.exe y sus dependencias. No se generan comprimidos ni se mantiene un script para mover/comprimir. La verificación usa los comandos self-test y verify-publication sobre la salida real. PublicationAudit inspecciona metadatos PE sin cargar código; la prueba propia comprueba CLR/WinUI privados y casos protegidos.
+Entrega directa: .build/bin/Astm.Diagnostics.Maui/Release/astm-diagnostics.exe y sus dependencias. No se generan comprimidos ni se mantiene un script para mover/comprimir. La verificación usa los comandos self-test y verify-publication sobre la salida real. PublicationAudit inspecciona metadatos PE sin cargar código; la prueba propia comprueba CLR/WinUI privados y casos protegidos.
 
 Prueba de publicación: la aplicación crea la ventana MAUI y su handler, valida HWND propietario de diálogos, comprueba que usa .NET y WinUI privados, abre el catálogo, interpreta datos CFX/QC sintéticos y guarda/reabre un caso cifrado DPAPI. Informa sólo PASS/FAIL y nombres de pruebas; no vuelca datos sensibles. El control visual asistido de Windows agotó su autorización: no se afirma inspección manual de los diálogos ni del diseño. En errores de inicio la aplicación muestra un código seguro en un diálogo nativo, sin generar fallback de logs planos.
 
@@ -38,7 +38,7 @@ CLI nativa:
 dotnet publish tools/Astm.Tools.Trace/Astm.Tools.Trace.csproj -c Release -r win-x64 -p:PublishProfile=NativeAot -p:AstmRequireStrongName=true
 ```
 
-Resultado en `tools/Astm.Tools.Trace/bin/Release/Native/astm-trace.exe`. `self-test` ejercita contenido sintético en memoria. `verify-publication <directorio>` detecta referencias propias faltantes, incluida la publicación anterior rota. No se interpreta el tamaño del EXE como prueba de AOT: se verifica la compilación nativa y se ejecuta el artefacto.
+Resultado en `.build/bin/Astm.Tools.Trace/Release/Native/astm-trace.exe`. `self-test` ejercita contenido sintético en memoria. `verify-publication <directorio>` detecta referencias propias faltantes, incluida la publicación anterior rota. No se interpreta el tamaño del EXE como prueba de AOT: se verifica la compilación nativa y se ejecuta el artefacto.
 
 ## Firma y alcance de verificación
 

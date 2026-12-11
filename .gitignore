@@ -40,7 +40,7 @@ Documentacion/manuales/
 *.astmtrace.local
 
 # .NET
-/artifacts/
+/.build/
 bin/
 obj/
 *.user
