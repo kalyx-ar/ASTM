@@ -13,7 +13,13 @@ public sealed record PortGateTarget(string Id, TcpEndpoint Agent, string PortId,
 
     public TimeSpan? Deadline { get; init; }
 
+    /// <summary>Connection options. <see cref="PortGateOptions.PostQuantum"/> (<c>Prefer</c> by default, <c>Require</c> for links that leave the LAN,
+    /// <c>Off</c> only for compatibility) applies to every connection <see cref="PortGateTransportProvider.OpenAsync"/> makes, including the
+    /// reconnection after <c>SetConfig</c>. With <c>Require</c>, an agent without the layer fails with <c>PORTGATE-CH-PQ-REQUIRED</c>.</summary>
     public PortGateOptions? Options { get; init; }
+
+    /// <summary>Called once with the protection of the connection that was finally opened (after any reconnection).</summary>
+    public Action<PortGateLinkProtection>? OnProtection { get; init; }
 }
 
 /// <summary>
@@ -47,6 +53,7 @@ public sealed class PortGateTransportProvider(Func<PortGateTarget, CancellationT
                     throw new PortGateException("PORTGATE-CH-SETTINGS-MISMATCH", "the agent did not apply the required settings");
             }
             await channel.AcquireAsync(port.Priority, port.Deadline, cancellationToken).ConfigureAwait(false);
+            port.OnProtection?.Invoke(channel.Protection);
             return new OwnedStream(channel.Stream!, new AsyncOwner(channel));
         }
         catch
