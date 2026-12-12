@@ -65,6 +65,16 @@ funcionar sin necesidad.
   `astm-service/<instrumentId>`; la lista de controladores de cada puerto la
   decide el administrador de PortGate. Los transportes `portgate` con
   `host`/`port` propios siguen funcionando igual.
+- `postQuantum` (en `gateways[]` y en un transporte `portgate`): política de la capa
+  postcuántica ML-KEM-768 de Link ([spec](https://github.com/kalyx-ar/PortGate/blob/main/spec/link-v1.md)).
+  `prefer` (predeterminado; también para configuraciones escritas antes de que
+  existiera el campo, que se leen como `prefer` y quedan explícitas al guardar),
+  `require` (para enlaces que salen de la LAN: sin la capa la conexión falla con
+  `transport.portgate.pq-required`) u `off` (sólo por compatibilidad). El transporte
+  hereda el valor del agente (`gatewayId`) salvo que declare el suyo; en un
+  transporte que no es `portgate` el campo es inválido (`transport.fields.invalid`) y un
+  valor desconocido es `transport.portgate.pq-policy.invalid`. La capa sólo se ofrece
+  en conexiones TLS iniciadas por el servicio: sin TLS la protección es `plain`.
 - `revision`: número de la configuración; cada cambio por IPC lo incrementa.
 - `administration` (opcional): sin ella no hay escritura por IPC. Los
   principales sólo se dan de alta en el archivo local; ningún método IPC los
@@ -87,7 +97,11 @@ recibe `Hello` y `Capabilities` (https://github.com/kalyx-ar/PortGate/blob/main/
 | `agentId`, `agentEpoch`, `platform`, `observerSoftKill` | Lo que anuncia `Hello`/`Capabilities` |
 | `ports[]` | `portId`, `instrumentId` anunciado, `ownership` (`none`/`advisory`/`enforced`), `traceCapture`, `maxWriteBytes`, `queuedAcquisition`, `device` (`kind` `serial`/`tcp`/`tcp-listen`, `path`, `host`, `port`, `serial` con los parámetros vigentes), `virtualCom` |
 | `ports[].state` | Semáforo (`open`, `owner`, `generation`, `queued`, `secureClosed`, `quarantined`, `shared`) sólo si `observe` está activo y el puerto le da al `controllerId` el derecho de observación; si no, `null` y `stateCode` (`state.not-observed` o el código del agente, p. ej. `PORTGATE-OBSERVE-NOT-ALLOWED`) |
-| `ports[].instruments[]` | Instrumentos de este servicio que usan ese puerto: `instrumentId`, `inSession` (sesión abierta en este servicio) y `settingsMatch` (si los parámetros serie esperados coinciden con los anunciados; `null` si no aplica) |
+| `ports[].instruments[]` | Instrumentos de este servicio que usan ese puerto: `instrumentId`, `inSession` (sesión abierta en este servicio), `settingsMatch` (si los parámetros serie esperados coinciden con los anunciados; `null` si no aplica) y `protection` (`plain`, `classic` o `hybrid` de la sesión abierta; `null` sin sesión) |
+
+La inspección del listado va por TLS sin capa postcuántica; la protección de un
+instrumento es la que negoció su sesión. La sesión también la deja en `tenure.protection`
+y en la traza (evento `portgate.protection`), para que EDC muestre el ícono de protección.
 
 Observar un puerto genera los eventos `observe-start`/`observe-stop` en el
 registro del agente: no hay lectura oculta (ADMINISTRACION-REMOTA). Por eso
@@ -168,7 +182,9 @@ Se aplica la misma validación que al arrancar, más reglas para lo que llega po
   instrumentos: `transport.resource.duplicate`.
 - `portgate`: el servicio consulta el agente. Si el puerto no existe,
   `transport.portgate.port-unknown`; si los parámetros serie no coinciden,
-  `transport.portgate.settings-mismatch`. **No se corrige el agente:** no hay
+  `transport.portgate.settings-mismatch`. Con política `require` el servicio
+  conecta además con la capa exigida (sin adquirir el puerto): un agente sin ella falla con
+  `transport.portgate.pq-required`. **No se corrige el agente:** no hay
   `SetConfig` ni ningún cambio en PortGate. Si el agente no responde, falla con
   `transport.portgate.unreachable`, salvo `allowUnreachableGateway: true`, que
   guarda el cambio con `verification: "unverified"`; la apertura de la sesión

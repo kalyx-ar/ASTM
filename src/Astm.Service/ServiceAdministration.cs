@@ -80,6 +80,8 @@ internal static partial class ConfigurationRules
                 if (instrument.Transport.Kind != "portgate" || !gateways.Any(g => g.Id == id)) throw new ServiceException("transport.gateway.unknown");
                 GatewayExclusive(instrument.Transport);
             }
+        foreach (var instrument in configuration.Instruments)
+            if (instrument.Transport.PostQuantum is not null) _ = ServicePostQuantum.Parse(instrument.Transport.PostQuantum);
         if (configuration.Administration is { } administration)
         {
             if (string.IsNullOrWhiteSpace(administration.AuditPath) || administration.Principals is null || administration.Principals.Count == 0
@@ -104,6 +106,7 @@ internal static partial class ConfigurationRules
         if (string.IsNullOrWhiteSpace(gateway.ControllerId) || gateway.ControllerId.Length > 128
             || gateway.ControllerId.StartsWith("vcom:", StringComparison.Ordinal)) throw new ServiceException("gateway.controller.invalid");
         if (gateway.ConnectTimeoutMs is < 1 or > 300000) throw new ServiceException("transport.timeout.invalid");
+        _ = ServicePostQuantum.Parse(gateway.PostQuantum);
         Tls(gateway.Tls, gateway.CertificateSha256, gateway.TlsTargetHost, gateway.ClientCertificatePath, strict, listen: false);
     }
 
@@ -123,6 +126,11 @@ internal static partial class ConfigurationRules
         catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or TimeZoneNotFoundException
             or InvalidTimeZoneException or NotSupportedException or Astm.Operations.OperationCompatibilityException)
         { throw new ServiceException("instrument.binding.invalid"); }
+        if (transport.PostQuantum is not null)
+        {
+            if (transport.Kind != "portgate") throw new ServiceException("transport.fields.invalid");
+            _ = ServicePostQuantum.Parse(transport.PostQuantum);
+        }
         var none = transport.PortName is null && transport.Host is null && transport.Port == 0 && transport.PortId is null && transport.GatewayId is null;
         switch (transport.Kind)
         {
@@ -173,7 +181,8 @@ internal static partial class ConfigurationRules
         if (instrument.Transport.GatewayId is not { } id) return instrument;
         var gateway = gateways.FirstOrDefault(g => g.Id == id) ?? throw new ServiceException("transport.gateway.unknown");
         return instrument with { Transport = instrument.Transport with { GatewayId = null, Host = gateway.Host, Port = gateway.Port, Tls = gateway.Tls,
-            CertificateSha256 = gateway.CertificateSha256, TlsTargetHost = gateway.TlsTargetHost, ClientCertificatePath = gateway.ClientCertificatePath } };
+            CertificateSha256 = gateway.CertificateSha256, TlsTargetHost = gateway.TlsTargetHost, ClientCertificatePath = gateway.ClientCertificatePath,
+            PostQuantum = instrument.Transport.PostQuantum ?? gateway.PostQuantum } };
     }
 
     /// <summary>Exclusive resource of an effective instrument: COM, listener or PortGate port. TCP clients and messages have none.</summary>

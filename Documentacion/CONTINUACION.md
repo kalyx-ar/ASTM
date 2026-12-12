@@ -84,7 +84,7 @@ Salida anterior al renombrado: GUI MAUI autónoma y CLI NativeAOT `0.2.0+d6f101d
 
 ## Cómo retomar
 
-Inicializar la revisión de PortGate con `git submodule update --init --recursive`. Para probar con un agente ya compilado, indicar su ruta absoluta en `PORTGATE_EXE`. Agente y cliente se mantienen en [PortGate](https://github.com/kalyx-ar/PortGate).
+Inicializar la revisión de PortGate con `git submodule update --init --recursive`. Para probar con un agente ya compilado, indicar su ruta absoluta en `PORTGATE_EXE`. Las pruebas del agente sin capa postcuántica usan un agente compilado con `-DPORTGATE_ENABLE_PQ=OFF` en `external/PortGate/.build/legacy/win-x64-nopq` (o `PORTGATE_NOPQ_EXE`); sin él se omiten. Agente y cliente se mantienen en [PortGate](https://github.com/kalyx-ar/PortGate).
 
 Presentación UC-3500: los hallazgos genéricos usan frases breves; la conservación de códigos/originales se explica en el detalle, sin repetirla en cada fila.
 

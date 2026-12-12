@@ -15,6 +15,16 @@ using PortGate.Client;
 
 namespace Astm.Tests.PortGate;
 
+/// <summary>Needs the agent without the post-quantum layer: see <see cref="PortGateProcess.LegacyExecutable"/>.</summary>
+public sealed class LegacyPortGateFactAttribute : FactAttribute
+{
+    public LegacyPortGateFactAttribute()
+    {
+        if (PortGateProcess.Executable() is null || PortGateProcess.LegacyExecutable() is null)
+            Skip = "Agent without the post-quantum layer not built: CMake -DPORTGATE_ENABLE_PQ=OFF into external/PortGate/.build/legacy, or set PORTGATE_NOPQ_EXE.";
+    }
+}
+
 /// <summary>Runs with the native PortGate executable from a source checkout or PORTGATE_EXE.</summary>
 public sealed class PortGateFactAttribute : FactAttribute
 {
@@ -407,10 +417,28 @@ internal sealed class PortGateProcess : IAsyncDisposable
         };
 
     /// <summary>Starts an unconfigured agent.</summary>
-    public static async Task<PortGateProcess> LaunchAsync(params string[] arguments)
+    public static Task<PortGateProcess> LaunchAsync(params string[] arguments) => LaunchFromAsync(Executable()!, arguments);
+
+    /// <summary>An agent built without the post-quantum layer (CMake <c>-DPORTGATE_ENABLE_PQ=OFF</c>, like the Windows XP builds): PORTGATE_NOPQ_EXE or <c>external/PortGate/.build/legacy</c>.</summary>
+    public static string? LegacyExecutable()
+    {
+        var configured = Environment.GetEnvironmentVariable("PORTGATE_NOPQ_EXE");
+        if (!string.IsNullOrEmpty(configured))
+            return File.Exists(configured) ? configured : null;
+        var name = OperatingSystem.IsWindows() ? "portgate.exe" : "portgate";
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            var build = Path.Combine(directory.FullName, "external", "PortGate", ".build", "legacy");
+            if (Directory.Exists(build) && Directory.EnumerateFiles(build, name, SearchOption.AllDirectories).FirstOrDefault(p => !OperatingSystem.IsWindows() || p.Contains("Release", StringComparison.OrdinalIgnoreCase)) is { } found)
+                return found;
+        }
+        return null;
+    }
+
+    public static async Task<PortGateProcess> LaunchFromAsync(string executable, params string[] arguments)
     {
         var state = Path.Combine(Path.GetTempPath(), $"portgate-{Guid.NewGuid():N}");
-        var process = Process.Start(new ProcessStartInfo(Executable()!, ["run", "--state", state, "--admin", "127.0.0.1:0", "--name", "test-agent", "--quiet", .. arguments])
+        var process = Process.Start(new ProcessStartInfo(executable, ["run", "--state", state, "--admin", "127.0.0.1:0", "--name", "test-agent", "--quiet", .. arguments])
         {
             RedirectStandardOutput = true,
             RedirectStandardError = true,

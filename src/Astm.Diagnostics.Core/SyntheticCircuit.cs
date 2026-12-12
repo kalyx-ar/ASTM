@@ -25,6 +25,8 @@ public sealed record SimulationReport(string Policy, int Specimens, int Download
     public bool Passed => Results > 0 && Mismatches == 0 && Ingested == Results;
     public DiagnosticCase? CapturedCase { get; init; }
     public DiagnosticAnalysis? Analysis { get; init; }
+    /// <summary>Protection the PortGate bench negotiated (null when the run did not use PortGate).</summary>
+    public PortGate.Client.PortGateLinkProtection? Protection { get; init; }
 }
 
 /// <summary>

@@ -187,6 +187,13 @@ public sealed class ServiceAdministrationTests
             new InstrumentPutRequest(1, new("x", Asi, new("portgate") { GatewayId = "pc-1", PortId = "p", Host = "10.0.0.1" })))));
         Assert.Equal("gateway.id.invalid", await Code(rig.Client.Call<GatewayPutResult>("gateways.put", new GatewayPutRequest(1, new("pc 2", "127.0.0.1", 1)))));
         Assert.Equal("gateway.address.invalid", await Code(rig.Client.Call<GatewayPutResult>("gateways.put", new GatewayPutRequest(1, new("pc-2", "", 1)))));
+        // Post-quantum policy (ASTM #37): only prefer/require/off, only on PortGate instruments, also through a gateway.
+        Assert.Equal("transport.portgate.pq-policy.invalid", await Code(rig.Client.Call<GatewayPutResult>("gateways.put",
+            new GatewayPutRequest(1, new("pc-2", "127.0.0.1", 1) { PostQuantum = "hybrid" }))));
+        Assert.Equal("transport.portgate.pq-policy.invalid", await Code(rig.Client.Call<InstrumentPutResult>("instruments.put",
+            new InstrumentPutRequest(1, new("x", Asi, new("portgate") { Host = "127.0.0.1", Port = 28241, PortId = "p", PostQuantum = "Require" })))));
+        Assert.Equal("transport.fields.invalid", await Code(rig.Client.Call<InstrumentPutResult>("instruments.put",
+            new InstrumentPutRequest(1, new("x", Asi, new("tcp") { Host = "127.0.0.1", Port = 5000, PostQuantum = "require" })))));
     }
 
     [Fact]

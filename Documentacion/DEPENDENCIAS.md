@@ -36,6 +36,17 @@ Registro de cada dependencia externa: origen, versión, licencia, consumidores, 
 
 ESP32: ESP-IDF trae su propia versión de Mbed TLS. El firmware del agente usará la de ESP-IDF; su versión se registrará cuando exista ese build.
 
+## mlkem-native v2.1.0 (PortGate)
+
+| Campo | Valor |
+|---|---|
+| Uso | Capa postcuántica ML-KEM-768 (FIPS 203) de Link v1 en el agente nativo (`src/PortGate.Server/pq`); el SDK `PortGate.Client` usa el ML-KEM de la plataforma (.NET) |
+| Versión | v2.1.0 |
+| Origen | `https://github.com/pq-code-package/mlkem-native` |
+| Distribución | Llega con el agente nativo de PortGate (revisión 6e85ff5 o posterior): su commit queda fijado en el CMake de PortGate y ASTM no lo copia ni lo descarga. Se desactiva con `-DPORTGATE_ENABLE_PQ=OFF` y no se compila en el build Windows XP |
+| Aprobación y detalle | Registrados en PortGate ([PortGate#3](https://github.com/kalyx-ar/PortGate/issues/3), [PortGate#4](https://github.com/kalyx-ar/PortGate/pull/4)); ASTM sólo cambia de revisión del submódulo |
+| Consumidores en ASTM | Agente nativo de `external/PortGate`; `Astm.Transport.PortGate` y `Astm.Service` consumen la capa a través de `PortGate.Client` |
+
 ## System.IO.Ports 10.0.13 (Astm.Transport)
 
 | Campo | Valor |

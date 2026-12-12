@@ -28,6 +28,32 @@ public sealed class ServiceConnection(Stream stream, TransportTenure? tenure = n
     }
 }
 
+/// <summary>Post-quantum layer policy of the configuration (strings) and its PortGate counterpart.</summary>
+public static class ServicePostQuantum
+{
+    public const string Prefer = "prefer", Require = "require", Off = "off";
+    /// <summary>Null takes <c>prefer</c>; anything but the three names is <c>transport.portgate.pq-policy.invalid</c>.</summary>
+    public static PortGatePostQuantumMode Parse(string? policy) => policy switch
+    {
+        null or Prefer => PortGatePostQuantumMode.Prefer,
+        Require => PortGatePostQuantumMode.Require,
+        Off => PortGatePostQuantumMode.Off,
+        _ => throw new ServiceException("transport.portgate.pq-policy.invalid"),
+    };
+    public static string Name(PortGateLinkProtection protection) => protection switch
+    {
+        PortGateLinkProtection.Hybrid => "hybrid",
+        PortGateLinkProtection.Classic => "classic",
+        _ => "plain",
+    };
+    /// <summary>Connects with the policy; an agent that cannot give the layer in <c>require</c> mode is <c>transport.portgate.pq-required</c>.</summary>
+    public static async Task<PortGateChannel> ConnectAsync(TcpEndpoint agent, PortGateOptions options, string? policy, CancellationToken token)
+    {
+        try { return await PortGateTransportProvider.ConnectAsync(agent, options with { PostQuantum = Parse(policy) }, token).ConfigureAwait(false); }
+        catch (PortGateException error) when (error.Code == "PORTGATE-CH-PQ-REQUIRED") { throw new ServiceException("transport.portgate.pq-required"); }
+    }
+}
+
 public sealed class ServiceTransportFactory : IServiceTransportFactory
 {
     public async ValueTask<IReadOnlyList<string>> OwnershipKeysAsync(InstrumentConfiguration config, CancellationToken token)
@@ -73,17 +99,19 @@ public sealed class ServiceTransportFactory : IServiceTransportFactory
                 transferred = true; return new(stream, owner: certificates);
             }
             if (target.Kind != "portgate" || string.IsNullOrWhiteSpace(target.PortId)) throw new ServiceException("transport.invalid");
-            var channel = await PortGateTransportProvider.ConnectAsync(new(target.Host!, target.Port) { Tls = tls },
-                new("astm-service/" + config.Id, target.PortId), deadline.Token).ConfigureAwait(false);
+            var channel = await ServicePostQuantum.ConnectAsync(new(target.Host!, target.Port) { Tls = tls },
+                new("astm-service/" + config.Id, target.PortId), target.PostQuantum, deadline.Token).ConfigureAwait(false);
             try
             {
+                var protection = ServicePostQuantum.Name(channel.Protection);
+                trace.Write(TraceDirection.Event, [], "portgate.protection", "{\"protection\":\"" + protection + "\"}");
                 if (serial is not null && channel.Port.Serial?.ToAstm() != serial) throw new ServiceException("transport.portgate.settings-mismatch");
                 var drains = new PortGateDrains(channel, trace);
                 try
                 {
                     var lease = await channel.AcquireAsync(cancellationToken: deadline.Token).ConfigureAwait(false);
                     transferred = true;
-                    return new(channel.Stream!, new(channel.AgentEpoch, lease.Generation, lease.TransferId, lease.UncertainTx, lease.UnownedRxBytes),
+                    return new(channel.Stream!, new(channel.AgentEpoch, lease.Generation, lease.TransferId, lease.UncertainTx, lease.UnownedRxBytes) { Protection = protection },
                         new CombinedLifetime(drains, certificates));
                 }
                 catch { await drains.DisposeAsync().ConfigureAwait(false); throw; }
